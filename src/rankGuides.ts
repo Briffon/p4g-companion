@@ -1,6 +1,30 @@
 // Rank number is the destination; affinity assumes a matching Arcana Persona.
 export type RankGuide={summary:string; choices:{context:string;recommended:string;alternative?:string;points?:number}[];routes?:{romance:string;friendship:string}};
 export const rankGuides:Record<string,Record<number,RankGuide>>={
+ kou:{
+  1:{summary:'Strength rank 1: join basketball from April 19. This selects Kou instead of Daisuke for the shared Strength link.',choices:[]},
+  2:{summary:'Strength rank 1 → 2. Bring a Strength Persona.',choices:[{context:'When asked where to eat',recommended:'Choose Aiya or Junes.',points:3},{context:'When Kou discusses sweets',recommended:'Say you are jealous.',points:2},{context:'When he offers you sweets',recommended:'Accept.',alternative:'Decline politely.',points:2}]},
+  3:{summary:'Strength rank 2 → 3. Bring a Strength Persona.',choices:[{context:'When Daisuke asks for help initially',recommended:'Ask him how.',points:3},{context:'When he describes a criticism of basketball',recommended:'Say it is only a sport.',alternative:'Say you understand.',points:2},{context:'When he asks you to help Kou',recommended:'Offer to take care of it.',points:3}]},
+  4:{summary:'Strength rank 3 → 4. Bring a Strength Persona.',choices:[{context:'When Kou describes a formal gathering',recommended:'Say it is hard to imagine.',alternative:'Say you can picture it.',points:2},{context:'When he tries to sound cheerful',recommended:'Encourage him.',alternative:'Say it is good for him.',points:2}]},
+  5:{summary:'Strength rank 4 → 5. Sources disagree about the affinity amounts.',choices:[{context:'When Kou asks if practice ended',recommended:'Say he has some nerve.',alternative:'Ask if something is wrong.'},{context:'When he feels down',recommended:'Suggest doing something fun.',alternative:'Suggest a rest.'}]},
+  6:{summary:'Strength rank 5 → 6. Bring a Strength Persona.',choices:[{context:'When Daisuke asks you to agree',recommended:'Agree.',points:3},{context:'When he explains how to assemble a team',recommended:'The three listed responses have equal affinity.',points:2}]},
+  7:{summary:'Strength rank 6 → 7. Sources list no point-sensitive responses.',choices:[]},
+  8:{summary:'Strength rank 7 → 8. Bring a Strength Persona.',choices:[{context:'When Daisuke is worried',recommended:'Suggest catching up to Kou.',points:3},{context:'When Kou asks why you are there',recommended:'Ask if he is all right.',alternative:'Ask whether he found anything out.',points:3}]},
+  9:{summary:'Strength rank 8 → 9. Sources disagree on affinity amounts.',choices:[{context:'When Kou considers leaving',recommended:'Tell him not to jump to conclusions.'},{context:'When discussing a letter',recommended:'Ask whether it was written recently.'}]},
+  10:{summary:'Strength rank 9 → 10. Sources list no point-sensitive responses.',choices:[]}
+ },
+ daisuke:{
+  1:{summary:'Strength rank 1: join soccer from April 19. This selects Daisuke instead of Kou for the shared Strength link.',choices:[]},
+  2:{summary:'Strength rank 1 → 2. Sources disagree on the affinity amount for the final answer.',choices:[{context:'When asked to clean up',recommended:'Agree to raise Understanding.'},{context:'After the cleanup',recommended:'Thank the others for helping.'}]},
+  3:{summary:'Strength rank 2 → 3 has no dialogue prompts.',choices:[]},
+  4:{summary:'Strength rank 3 → 4. Bring a Strength Persona.',choices:[{context:'When Daisuke complains about girls',recommended:'Agree with him.',points:2}]},
+  5:{summary:'Strength rank 4 → 5. Bring a Strength Persona.',choices:[{context:'When Kou is pleased about your performance',recommended:'Say you are just getting warmed up.',points:3}]},
+  6:{summary:'Strength rank 5 → 6. Bring a Strength Persona.',choices:[{context:'When Kou proposes meeting another time',recommended:'Say you would do anything for them if Understanding is rank 4.',alternative:'Say it is no problem for fewer points.',points:3}]},
+  7:{summary:'Strength rank 6 → 7. Sources disagree on several affinity amounts.',choices:[{context:'When Kou offers to treat you to a meal',recommended:'Accept the invitation.'},{context:'When he asks whether the issues might be related',recommended:'Say they could be.'},{context:'When he asks what you think',recommended:'Say there is a problem.'}]},
+  8:{summary:'Strength rank 7 → 8. Sources disagree on the first affinity amount.',choices:[{context:'When the argument escalates',recommended:'Intervene.'},{context:'When Kou comments on Daisuke’s sincerity',recommended:'Say that is his charm.',points:3}]},
+  9:{summary:'Strength rank 8 → 9. Bring a Strength Persona.',choices:[{context:'When Daisuke wonders about someone’s feelings',recommended:'Say it could be.',alternative:'Say you do not know.',points:3}]},
+  10:{summary:'Strength rank 9 → 10 has no dialogue prompts.',choices:[]}
+ },
  yumi:{
   1:{summary:'Sun rank 1: join the drama club from April 25. This selects Yumi instead of Ayane for the shared Sun link.',choices:[]},
   2:{summary:'Sun rank 1 → 2. Bring a Sun Persona.',choices:[{context:'When she asks everyone to take practice seriously',recommended:'Promise to give it your all.',points:3}]},

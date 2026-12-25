@@ -7,9 +7,9 @@
 ## Phase 2 — Game data and functionality (in progress)
 - 23 Arcana and 25 profile cards, with searchable and filterable directory and conditional availability notes.
 - Local tracking of date, ranks, stats, favorites, general and profile notes, and JSON import/export.
-- Rank navigation and spoiler gate; 200 cross-checked rank summaries across twenty profiles; external walkthrough links; date filtering and a cross-checked classroom and exam answer baseline.
+- Rank navigation and spoiler gate; 220 rank summaries across all 22 manually advanced profile cards; external walkthrough links; date filtering and a cross-checked classroom and exam answer baseline.
 - Structural data validation and an explicit coverage report; profile schedules remain incomplete.
-- Outstanding: remaining rank recommendations, affinity, route requirements, schedules, deadlines, and appropriately licensed portraits. See [DATA_COVERAGE.md](DATA_COVERAGE.md).
+- Outstanding: a complete accuracy audit of rank recommendations, affinity, route requirements, schedules, deadlines, and appropriately licensed portraits. See [DATA_COVERAGE.md](DATA_COVERAGE.md).
 - Do not mark complete until the requested coverage and validation criteria are met.
 
 ## Phase 3 — Planning and progression (not started)
