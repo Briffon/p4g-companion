@@ -1,15 +1,15 @@
 # Project phases
 
 ## Phase 1 — Foundation and UI (complete)
-- Responsive React, TypeScript and Vite application shell with placeholder profiles and layouts.
-- Local-first theme, favorites and notes; installable PWA with basic offline shell.
-- Browser tests, production build, screenshots, and GitHub Pages workflow.
+- Responsive React, TypeScript and Vite application shell, local settings and offline support.
+- Browser tests, screenshots, and GitHub Pages workflow.
 
-## Phase 2 — Guide content (not started)
-- Verify and model social link walkthroughs, dialogue choices, school and exam answers against authorized sources.
-- Future reference: https://www.rpgsite.net/feature/9850-persona-4-golden-social-link-guide-dialogue-options-love-interests-and-full-s-link-walkthroughs
-- Do not begin until explicitly approved.
+## Phase 2 — Game data and functionality (in progress)
+- 23 Arcana and 25 profile cards, with searchable and filterable directory.
+- Local tracking of date, ranks, stats, favorites, notes, and JSON import/export.
+- Rank navigation and spoiler gate; external walkthrough links; limited answer sample.
+- Outstanding: verified rank recommendations, affinity, route requirements, schedules, deadlines, complete school/exam coverage, and appropriately licensed portraits. See [DATA_COVERAGE.md](DATA_COVERAGE.md).
+- Do not mark complete until the requested coverage and validation criteria are met.
 
 ## Phase 3 — Planning and progression (not started)
-- Expand calendar planning and personal progression tracking based on Phase 2 data.
-
+- No Phase 3 work without explicit approval.
