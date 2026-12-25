@@ -9,7 +9,7 @@ for(const [id,ranks] of Object.entries(rankGuides)){if(!ids.has(id))errors.push(
 for(const id of Object.keys(availability))if(!ids.has(id))errors.push(`Unknown availability profile: ${id}`);
 for(const d of deadlineItems)if(!arcanas.includes(d.arcana)||d.target<1||d.target>10)errors.push(`Invalid deadline: ${d.title}`);
 const rankCount=Object.values(rankGuides).reduce((n,r)=>n+Object.keys(r).length,0);const classCount=answers.filter(a=>a.kind==='school').length;const examCount=answers.filter(a=>a.kind==='exam').length;
-console.log(`Directory: ${characters.length} cards, ${arcanas.length} Arcana`);console.log(`Location and availability summaries: ${Object.keys(availability).length}/${characters.length} cards`);console.log(`Rank summaries: ${rankCount} transitions across ${Object.keys(rankGuides).length} cards`);console.log(`Answers: ${classCount} classroom, ${examCount} exam entries (includes Knowledge-scored days)`);console.log(`Deadline entries: ${deadlineItems.length}`);console.log('Complete rank, question-date, deadline and image coverage is not yet verified.');
+console.log(`Directory: ${characters.length} cards, ${arcanas.length} Arcana`);console.log(`Location and availability summaries: ${Object.keys(availability).length}/${characters.length} cards`);console.log(`Rank summaries: ${rankCount} rank entries across ${Object.keys(rankGuides).length} cards`);console.log(`Answers: ${classCount} classroom, ${examCount} exam entries (includes Knowledge-scored days)`);console.log(`Deadline entries: ${deadlineItems.length}`);console.log('Complete rank, deadline and image coverage is not yet verified.');
 if(errors.length){for(const error of errors)console.error(error);process.exitCode=1}
 // Expected question dates and exam slots are maintained separately from answer content.
 // These baselines are based on the Golden-specific sources listed in DATA_COVERAGE.md.
@@ -19,3 +19,10 @@ const missingSchool=expectedSchool.filter(date=>!answers.some(a=>a.kind==='schoo
 const missingExam=expectedExamDates.flatMap(date=>[1,2].filter(order=>!answers.some(a=>a.kind==='exam'&&a.date===date&&a.order===order)).map(order=>`${date}#${order}`));
 console.log(`Classroom date coverage: ${expectedSchool.length-missingSchool.length}/${expectedSchool.length}; missing: ${missingSchool.join(', ')||'none'}`);
 console.log(`Written exam slot coverage: ${expectedExamDates.length*2-missingExam.length}/${expectedExamDates.length*2}; missing: ${missingExam.join(', ')||'none'}`);
+
+const expectedKnowledge='05-12 07-23 10-20 12-03 02-10'.split(' ');
+const missingKnowledge=expectedKnowledge.filter(date=>!answers.some(a=>a.kind==='exam'&&a.date===date&&!a.order&&a.answer.includes('Knowledge')));
+const extraSchool=answers.filter(a=>a.kind==='school'&&!expectedSchool.includes(a.date));
+const extraExam=answers.filter(a=>a.kind==='exam'&&(a.order?!expectedExamDates.includes(a.date):!expectedKnowledge.includes(a.date)));
+console.log(`Knowledge-scored exam day coverage: ${expectedKnowledge.length-missingKnowledge.length}/${expectedKnowledge.length}`);
+if(missingSchool.length||missingExam.length||missingKnowledge.length||extraSchool.length||extraExam.length){console.error('School or exam date coverage does not match the documented baseline.');process.exitCode=1}

@@ -1,6 +1,6 @@
 # The Inaba Companion
 
-An unofficial Persona 4 Golden companion. Phase 2 is **in progress**: the Social Link directory and local progress tools are available, but the walkthrough, school answer, exam, schedule and deadline data are incomplete. See [DATA_COVERAGE.md](DATA_COVERAGE.md) before relying on the guide. Character portraits are original typographic placeholders.
+An unofficial Persona 4 Golden companion. Phase 2 is **in progress**: the Social Link directory and local progress tools are available, but most walkthrough, schedule and deadline data remain incomplete. Classroom and exam entries cover the documented baseline. See [DATA_COVERAGE.md](DATA_COVERAGE.md) before relying on the guide. Character portraits are original typographic placeholders.
 
 ## Run locally
 
