@@ -1,6 +1,18 @@
 // Rank number is the destination; affinity assumes a matching Arcana Persona.
 export type RankGuide={summary:string; choices:{context:string;recommended:string;alternative?:string;points?:number}[];routes?:{romance:string;friendship:string}};
 export const rankGuides:Record<string,Record<number,RankGuide>>={
+ adachi:{
+  1:{summary:'Jester rank 1: from May 13, talk to Adachi at Junes during the day and accept his invitation.',choices:[]},
+  2:{summary:'Jester rank 1 → 2 takes place during the day. Bring a Jester Persona for the listed affinity.',choices:[{context:'When he complains about a long conversation',recommended:'Agree that it sounds annoying.',points:3}]},
+  3:{summary:'Jester rank 2 → 3 takes place at night. Bring a Jester Persona.',choices:[{context:'When he apologizes for using you',recommended:'Invite him to visit for real.',points:2},{context:'When he wonders whether it would be strange',recommended:'Mention that you cook well.',points:3}]},
+  4:{summary:'Jester rank 3 → 4 takes place at night. Bring a Jester Persona.',choices:[{context:'When he asks whether Dojima praises your help',recommended:'Say no.',points:2},{context:'When Nanako praises Adachi',recommended:'Say you were surprised.',points:3}]},
+  5:{summary:'Jester rank 4 → 5 takes place at night. Bring a Jester Persona.',choices:[{context:'When he stresses efficiency',recommended:'Agree with him.',points:3}]},
+  6:{summary:'Jester rank 5 → 6 takes place during the day. Reach this rank by November 1 for later progression.',choices:[{context:'When he talks about enjoying time alone',recommended:'Agree with him.',points:3}]},
+  7:{summary:'Jester rank 6 → 7 advances through the story after reaching rank 6 in time. Dialogue here does not affect affinity.',choices:[]},
+  8:{summary:'Jester rank 7 → 8 is story-driven on an eligible route. On December 7, accept the opportunity to see him alone to keep the later Hunger route available; otherwise that route stops at rank 8. Earlier story decisions also affect the route.',choices:[]},
+  9:{summary:'Hunger rank 8 → 9 is story-driven on the eligible route after the December 7 solo visit. The alternate Jester route follows a different ending.',choices:[]},
+  10:{summary:'Hunger rank 9 → 10 occurs during the true-ending path on March 20. The alternate Jester path can end the game early; consult the source before committing to that route.',choices:[]}
+ },
  naoki:{
   1:{summary:'Hanged Man rank 1 requires Understanding rank 3. From early June, speak to Naoki on several days at school and return his handkerchief.',choices:[]},
   2:{summary:'Hanged Man rank 1 → 2. Bring a Hanged Man Persona; sources disagree on some affinity amounts.',choices:[{context:'When he mentions eating nearby less often',recommended:'Ask if he is tired of the food.'},{context:'When he asks about an admirable life',recommended:'Say making parents happy.',alternative:'Say you do not know.'}]},

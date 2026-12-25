@@ -19,7 +19,7 @@ export const availability:Record<string,Availability>={
  hisano:{location:'Samegawa riverbank',schedule:'Sundays and holidays; no rain.'},
  eri:{location:'Daycare, reached by the south shopping district bus stop',schedule:'Monday, Friday and Saturday; no rain.'},
  shu:{location:'Tutor job, reached by the shopping district bus stop',schedule:'Tuesday, Thursday and Saturday evenings; rain does not prevent the job.'},
- adachi:{location:'Junes by day; south shopping district gas station at night',schedule:'Specific dates, not a regular weekly schedule. Time depends on rank.',note:'Reach rank 6 by November 1; follow the linked guide for exact dates.'},
+ adachi:{location:'Junes by day; south shopping district gas station at night',schedule:'Available dates: May 13, 20, 23, 25, 27, 30; June 5, 10, 11, 15, 26, 28; July 2, 4, 5, 12, 14, 24, 25; August 23, 25; September 1, 19, 20, 21, 23, 24, 27, 30; October 6, 12, 21, 24, 26; November 1.',note:'Ranks 1–2 and 6 occur by day; ranks 3–5 at night. June 15, August 23, September 1 and October 6 are night only. Story and rescue conditions can prevent visits; extra affinity hangouts are daytime only. Reach rank 6 by November 1.'},
  kou:{location:'School classroom building, 2F; join the basketball club',schedule:'Weekday schedules vary by source; no rain.',note:'Check the linked guide and in-game availability.'},
  daisuke:{location:'School classroom building, 2F; join the soccer club',schedule:'Weekday schedules vary by source; no rain.',note:'Check the linked guide and in-game availability.'},
  yosuke:{location:'School classroom building, 2F; Junes on days off',schedule:'Usually Monday, Thursday, Saturday and Sunday; no rain.',note:'Sources disagree about Friday. Check in game.'},
