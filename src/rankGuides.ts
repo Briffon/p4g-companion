@@ -1,6 +1,30 @@
 // Rank number is the destination; affinity assumes a matching Arcana Persona.
 export type RankGuide={summary:string; choices:{context:string;recommended:string;alternative?:string;points?:number}[];routes?:{romance:string;friendship:string}};
 export const rankGuides:Record<string,Record<number,RankGuide>>={
+ naoki:{
+  1:{summary:'Hanged Man rank 1 requires Understanding rank 3. From early June, speak to Naoki on several days at school and return his handkerchief.',choices:[]},
+  2:{summary:'Hanged Man rank 1 → 2. Bring a Hanged Man Persona; sources disagree on some affinity amounts.',choices:[{context:'When he mentions eating nearby less often',recommended:'Ask if he is tired of the food.'},{context:'When he asks about an admirable life',recommended:'Say making parents happy.',alternative:'Say you do not know.'}]},
+  3:{summary:'Hanged Man rank 2 → 3. Sources disagree on the relative rewards for some responses.',choices:[{context:'When he laughs during your conversation',recommended:'Share an embarrassing story of your own.'},{context:'When he reacts to gossip',recommended:'Offer to confront the people talking.'}]},
+  4:{summary:'Hanged Man rank 3 → 4. Bring a Hanged Man Persona.',choices:[{context:'When he looks distressed',recommended:'Stand up to the woman if Courage is rank 4.',alternative:'Flatter her if Expression is rank 4.',points:3},{context:'When he apologizes for the awkwardness',recommended:'Say it is not his fault.'}]},
+  5:{summary:'Hanged Man rank 4 → 5. Bring a Hanged Man Persona.',choices:[{context:'When he considers his future',recommended:'Say the idea sounds good.',points:3}]},
+  6:{summary:'Hanged Man rank 5 → 6. Sources disagree on whether another answer is equally rewarding.',choices:[{context:'When he asks whether he deserves pity',recommended:'Say he is not the only one.',points:3}]},
+  7:{summary:'Hanged Man rank 6 → 7. Sources disagree about the relative value of the answers.',choices:[{context:'When he apologizes for before',recommended:'Say you do not mind.',points:3},{context:'When he wonders how to move forward',recommended:'Suggest taking action.'}]},
+  8:{summary:'Hanged Man rank 7 → 8. Sources disagree on whether another response gives the same reward.',choices:[{context:'When he calls you and Yosuke nosy',recommended:'Say you cannot ignore him.',points:3}]},
+  9:{summary:'Hanged Man rank 8 → 9. Sources disagree on the relative rewards; one option requires Understanding rank 5.',choices:[{context:'When he compares his feelings with actors’ reactions',recommended:'Say people are different.'},{context:'When he struggles to express himself',recommended:'Encourage him to let it out if Understanding is rank 5.',alternative:'Without that stat, say she can hear him.'}]},
+  10:{summary:'Hanged Man rank 9 → 10. Bring a Hanged Man Persona.',choices:[{context:'When he thanks you',recommended:'Say you did not do anything.',points:3}]}
+ },
+ hisano:{
+  1:{summary:'Death rank 1 requires Devil rank 4. Meet Hisano at the flood plain on a dry Sunday or holiday to begin.',choices:[]},
+  2:{summary:'Death rank 1 → 2 advances when you meet her; dialogue choices do not affect progression.',choices:[]},
+  3:{summary:'Death rank 2 → 3 advances when you meet her; dialogue choices do not affect progression.',choices:[]},
+  4:{summary:'Death rank 3 → 4 advances when you meet her; dialogue choices do not affect progression.',choices:[]},
+  5:{summary:'Death rank 4 → 5 advances when you meet her; dialogue choices do not affect progression.',choices:[]},
+  6:{summary:'Death rank 5 → 6 advances when you meet her. Before the next rank, obtain a letter from Daidara at the weapon shop.',choices:[]},
+  7:{summary:'Death rank 6 → 7 requires the letter from Daidara. Return to Hisano after collecting it.',choices:[]},
+  8:{summary:'Death rank 7 → 8 advances when you meet her; dialogue choices do not affect progression.',choices:[]},
+  9:{summary:'Death rank 8 → 9 advances when you meet her; dialogue choices do not affect progression.',choices:[]},
+  10:{summary:'Death rank 9 → 10 advances when you meet her; dialogue choices do not affect progression.',choices:[]}
+ },
  ai:{
   1:{summary:'Moon rank 1 requires Strength rank 4 and Courage rank 3. Accept Ai’s invitation at school.',choices:[]},
   2:{summary:'Moon rank 1 → 2. Bring a Moon Persona for the listed affinity.',choices:[{context:'When the store has nothing new',recommended:'Suggest returning another time.',points:3},{context:'When she asks you to buy her a drink',recommended:'Tell her to buy it herself.',points:3}]},
