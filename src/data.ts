@@ -10,8 +10,8 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Magician",
     "#ed832c",
     "YH",
-    "Automatic story unlock",
-    "Story unlock; advance by spending time."
+    "Automatic story unlock; advance by spending time.",
+    "Manual rank-ups after story unlock."
   ],
   [
     "chie",
@@ -19,8 +19,8 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Chariot",
     "#76a940",
     "CS",
-    "Automatic story unlock",
-    "Story unlock; advance by spending time."
+    "Automatic story unlock; advance by spending time.",
+    "Manual rank-ups after story unlock."
   ],
   [
     "yukiko",
@@ -28,7 +28,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Priestess",
     "#cc4b42",
     "YA",
-    "Automatic story unlock after Yukiko becomes available",
+    "Automatic story unlock on May 17; availability depends on story progress",
     "Manual social link."
   ],
   [
@@ -37,7 +37,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Emperor",
     "#9a8ab5",
     "KT",
-    "Ask the student by the school stairs, then speak to Kanji",
+    "From June 9, ask the student by the classroom-building stairs, then speak to Kanji",
     "Manual social link."
   ],
   [
@@ -46,7 +46,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Lovers",
     "#da7591",
     "RK",
-    "Automatic story unlock after Rise becomes available",
+    "Automatic story unlock on July 23; availability depends on story progress",
     "Manual social link."
   ],
   [
@@ -55,7 +55,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Fortune",
     "#6987aa",
     "NS",
-    "Talk to the man in black, then Naoto; requires maximum Knowledge and Courage",
+    "From October 21, talk to Naoto, then the man in black in the shopping district; return to Naoto with Knowledge and Courage at rank 5",
     "Manual social link; prerequisites apply."
   ],
   [
@@ -73,7 +73,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Empress",
     "#8d74a0",
     "MA",
-    "Speak to Margaret with Expert Knowledge",
+    "From May 19, speak to Margaret in the Velvet Room with Knowledge at rank 3",
     "Fusion requests advance this link."
   ],
   [
@@ -100,7 +100,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Hermit",
     "#c58f5b",
     "FO",
-    "Speak to the fox at the shrine",
+    "Story unlock on May 5; visit the fox at the shrine for requests",
     "Complete shrine requests to advance."
   ],
   [
@@ -109,7 +109,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Strength",
     "#8d8b55",
     "KI",
-    "Join the basketball club",
+    "From April 19, join the basketball club",
     "Alternative Strength route; only one club route per playthrough."
   ],
   [
@@ -118,7 +118,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Strength",
     "#63867f",
     "DN",
-    "Join the soccer club",
+    "From April 19, join the soccer club",
     "Alternative Strength route; only one club route per playthrough."
   ],
   [
@@ -190,7 +190,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Sun",
     "#d99550",
     "YO",
-    "Join the drama club",
+    "From April 25, join the drama club",
     "Alternative Sun route; only one club route per playthrough."
   ],
   [
@@ -199,7 +199,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Sun",
     "#79a49c",
     "AM",
-    "Join the music club",
+    "From April 25, join the music club",
     "Alternative Sun route; only one club route per playthrough."
   ],
   [
@@ -217,7 +217,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Jester",
     "#8a846f",
     "TA",
-    "Speak to Adachi at Junes",
+    "From May 13, speak to Adachi at Junes and agree to spend time together",
     "Mixed progression; later ranks depend on story choices."
   ],
   [
@@ -226,7 +226,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Aeon",
     "#7f9cb3",
     "MR",
-    "Speak to Marie in the Velvet Room",
+    "From April 18, listen to Marie’s request in the Velvet Room",
     "Manual social link; finish before a late-December story cutoff."
   ]
 ];
