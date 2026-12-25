@@ -5,7 +5,7 @@ export const availability:Record<string,Availability>={
  team:{location:'Story events',schedule:'Advances through story events; no scheduled hangout.'},
  teddie:{location:'Story events',schedule:'Advances through story events; later progress depends on the story route.'},
  seekers:{location:'Story events',schedule:'Advances through story events on eligible routes; no scheduled hangout.'},
- margaret:{location:'Velvet Room',schedule:'Fusion requests are available while the Velvet Room is accessible.'},
+ margaret:{location:'Velvet Room',schedule:'Fusion requests are available while the Velvet Room is accessible.',note:'Requests advance by showing a Persona with a specific skill; several ranks can be completed without spending time. Skill cards can be used when available; ingredient Personas may have higher level or unlock requirements.'},
  dojima:{location:'Dojima residence',schedule:'Evenings when he is home; story and dungeon progress affect availability.',note:'Expression gates some ranks. Availability pauses in early November and may return in late January on eligible routes.'},
  nanako:{location:'Dojima residence',schedule:'Some evenings at home; story and dungeon progress affect availability.',note:'Expression gates some ranks. Availability pauses in early November and may return in late January on eligible routes.'},
  fox:{location:'Tatsuhime Shrine',schedule:'Visit during the day to accept or turn in requests.',note:'Each rank requires completing a separate request; time and weather can affect quest steps.'},

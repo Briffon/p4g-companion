@@ -1,6 +1,18 @@
 // Rank number is the destination; affinity assumes a matching Arcana Persona.
 export type RankGuide={summary:string; choices:{context:string;recommended:string;alternative?:string;points?:number}[];routes?:{romance:string;friendship:string}};
 export const rankGuides:Record<string,Record<number,RankGuide>>={
+ margaret:{
+  1:{summary:'Empress rank 1: enter the Velvet Room from May 19 with Knowledge rank 3. Later ranks require showing Margaret requested Personas with specific skills; visits do not consume a time slot.',choices:[]},
+  2:{summary:'Empress rank 1 → 2: show Ippon-Datara with Sukukaja. One fusion uses Sylph with Sukukaja plus Archangel; protagonist level 17 is needed to fuse it.',choices:[]},
+  3:{summary:'Empress rank 2 → 3: show Matador with Mahama. Fuse a level 19 Anzu that knows Mahama with Berith, inheriting the skill; fusion requires protagonist level 24.',choices:[]},
+  4:{summary:'Empress rank 3 → 4: show Gdon with Rampage. One option is Ares at level 28 with Rampage plus Shiisaa; Gdon fusion requires protagonist level 31.',choices:[]},
+  5:{summary:'Empress rank 4 → 5: show Neko Shogun with Bufula. Pass Bufula through Kusi Mitama, then cross-fuse it with Ara, Saki and Nigi Mitama. Cross fusion unlocks July 20; protagonist level 32 is required.',choices:[]},
+  6:{summary:'Empress rank 5 → 6: show Black Frost with Auto-Sukukaja. Pass the skill from level 20 Anzu through Jack Frost, then use the five-Persona Black Frost fusion. Protagonist level 38 is required to fuse it.',choices:[]},
+  7:{summary:'Empress rank 6 → 7: show Yatagarasu with Megido. Pass Megido from Taotie through Ares, then fuse Ares with Black Frost. Protagonist level 40 is required for the final fusion.',choices:[]},
+  8:{summary:'Empress rank 7 → 8: show Yatsufusa with Mediarama. Use the five-Persona star fusion and inherit Mediarama from Thoth at level 47. The final fusion requires protagonist level 49.',choices:[]},
+  9:{summary:'Empress rank 8 → 9: show Ganesha with Tetrakarn. One solution fuses Decarabia carrying Tetrakarn with Cu Chulainn; protagonist level 50 is required.',choices:[]},
+  10:{summary:'Empress rank 9 → 10: show Trumpeter with Mind Charge. For the six-Persona fusion, pass Mind Charge from a level 38 Taotie; protagonist level 67 is required. Consult the full guide for all ingredients.',choices:[]}
+ },
  shu:{
   1:{summary:'Tower rank 1 starts with the tutoring job, available from May 25 and requiring Understanding rank 5.',choices:[{context:'When choosing what to teach',recommended:'Physical education also raises Diligence; the subjects raise Knowledge and Expression.'}]},
   2:{summary:'Tower rank 1 → 2. Bring a Tower Persona. Optional answers require Knowledge rank 4 and Diligence rank 5.',choices:[{context:'When he asks if you understand a term',recommended:'Say you do if Knowledge is rank 4.',points:2},{context:'When tutoring time runs out',recommended:'Offer to stay if Diligence is rank 5.',points:2}]},
