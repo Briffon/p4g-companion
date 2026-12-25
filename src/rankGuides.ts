@@ -1,6 +1,18 @@
 // Rank number is the destination; affinity assumes a matching Arcana Persona.
 export type RankGuide={summary:string; choices:{context:string;recommended:string;alternative?:string;points?:number}[];routes?:{romance:string;friendship:string}};
 export const rankGuides:Record<string,Record<number,RankGuide>>={
+ shu:{
+  1:{summary:'Tower rank 1 starts with the tutoring job, available from May 25 and requiring Understanding rank 5.',choices:[{context:'When choosing what to teach',recommended:'Physical education also raises Diligence; the subjects raise Knowledge and Expression.'}]},
+  2:{summary:'Tower rank 1 → 2. Bring a Tower Persona. Optional answers require Knowledge rank 4 and Diligence rank 5.',choices:[{context:'When he asks if you understand a term',recommended:'Say you do if Knowledge is rank 4.',points:2},{context:'When tutoring time runs out',recommended:'Offer to stay if Diligence is rank 5.',points:2}]},
+  3:{summary:'Tower rank 2 → 3. Bring a Tower Persona.',choices:[{context:'When he asks about your school',recommended:'Call it boring.',points:3},{context:'When he comments on living in town',recommended:'Mention that it is the countryside.',points:3}]},
+  4:{summary:'Tower rank 3 → 4. Sources differ on the second affinity value.',choices:[{context:'When he complains about learning',recommended:'Say that is how things are.',points:2},{context:'When he speaks about school',recommended:'Say he is not alone if Courage is rank 4; this also raises Courage.'}]},
+  5:{summary:'Tower rank 4 → 5. Guides disagree about one answer; Golden-specific point tables favor offering help.',choices:[{context:'When he asks about bullying',recommended:'Say there is none.',points:2},{context:'When he questions whether it counts as bullying',recommended:'Offer to take care of it; sources disagree about this answer.'},{context:'When he worries about discussing unrelated things',recommended:'Say you do not mind; this also raises Understanding.',points:2}]},
+  6:{summary:'Tower rank 5 → 6. Bring a Tower Persona.',choices:[{context:'When he asks whether you tutor only for pay',recommended:'Say that is not the reason.',points:3}]},
+  7:{summary:'Tower rank 6 → 7. Sources differ on affinity values for the conversation topics.',choices:[{context:'When he changes the subject',recommended:'Discuss your preferences in a partner; this also raises Courage.'}]},
+  8:{summary:'Tower rank 7 → 8. Sources differ on some affinity amounts. An additional visit is needed before rank 9.',choices:[{context:'When he asks if you know someone like that',recommended:'Point to yourself.'},{context:'When he looks troubled',recommended:'Cheer him up if Expression is rank 5.',alternative:'Ask what worries him if that option is unavailable.'}]},
+  9:{summary:'Tower rank 8 → 9 requires an extra tutoring scene after rank 8 that does not itself raise the rank. The rank 9 dialogue does not affect affinity.',choices:[{context:'When he becomes upset near the end',recommended:'Reason with him gently to raise Diligence.'}]},
+  10:{summary:'Tower rank 9 → 10. The listed final responses have equal affinity.',choices:[]}
+ },
  eri:{
   1:{summary:'Temperance rank 1 begins on your second daycare shift. Apply at the town job board and take the bus to work.',choices:[]},
   2:{summary:'Temperance rank 1 → 2. Bring a Temperance Persona for the listed affinity.',choices:[{context:'When Eri asks whether you like children',recommended:'Say you dislike kids.',points:3}]},
