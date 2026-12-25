@@ -1,6 +1,6 @@
 import {characters, arcanas} from '../src/data.ts';
 import {answers,deadlineItems} from '../src/answers.ts';
-import {automaticLinks,rankGuides} from '../src/rankGuides.ts';
+import {automaticLinks,automaticMilestones,rankGuides} from '../src/rankGuides.ts';
 import {availability} from '../src/availability.ts';
 const errors=[];
 const ids=new Set();for(const c of characters){if(ids.has(c.id))errors.push(`Duplicate character: ${c.id}`);ids.add(c.id);if(!c.name||!c.arcana||!URL.canParse(c.source)||!c.source.startsWith('https://'))errors.push(`Invalid profile: ${c.id}`)}
@@ -35,3 +35,7 @@ const missingHomework=expectedHomework.filter(date=>!answers.some(a=>a.kind==='h
 const extraHomework=answers.filter(a=>a.kind==='homework'&&!expectedHomework.includes(a.date));
 console.log(`Optional homework date coverage: ${expectedHomework.length-missingHomework.length}/${expectedHomework.length}`);
 if(missingHomework.length||extraHomework.length){console.error('Optional homework coverage does not match the documented baseline.');process.exitCode=1}
+
+for(const id of Object.keys(automaticLinks)){const entries=automaticMilestones[id];if(!ids.has(id)||!Array.isArray(entries)||entries.length!==10||entries.some(value=>typeof value!=='string'||!value.trim())){console.error(`Invalid automatic milestones: ${id}`);process.exitCode=1}}
+for(const id of Object.keys(automaticMilestones))if(!automaticLinks[id]){console.error(`Unknown automatic milestones: ${id}`);process.exitCode=1}
+console.log(`Automatic milestone coverage: ${Object.keys(automaticMilestones).length} profiles`);

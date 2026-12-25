@@ -274,3 +274,10 @@ export const automaticLinks:Record<string,string>={
  teddie:'Story-driven progression; the later ranks depend on the story route.',
  seekers:'Story-driven progression; this link and its ranks depend on the story route.'
 };
+
+// Rank milestones are shown only after the player reveals the selected rank.
+export const automaticMilestones:Record<string,string[]>={
+ team:['April 17.','April 30.','May 18.','June 6.','July 10.','July 10.','July 27.','October 6.','November 6.','December 3, subject to the story route.'],
+ teddie:['June 24.','After an early summer story dungeon is cleared.','July 26.','After the next summer story dungeon is cleared.','September 8.','October 7.','October 11.','October 30.','After the November story dungeon is cleared.','December 5 on eligible story routes.'],
+ seekers:['December 3 on an eligible story route.','December 4.','December 4.','December 5 after identifying the correct suspect.','December 5 on an eligible story route.','December 6.','December 7.','Sources differ: December 7 or during the December dungeon.','After the December dungeon’s final confrontation; exact timing varies by guide.','On or shortly after completion of the December dungeon; guides describe the timing differently.']
+};
