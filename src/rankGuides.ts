@@ -1,6 +1,30 @@
 // Rank number is the destination; affinity assumes a matching Arcana Persona.
 export type RankGuide={summary:string; choices:{context:string;recommended:string;alternative?:string;points?:number}[];routes?:{romance:string;friendship:string}};
 export const rankGuides:Record<string,Record<number,RankGuide>>={
+ yumi:{
+  1:{summary:'Sun rank 1: join the drama club from April 25. This selects Yumi instead of Ayane for the shared Sun link.',choices:[]},
+  2:{summary:'Sun rank 1 → 2. Bring a Sun Persona.',choices:[{context:'When she asks everyone to take practice seriously',recommended:'Promise to give it your all.',points:3}]},
+  3:{summary:'Sun rank 2 → 3. Sources list no point-sensitive responses.',choices:[]},
+  4:{summary:'Sun rank 3 → 4. Guides disagree on some affinity amounts.',choices:[{context:'When she asks whether she was wrong',recommended:'Say no.',alternative:'Say the issue was how she said it.'},{context:'When she wants to be away from home',recommended:'Ask whether something is wrong.',alternative:'Offer help.'},{context:'When she asks you to forget',recommended:'Say you cannot forget.'}]},
+  5:{summary:'Sun rank 4 → 5. Sources differ on some point-bearing prompts.',choices:[{context:'When she asks why you are there',recommended:'Say you were passing by.'},{context:'When she says her parents hold her back',recommended:'Tell her to take care of herself too.'},{context:'When she says it does not involve you',recommended:'Say it does involve you.'}]},
+  6:{summary:'Sun rank 5 → 6. Bring a Sun Persona.',choices:[{context:'After she returns from visiting family',recommended:'Ask about her mother.',points:2}]},
+  7:{summary:'Sun rank 6 → 7. Bring a Sun Persona.',choices:[{context:'When she criticizes her father',recommended:'Call him a kind father.',points:3}]},
+  8:{summary:'Sun rank 7 → 8. Bring a Sun Persona.',choices:[{context:'When she struggles to understand',recommended:'Gently encourage her.',alternative:'Cry with her.',points:3}]},
+  9:{summary:'Sun rank 8 → 9. Sources disagree about the strongest response to the final question.',choices:[{context:'When she asks what it means to bear fruit',recommended:'Suggest taking time to think.',alternative:'Suggest not stressing over it.'}]},
+  10:{summary:'Sun rank 9 → 10. This is Yumi’s relationship choice.',choices:[],routes:{romance:'Hug her.',friendship:'Leave the room.'}}
+ },
+ ayane:{
+  1:{summary:'Sun rank 1: join music club from April 25. This selects Ayane instead of Yumi for the shared Sun link. Helping with cleanup raises Understanding.',choices:[]},
+  2:{summary:'Sun rank 1 → 2. Guides disagree on one stat gate; bring a Sun Persona.',choices:[{context:'When she compares her talent to yours',recommended:'Say she has talent if Understanding is rank 3.'},{context:'When she faces cleanup alone',recommended:'Help her; this also raises Understanding.'}]},
+  3:{summary:'Sun rank 2 → 3. Bring a Sun Persona.',choices:[{context:'When she wants to keep practicing',recommended:'Suggest leaving it for today.',points:3},{context:'When she lists other ways to help the club',recommended:'Praise her attitude.',points:2}]},
+  4:{summary:'Sun rank 3 → 4. Sources disagree on rewards and some stat gates; Courage and Understanding rank 3 unlock useful choices.',choices:[{context:'When she struggles with a passage',recommended:'Ask whether she wants to give up if Courage is rank 3.',points:3},{context:'When she wants to practice outdoors',recommended:'Offer to accompany her; check the available stat-gated options.'},{context:'When she worries about distracting you',recommended:'Reassure her if Understanding is rank 3.'}]},
+  5:{summary:'Sun rank 4 → 5. Sources disagree about the relative affinity of the options.',choices:[{context:'When she doubts she can do it',recommended:'Say it is okay to make mistakes if Understanding is rank 3.',alternative:'Encourage her if that option is unavailable.'}]},
+  6:{summary:'Sun rank 5 → 6 has no dialogue prompts; the event advances when available.',choices:[]},
+  7:{summary:'Sun rank 6 → 7. Speaking up raises Expression; the affinity reward for holding her requires Courage rank 3 according to a Golden-specific point table.',choices:[{context:'When the other members stay silent',recommended:'Stand up for Ayane to raise Expression.'},{context:'When she is upset',recommended:'Hold her if Courage is rank 3.',points:3}]},
+  8:{summary:'Sun rank 7 → 8. This is Ayane’s relationship choice.',choices:[],routes:{romance:'Reveal your feelings.',friendship:'Change the subject.'}},
+  9:{summary:'Sun rank 8 → 9 differs by relationship. Sources disagree on affinity values; the house invitation requires Courage rank 5.',choices:[],routes:{romance:'The house invitation requires Courage rank 5; other choices remain available.',friendship:'The friendship event has no dialogue prompts.'}},
+  10:{summary:'Sun rank 9 → 10. The final event depends on the relationship route; sources list no point-sensitive responses.',choices:[],routes:{romance:'Continue the established romantic route.',friendship:'Continue the friendship route.'}}
+ },
  fox:{
   1:{summary:'Hermit rank 1 begins at the shrine on May 5. Accept ema requests, fulfill them, then report back; accepting a request does not consume time, but ranking up does.',choices:[]},
   2:{summary:'Hermit rank 1 → 2: quest 7. Speak to the student in the first-floor school lobby, return upstairs the next day and say you read her letter, then speak to her once more on a later day.',choices:[]},
