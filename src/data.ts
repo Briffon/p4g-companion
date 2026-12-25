@@ -28,7 +28,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Priestess",
     "#cc4b42",
     "YA",
-    "Speak to Yukiko after she becomes available",
+    "Automatic story unlock after Yukiko becomes available",
     "Manual social link."
   ],
   [
@@ -46,7 +46,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Lovers",
     "#da7591",
     "RK",
-    "Speak to Rise when she becomes available",
+    "Automatic story unlock after Rise becomes available",
     "Manual social link."
   ],
   [
@@ -82,7 +82,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Hierophant",
     "#818c7b",
     "RD",
-    "Speak to Dojima at home",
+    "Automatic story unlock; speak to Dojima at home to advance",
     "Manual social link; Expression is required for later ranks."
   ],
   [
@@ -91,7 +91,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Justice",
     "#f08b75",
     "ND",
-    "Speak to Nanako at home",
+    "Automatic story unlock; speak to Nanako at home to advance",
     "Manual social link; Expression is required for later ranks."
   ],
   [
@@ -127,7 +127,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Hanged Man",
     "#9a7283",
     "NK",
-    "Speak with Naoki; requires Generous Understanding",
+    "Speak with Naoki repeatedly; requires Understanding rank 3",
     "Manual social link."
   ],
   [
@@ -145,7 +145,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Temperance",
     "#b38a6b",
     "EM",
-    "Work at the daycare",
+    "Work two shifts at the daycare",
     "Manual social link."
   ],
   [
@@ -154,7 +154,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Devil",
     "#ba6870",
     "SU",
-    "Work at the hospital",
+    "Work two shifts at the hospital; job requires Diligence rank 3",
     "Manual social link."
   ],
   [
@@ -163,7 +163,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Tower",
     "#8289ab",
     "SN",
-    "Take the tutor job",
+    "Take the tutor job; requires Understanding rank 5",
     "Manual social link."
   ],
   [

@@ -2,6 +2,17 @@
 // Cross-checked against the individual RPG Site walkthroughs and Siliconera's overview.
 export type Availability = {location:string; schedule:string; note?:string};
 export const availability:Record<string,Availability>={
+ team:{location:'Story events',schedule:'Advances through story events; no scheduled hangout.'},
+ teddie:{location:'Story events',schedule:'Advances through story events; later progress depends on the story route.'},
+ seekers:{location:'Story events',schedule:'Advances through story events on eligible routes; no scheduled hangout.'},
+ margaret:{location:'Velvet Room',schedule:'Fusion requests are available while the Velvet Room is accessible.'},
+ dojima:{location:'Dojima residence',schedule:'Evenings when he is home; story and dungeon progress affect availability.',note:'Expression gates some ranks. His and Nanako’s availability can alternate.'},
+ nanako:{location:'Dojima residence',schedule:'Some evenings at home; story and dungeon progress affect availability.',note:'Expression gates some ranks. Her and Dojima’s availability can alternate.'},
+ fox:{location:'Tatsuhime Shrine',schedule:'Visit during the day to accept or turn in requests.',note:'Each rank requires completing a separate request; time and weather can affect quest steps.'},
+ sayoko:{location:'Hospital, reached via the shopping district bus stop',schedule:'Wednesday, Thursday and Friday evenings; hospital work is available in rain.'},
+ yumi:{location:'School classroom building, 2F or drama club room',schedule:'Monday and Tuesday are listed by both sources.',note:'Sources disagree about another weekday and rainy-day availability; check the linked guide and in-game schedule.'},
+ ayane:{location:'School classroom building, 2F or music club room',schedule:'Monday and Tuesday are listed by both sources.',note:'Sources disagree about another weekday and rainy-day availability; check the linked guide and in-game schedule.'},
+ marie:{location:'Velvet Room entrance in the shopping district',schedule:'Usually Wednesday, Saturday, Sunday and holidays.',note:'Story progress and weather can restrict availability; late December has special availability.'},
  kanji:{location:'School practice building, 1F; north shopping district on days off',schedule:'Wednesday, Thursday, Saturday and Sunday; no rain.'},
  ai:{location:'School classroom building, 1F',schedule:'Wednesday, Thursday and Friday; no rain.'},
  naoki:{location:'Initially classroom building, 1F; locations may change after unlocking',schedule:'Monday through Thursday; no rain.',note:'Sources differ on his regular location; check school and the north shopping district.'},

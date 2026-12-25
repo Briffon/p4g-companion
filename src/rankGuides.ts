@@ -7,3 +7,10 @@ export const rankGuides:Record<string,Record<number,RankGuide>>={
  rise:{2:{summary:'Lovers rank 1 → 2. Bring a Lovers Persona for the listed affinity.',choices:[{context:'When she feels awkward eating alone',recommended:'Suggest takeout.',alternative:'Ask whether she eats out.',points:3}]}},
  naoto:{2:{summary:'Fortune rank 1 → 2. Bring a Fortune Persona for the listed affinity.',choices:[{context:'When discussing your concern',recommended:'Express that you are still worried.',points:3},{context:'When discussing the stolen belongings',recommended:'Mention the card.',alternative:'Advise caution.',points:3}]}}
 };
+
+// These three links progress through story events rather than ordinary hangouts.
+export const automaticLinks:Record<string,string>={
+ team:'Story-driven progression; this rank advances through the main story.',
+ teddie:'Story-driven progression; the later ranks depend on the story route.',
+ seekers:'Story-driven progression; this link and its ranks depend on the story route.'
+};

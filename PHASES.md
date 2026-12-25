@@ -5,8 +5,8 @@
 - Browser tests, screenshots, and GitHub Pages workflow.
 
 ## Phase 2 — Game data and functionality (in progress)
-- 23 Arcana and 25 profile cards, with searchable and filterable directory.
-- Local tracking of date, ranks, stats, favorites, notes, and JSON import/export.
+- 23 Arcana and 25 profile cards, with searchable and filterable directory and conditional availability notes.
+- Local tracking of date, ranks, stats, favorites, general and profile notes, and JSON import/export.
 - Rank navigation and spoiler gate; external walkthrough links; date filtering and a limited, cross-checked answer sample.
 - Structural data validation and an explicit coverage report; profile schedules remain incomplete.
 - Outstanding: verified rank recommendations, affinity, route requirements, schedules, deadlines, complete school/exam coverage, and appropriately licensed portraits. See [DATA_COVERAGE.md](DATA_COVERAGE.md).
