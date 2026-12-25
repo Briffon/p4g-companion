@@ -1,9 +1,9 @@
-export type Answer = {date:string; kind:'school'|'exam'; topic:string; answer:string; order?:number};
+export type Answer = {date:string; kind:'school'|'exam'|'homework'; topic:string; answer:string; order?:number};
 // Golden-specific classroom and exam facts. See DATA_COVERAGE.md for sources and scope.
 export const answers:Answer[] = [
  {date:'04-14',kind:'school',topic:'Year before 1 AD',answer:'1 BC'},
  {date:'04-18',kind:'school',topic:'Origin of alphabet',answer:'Beta'},
- {date:'04-20',kind:'school',topic:'Classroom question',answer:'Three'},
+ {date:'04-20',kind:'school',topic:'Number of parts in The Wind-Up Bird Chronicle',answer:'Three'},
  {date:'04-23',kind:'school',topic:'Economic bubble',answer:'Tulip mania'},
  {date:'04-25',kind:'school',topic:'Muscle growth after exercise',answer:'Overcompensation'},
  {date:'04-26',kind:'school',topic:'Types of numbers',answer:'Marriage numbers'},
@@ -22,6 +22,8 @@ export const answers:Answer[] = [
  {date:'07-14',kind:'school',topic:'Monk associated with a kanji error',answer:'Kuukai'},
  {date:'07-15',kind:'school',topic:'Line typhoons cannot cross',answer:'The equator'},
  {date:'07-16',kind:'school',topic:'The King of Hearts’ distinctive feature',answer:'He has no mustache'},
+ {date:'08-28',kind:'homework',topic:'Platypus with venomous claws',answer:'Male'},
+ {date:'08-29',kind:'homework',topic:'Weather during Nanako’s art homework',answer:'It stopped raining by then'},
  {date:'09-01',kind:'school',topic:'Animals whose meat is called venison',answer:'All of the above'},
  {date:'09-05',kind:'school',topic:'An autumn kigo',answer:'Brisk'},
  {date:'09-17',kind:'school',topic:'Length of the shortest war',answer:'40 minutes'},
