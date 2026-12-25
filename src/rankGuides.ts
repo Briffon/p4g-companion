@@ -1,6 +1,30 @@
 // Rank number is the destination; affinity assumes a matching Arcana Persona.
 export type RankGuide={summary:string; choices:{context:string;recommended:string;alternative?:string;points?:number}[];routes?:{romance:string;friendship:string}};
 export const rankGuides:Record<string,Record<number,RankGuide>>={
+ eri:{
+  1:{summary:'Temperance rank 1 begins on your second daycare shift. Apply at the town job board and take the bus to work.',choices:[]},
+  2:{summary:'Temperance rank 1 → 2. Bring a Temperance Persona for the listed affinity.',choices:[{context:'When Eri asks whether you like children',recommended:'Say you dislike kids.',points:3}]},
+  3:{summary:'Temperance rank 2 → 3. Bring a Temperance Persona.',choices:[{context:'When Eri guesses Yuuta misses his father',recommended:'Say probably.',alternative:'Say you do not know.',points:2}]},
+  4:{summary:'Temperance rank 3 → 4. Bring a Temperance Persona.',choices:[{context:'When she asks whether her idea is wonderful',recommended:'Agree with her.',points:3},{context:'When she wants to return to the city',recommended:'Suggest letting it go.',points:2}]},
+  5:{summary:'Temperance rank 4 → 5. Sources list no point-sensitive responses.',choices:[]},
+  6:{summary:'Temperance rank 5 → 6. Bring a Temperance Persona.',choices:[{context:'When she wonders what a child wants',recommended:'Suggest the Featherman show.',points:3}]},
+  7:{summary:'Temperance rank 6 → 7. Bring a Temperance Persona.',choices:[{context:'When she wonders whether he is afraid',recommended:'Say both are afraid.',points:3},{context:'When she worries he hates her presence',recommended:'Reassure her that is untrue.',points:3}]},
+  8:{summary:'Temperance rank 7 → 8. Sources list no point-sensitive responses.',choices:[]},
+  9:{summary:'Temperance rank 8 → 9. Bring a Temperance Persona.',choices:[{context:'When she asks whether you were hurt',recommended:'Say you are fine.',points:3},{context:'When she calls him a sweet boy',recommended:'Agree.',alternative:'Say she is a doting parent.',points:3},{context:'When she wonders why it took so long',recommended:'Say it is never too late.',points:3}]},
+  10:{summary:'Temperance rank 9 → 10. Bring a Temperance Persona.',choices:[{context:'When she describes their plans',recommended:'Say it is for the best.',alternative:'Say you will be lonely.',points:3}]}
+ },
+ sayoko:{
+  1:{summary:'Devil rank 1 begins on your second hospital cleaning shift. The job opens May 25 and requires Diligence rank 3.',choices:[]},
+  2:{summary:'Devil rank 1 → 2. Bring a Devil Persona for the listed affinity.',choices:[{context:'When she offers to study together',recommended:'Ask what she means.',alternative:'Say you are not interested.',points:2}]},
+  3:{summary:'Devil rank 2 → 3. Bring a Devil Persona.',choices:[{context:'When she asks why you work there',recommended:'Say it is for the money.',points:3},{context:'When she asks if you have a girlfriend',recommended:'Say yes.',alternative:'Say she is in front of you.',points:2},{context:'When she asks if you understand her implication',recommended:'Tell her to stop.',points:3}]},
+  4:{summary:'Devil rank 3 → 4 introduces a prerequisite for the Death Social Link. Bring a Devil Persona.',choices:[{context:'When she asks you not to inquire',recommended:'Any listed response gives the same affinity.',points:2}]},
+  5:{summary:'Devil rank 4 → 5. Bring a Devil Persona.',choices:[{context:'When she describes an insult',recommended:'Compare it to a soap opera.',points:2},{context:'When she questions her purpose',recommended:'Comfort her if Understanding is rank 5.',alternative:'Cheer her up for fewer points.',points:3}]},
+  6:{summary:'Devil rank 5 → 6. Sources list no point-sensitive responses.',choices:[]},
+  7:{summary:'Devil rank 6 → 7. Bring a Devil Persona.',choices:[{context:'When she appears exhausted',recommended:'Encourage her to hang in there.',points:3}]},
+  8:{summary:'Devil rank 7 → 8 has no dialogue choice according to the sources.',choices:[]},
+  9:{summary:'Devil rank 8 → 9. Sources list no point-sensitive responses.',choices:[]},
+  10:{summary:'Devil rank 9 → 10. Either listed response has the same outcome.',choices:[]}
+ },
  adachi:{
   1:{summary:'Jester rank 1: from May 13, talk to Adachi at Junes during the day and accept his invitation.',choices:[]},
   2:{summary:'Jester rank 1 → 2 takes place during the day. Bring a Jester Persona for the listed affinity.',choices:[{context:'When he complains about a long conversation',recommended:'Agree that it sounds annoying.',points:3}]},
