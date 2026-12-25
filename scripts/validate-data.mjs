@@ -1,6 +1,6 @@
 import {characters, arcanas} from '../src/data.ts';
 import {answers,deadlineItems} from '../src/answers.ts';
-import {rankGuides} from '../src/rankGuides.ts';
+import {automaticLinks,rankGuides} from '../src/rankGuides.ts';
 import {availability} from '../src/availability.ts';
 const errors=[];
 const ids=new Set();for(const c of characters){if(ids.has(c.id))errors.push(`Duplicate character: ${c.id}`);ids.add(c.id);if(!c.name||!c.arcana||!URL.canParse(c.source)||!c.source.startsWith('https://'))errors.push(`Invalid profile: ${c.id}`)}
@@ -26,3 +26,6 @@ const extraSchool=answers.filter(a=>a.kind==='school'&&!expectedSchool.includes(
 const extraExam=answers.filter(a=>a.kind==='exam'&&(a.order?!expectedExamDates.includes(a.date):!expectedKnowledge.includes(a.date)));
 console.log(`Knowledge-scored exam day coverage: ${expectedKnowledge.length-missingKnowledge.length}/${expectedKnowledge.length}`);
 if(missingSchool.length||missingExam.length||missingKnowledge.length||extraSchool.length||extraExam.length){console.error('School or exam date coverage does not match the documented baseline.');process.exitCode=1}
+
+const incompleteProfiles=characters.filter(c=>!automaticLinks[c.id]&&Object.keys(rankGuides[c.id]??{}).length<10).map(c=>`${c.id} (${Object.keys(rankGuides[c.id]??{}).length}/10)`);
+console.log(`Profiles with incomplete rank entries: ${incompleteProfiles.join(', ')||'none'}`);
