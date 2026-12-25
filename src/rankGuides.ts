@@ -1,6 +1,18 @@
 // Rank number is the destination; affinity assumes a matching Arcana Persona.
 export type RankGuide={summary:string; choices:{context:string;recommended:string;alternative?:string;points?:number}[];routes?:{romance:string;friendship:string}};
 export const rankGuides:Record<string,Record<number,RankGuide>>={
+ fox:{
+  1:{summary:'Hermit rank 1 begins at the shrine on May 5. Accept ema requests, fulfill them, then report back; accepting a request does not consume time, but ranking up does.',choices:[]},
+  2:{summary:'Hermit rank 1 → 2: quest 7. Speak to the student in the first-floor school lobby, return upstairs the next day and say you read her letter, then speak to her once more on a later day.',choices:[]},
+  3:{summary:'Hermit rank 2 → 3: quest 8. Give Meat Gum to the woman in the south shopping district. Chie can provide it on the school roof when available.',choices:[]},
+  4:{summary:'Hermit rank 3 → 4: quest 9. Visit the dog at the riverbank and shopping district on successive dry days, approach gently, and give it a Beef Skewer when prompted.',choices:[]},
+  5:{summary:'Hermit rank 4 → 5: quest 10. Decline the floodplain boy’s money and give him a Prize Sticker, then a sticker from Nanako; speak to him again on a later day.',choices:[]},
+  6:{summary:'Hermit rank 5 → 6: quest 11. Offer to build the model for the man in the north shopping district, work on it at your desk over several evenings, and return it.',choices:[]},
+  7:{summary:'Hermit rank 6 → 7: quest 12. Speak with the student on the school roof across several days; the documented options require Understanding, Expression and Courage rank 3.',choices:[]},
+  8:{summary:'Hermit rank 7 → 8: quest 13. Complete quest 20 to bring the cat home first; quest 20 itself follows quest 18. Help the man at the floodplain over several days and provide a Red Goldfish.',choices:[]},
+  9:{summary:'Hermit rank 8 → 9: quest 14. Help the floodplain woman locate her wallet. Show her the round wallet from the riverbank bush first; then retrieve the square wallet near the north shopping district shrine entrance.',choices:[]},
+  10:{summary:'Hermit rank 9 → 10: quest 15. Unlock the beach by scooter, attempt sea fishing, then ask the riverbank angler about a better rod. Catch the River Guardian with an Inaba Jewel Bug, obtain the Deep-Sea Rod, and catch the Sea Guardian with a Genji Beetle. Rain improves the odds; sources disagree whether it is required.',choices:[]}
+ },
  margaret:{
   1:{summary:'Empress rank 1: enter the Velvet Room from May 19 with Knowledge rank 3. Later ranks require showing Margaret requested Personas with specific skills; visits do not consume a time slot.',choices:[]},
   2:{summary:'Empress rank 1 → 2: show Ippon-Datara with Sukukaja. One fusion uses Sylph with Sukukaja plus Archangel; protagonist level 17 is needed to fuse it.',choices:[]},
