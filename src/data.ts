@@ -145,7 +145,7 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Temperance",
     "#b38a6b",
     "EM",
-    "Work two shifts at the daycare",
+    "Work daycare shifts; most guides say the link begins on the second shift",
     "Manual social link."
   ],
   [

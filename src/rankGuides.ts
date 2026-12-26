@@ -86,15 +86,15 @@ export const rankGuides:Record<string,Record<number,RankGuide>>={
   10:{summary:'Tower rank 9 → 10. The listed final responses have equal affinity.',choices:[]}
  },
  eri:{
-  1:{summary:'Temperance rank 1 begins on your second daycare shift. Apply at the town job board and take the bus to work.',choices:[]},
-  2:{summary:'Temperance rank 1 → 2. Bring a Temperance Persona for the listed affinity.',choices:[{context:'When Eri asks whether you like children',recommended:'Say you dislike kids.',points:3}]},
+  1:{summary:'Temperance rank 1 is generally reported on the second daycare shift; some sources differ on the number of shifts. Apply at the job board and take the bus to work.',choices:[]},
+  2:{summary:'Temperance rank 1 → 2. Bring a Temperance Persona for the listed affinity.',choices:[{context:'When Eri asks whether you like children',recommended:'Say you dislike kids.',alternative:'Saying you are undecided gives fewer base points.',points:3}]},
   3:{summary:'Temperance rank 2 → 3. Bring a Temperance Persona.',choices:[{context:'When Eri guesses Yuuta misses his father',recommended:'Say probably.',alternative:'Say you do not know.',points:2}]},
   4:{summary:'Temperance rank 3 → 4. Bring a Temperance Persona.',choices:[{context:'When she asks whether her idea is wonderful',recommended:'Agree with her.',points:3},{context:'When she wants to return to the city',recommended:'Suggest letting it go.',points:2}]},
   5:{summary:'Temperance rank 4 → 5. Sources list no point-sensitive responses.',choices:[]},
   6:{summary:'Temperance rank 5 → 6. Bring a Temperance Persona.',choices:[{context:'When she wonders what a child wants',recommended:'Suggest the Featherman show.',points:3}]},
-  7:{summary:'Temperance rank 6 → 7. Bring a Temperance Persona.',choices:[{context:'When she wonders whether he is afraid',recommended:'Say both are afraid.',points:3},{context:'When she worries he hates her presence',recommended:'Reassure her that is untrue.',points:3}]},
+  7:{summary:'Temperance rank 6 → 7. Bring a Temperance Persona.',choices:[{context:'When she wonders whether he is afraid',recommended:'Say both are afraid.',alternative:'Saying he is not afraid gives fewer base points.',points:3},{context:'When she worries he hates her presence',recommended:'Reassure her that is untrue.',points:3}]},
   8:{summary:'Temperance rank 7 → 8. Sources list no point-sensitive responses.',choices:[]},
-  9:{summary:'Temperance rank 8 → 9. Bring a Temperance Persona.',choices:[{context:'When she asks whether you were hurt',recommended:'Say you are fine.',points:3},{context:'When she calls him a sweet boy',recommended:'Agree.',alternative:'Say she is a doting parent.',points:3},{context:'When she wonders why it took so long',recommended:'Say it is never too late.',points:3}]},
+  9:{summary:'Temperance rank 8 → 9. Bring a Temperance Persona.',choices:[{context:'When she asks whether you were hurt',recommended:'Say you are fine.',alternative:'Saying you are not that weak has the same base affinity.',points:3},{context:'When she calls him a sweet boy',recommended:'Agree.',alternative:'Say she is a doting parent.',points:3},{context:'When she wonders why it took so long',recommended:'Say it is never too late.',alternative:'Agreeing with her has the same base affinity.',points:3}]},
   10:{summary:'Temperance rank 9 → 10. Bring a Temperance Persona.',choices:[{context:'When she describes their plans',recommended:'Say it is for the best.',alternative:'Say you will be lonely.',points:3}]}
  },
  sayoko:{
