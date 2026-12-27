@@ -10,7 +10,11 @@
 - Rank navigation and spoiler gate; 220 rank summaries across all 22 manually advanced profile cards and milestones for three automatic links; external walkthrough links; date filtering and a cross-checked classroom and exam answer baseline plus optional August homework.
 - Structural data validation, conditional date reminders and an explicit coverage report; profile schedules and reminders remain incomplete.
 - Outstanding: a complete accuracy audit of rank recommendations, affinity, route requirements, schedules, deadlines, and appropriately licensed portraits. See [DATA_COVERAGE.md](DATA_COVERAGE.md).
-- Do not mark complete until the requested coverage and validation criteria are met.
+- Expanded Phase 2 completion criteria: deliver an interactive fresh-New-Game max Social Link planner from April 11 through the end of Golden, using a coherent, cross-checked daily schedule. Include classroom answers, timed activities, rank and stat requirements, matching Personas and fusion options, dungeon and boss preparation, items and source links.
+- Planner must provide individual and whole-day checklists, skipped/rescheduled tasks, persistent notes, current-date resume, next unfinished activity, automatic verified progress updates, a monthly calendar and completion counts, and clear warnings for incomplete or unverified schedule data.
+- Recovery must compare actual ranks, stats and owned Personas with verified expectations, identify deviations and supported catch-up opportunities without promising recovery. Optimize Fold layouts, direct character links, and offline use.
+- Validate every playable month, schedule constraints and conflicts, checklist persistence, calendar navigation, progress calculations, recovery warnings, all existing regressions, production build and mobile preview. Document sources and unresolved entries. The planner and existing Phase 2 requirements must all pass before marking the active Phase 2 goal complete.
+- Do not begin Phase 3 without explicit approval.
 
 ## Phase 3 — Planning and progression (not started)
 - No Phase 3 work without explicit approval.

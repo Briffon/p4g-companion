@@ -104,3 +104,7 @@ Sources checked:
 No third-party character images are bundled because permission has not been established. Consult the individual source link in each profile for its complete walkthrough.
 
 Run `npm run validate:data` to check duplicate IDs, date structure, rank references and coverage against the maintained date baseline. This is a structural check, not proof of complete or correct content.
+
+## Run planner (in progress)
+
+The planner has a calendar for April 11, 2011 through March 20, 2012 and reuses the documented classroom and exam baseline. Only a few opening tasks have been entered; the rest of the daily max-link route, Persona planning, rescheduling and recovery calculations remain incomplete and unverified. The chosen baseline is the [Steam New Game max-Social-Link schedule](https://steamcommunity.com/sharedfiles/filedetails?id=2314361996); it differs from other routes, so later entries must be checked as a coherent sequence. Opening story milestones were compared with [Sharbit’s Golden walkthrough](https://jusgameguide.wordpress.com/2024/12/02/persona-4-golden-100-walkthrough/). Planner progress is currently stored separately from progress exports.
