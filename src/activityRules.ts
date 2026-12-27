@@ -2,7 +2,7 @@ import {answers} from './answers';
 
 /** Confirmed exclusions are separated from facts that still need an in-game check. */
 export type RuleActivity={id:string;slot:'day'|'evening'};
-export type RuleState={date:string;ranks:Record<string,number>;stats?:Record<string,number>;readiness:Record<string,string>;weather:'unknown'|'clear'|'rain';dungeons?:Record<string,'unknown'|'not-started'|'active'|'complete'>;confirmations?:Record<string,'available'|'unavailable'>};
+export type RuleState={date:string;ranks:Record<string,number>;stats?:Record<string,number>;readiness:Record<string,string>;weather:'unknown'|'clear'|'rain';dungeons?:Record<string,'unknown'|'not-started'|'active'|'complete'>;quests?:Record<string,'active'|'complete'>;confirmations?:Record<string,'available'|'unavailable'>};
 export type RuleResult={unavailable:string[];uncertain:string[];playerConfirmed?:boolean};
 
 // https://megatenwiki.com/wiki/Gameplay:Tohru_Adachi
@@ -36,6 +36,12 @@ export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,da
  if(activity.id==='dojima'&&[3,4,5].includes(state.ranks.Hierophant??-1))result.uncertain.push('Sources disagree on the exact Expression gates for the next Hierophant ranks; check the character guide and in-game rank-up prompt.');
  // https://megatenwiki.com/wiki/Gameplay:Fox
  if(activity.id==='fox'&&state.ranks.Hermit===9&&(state.stats?.Expression===undefined||state.stats.Expression<5))result.uncertain.push('The final Hermit rank requires Expression 5 after the final request; working on the request may still be possible.');
+ // https://www.rpgsite.net/feature/9832-persona-4-golden-fox-quests-hermit-social-link-guide
+ if(activity.id==='fox'&&state.ranks.Hermit===9){
+  const quest=Object.entries(state.quests??{}).find(([name])=>/^(?:quest\s*#?\s*)?15$|^the shichiri beach guardian$/i.test(name.trim()))?.[1];
+  if(quest==='active')result.uncertain.push('The final Fox request is recorded active. Check its fishing and reporting steps before expecting the final rank.');
+  if(quest==='complete')result.uncertain.push('The final Fox request is recorded complete. Check the Fox at the shrine; the final rank still depends on Expression and any remaining steps.');
+ }
  if(activity.id==='adachi-day'||activity.id==='adachi-night'){
   if(!adachiDates.has(day)||date.slice(0,4)!=='2011')result.unavailable.push('Adachi is not listed on the Golden-specific Social Link availability calendar for this date.');
   if(activity.slot==='day'&&nightOnly.has(day))result.unavailable.push('Adachi is listed as available only in the evening on this date.');

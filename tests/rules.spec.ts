@@ -69,3 +69,9 @@ test('party-member rescue restrictions require an in-game check',()=>{
  const r=rule('chie','day','2011-05-20',{...base,dungeons:{Kanji:'active'}});expect(r.unavailable).toEqual([]);expect(r.uncertain.join(' ')).toContain('Investigation Team');
  const done=rule('chie','day','2011-05-20',{...base,dungeons:{Kanji:'complete'}});expect(done.uncertain.join(' ')).not.toContain('Investigation Team');
 });
+test('recorded Fox request status informs guidance without asserting completion',()=>{
+ const s={...base,ranks:{Hermit:9},stats:{Expression:5}};
+ const active=rule('fox','day',base.date,{...s,quests:{'Quest 15':'active'}});expect(active.uncertain.join(' ')).toContain('recorded active');expect(active.unavailable).toEqual([]);
+ const done=rule('fox','day',base.date,{...s,quests:{'The Shichiri Beach Guardian':'complete'}});expect(done.uncertain.join(' ')).toContain('recorded complete');expect(done.uncertain.join(' ')).toContain('remaining steps');
+ const unknown=rule('fox','day',base.date,s);expect(unknown.uncertain.join(' ')).not.toContain('recorded complete');
+});
