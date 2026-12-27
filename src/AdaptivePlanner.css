@@ -1,0 +1,4 @@
+.adaptive-planner .field-label { flex-wrap: wrap; }
+.adaptive-planner select, .adaptive-planner input { min-width: 0; max-width: 100%; }
+.adaptive-planner .choice { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 400px) { .adaptive-planner { padding: 20px; } }

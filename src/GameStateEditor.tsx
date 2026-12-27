@@ -1,10 +1,12 @@
 import {arcanas,type Progress} from './data';
 import type {GameState} from './gameState';
+import {useState} from 'react';
 
 type Setter=React.Dispatch<React.SetStateAction<Progress>>;
 const dungeons=['Yukiko','Kanji','Rise','Mitsuo','Naoto','November','December'];
 const list=(value:string)=>value.split('\n').map(s=>s.trim()).filter(Boolean);
 export function GameStateEditor({progress,setProgress}:{progress:Progress;setProgress:Setter}){
+ const [errors,setErrors]=useState({quests:false,decisions:false});
  const game=progress.game??{};
  const update=(patch:Partial<GameState>)=>setProgress(p=>({...p,game:{...p.game,...patch}}));
  return <details className="progress-panel game-state-editor"><summary>Edit game state</summary>
@@ -18,7 +20,7 @@ export function GameStateEditor({progress,setProgress}:{progress:Progress;setPro
   <label className="field-label">PERSONAS (ONE PER LINE)<textarea key={`personas-${(game.personas??[]).join('|')}`} aria-label="Persona names" defaultValue={(game.personas??[]).join('\n')} onBlur={e=>update({personas:list(e.target.value)})}/></label>
   <h3>Dungeon progress</h3><div className="stats-grid">{dungeons.map(name=><label key={name}>{name}<select aria-label={`${name} dungeon status`} value={game.dungeons?.[name]??'unknown'} onChange={e=>update({dungeons:{...game.dungeons,[name]:e.target.value as 'unknown'|'not-started'|'active'|'complete'}})}><option value="unknown">Unknown</option><option value="not-started">Not started</option><option value="active">Active</option><option value="complete">Complete</option></select></label>)}</div>
   {(['jobs','clubs','items'] as const).map(field=><label className="field-label" key={field}>{field.toUpperCase()} (ONE PER LINE)<textarea key={`${field}-${(game[field]??[]).join('|')}`} aria-label={`Game ${field}`} defaultValue={(game[field]??[]).join('\n')} onBlur={e=>update({[field]:list(e.target.value)})}/></label>)}
-  <label className="field-label">QUESTS (NAME = ACTIVE OR COMPLETE)<textarea key={`quests-${JSON.stringify(game.quests??{})}`} aria-label="Game quests" defaultValue={Object.entries(game.quests??{}).map(([k,v])=>`${k} = ${v}`).join('\n')} onBlur={e=>{const entries=list(e.target.value).map(x=>x.split('=').map(y=>y.trim()));if(entries.every(([k,v])=>k&&(v==='active'||v==='complete')))update({quests:Object.fromEntries(entries)})}}/></label>
-  <label className="field-label">DECISIONS (NAME = CHOICE)<textarea key={`decisions-${JSON.stringify(game.decisions??{})}`} aria-label="Game decisions" defaultValue={Object.entries(game.decisions??{}).map(([k,v])=>`${k} = ${v}`).join('\n')} onBlur={e=>{const entries=list(e.target.value).map(x=>x.split('=').map(y=>y.trim()));if(entries.every(([k,v])=>k&&v))update({decisions:Object.fromEntries(entries)})}}/></label>
+  <label className="field-label">QUESTS (NAME = ACTIVE OR COMPLETE)<textarea key={`quests-${JSON.stringify(game.quests??{})}`} aria-label="Game quests" defaultValue={Object.entries(game.quests??{}).map(([k,v])=>`${k} = ${v}`).join('\n')} onBlur={e=>{const entries=list(e.target.value).map(x=>x.split('=').map(y=>y.trim()));const valid=entries.every(row=>row.length===2&&!!row[0]&&(row[1]==='active'||row[1]==='complete'));setErrors(s=>({...s,quests:!valid}));if(valid)update({quests:Object.fromEntries(entries)})}}/></label>{errors.quests&&<p role="alert">Quest entries were not saved. Use one name = active or name = complete per line.</p>}
+  <label className="field-label">DECISIONS (NAME = CHOICE)<textarea key={`decisions-${JSON.stringify(game.decisions??{})}`} aria-label="Game decisions" defaultValue={Object.entries(game.decisions??{}).map(([k,v])=>`${k} = ${v}`).join('\n')} onBlur={e=>{const entries=list(e.target.value).map(x=>x.split('=').map(y=>y.trim()));const valid=entries.every(row=>row.length===2&&!!row[0]&&!!row[1]);setErrors(s=>({...s,decisions:!valid}));if(valid)update({decisions:Object.fromEntries(entries)})}}/></label>{errors.decisions&&<p role="alert">Decision entries were not saved. Use one name = choice per line.</p>}
  </details>
 }

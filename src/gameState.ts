@@ -7,6 +7,7 @@ export type GameState={
  quests?:Record<string,'active'|'complete'>;
  jobs?:string[]; clubs?:string[]; decisions?:Record<string,string>;
  items?:string[]; level?:number; money?:number;
+ legacyMigrated?:boolean;
 };
 const record=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const strings=(v:unknown)=>Array.isArray(v)&&v.length<=500&&v.every(x=>typeof x==='string'&&x.length<=200);
@@ -22,6 +23,6 @@ export function validGameState(v:unknown):v is GameState{
  (v.quests===undefined||stringMap(v.quests,['active','complete']))&&
  (v.decisions===undefined||stringMap(v.decisions))&&
  ['personaArcana','personas','jobs','clubs','items'].every(k=>v[k]===undefined||strings(v[k]))&&
- (v.inventoryKnown===undefined||typeof v.inventoryKnown==='boolean')&&
+ (v.inventoryKnown===undefined||typeof v.inventoryKnown==='boolean')&&(v.legacyMigrated===undefined||typeof v.legacyMigrated==='boolean')&&
  (v.level===undefined||validNumber(v.level,1,99))&&(v.money===undefined||validNumber(v.money,0,999999999));
 }

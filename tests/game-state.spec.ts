@@ -20,3 +20,14 @@ test('imports game state and checklist atomically while rejecting malformed stat
  await file.setInputFiles({name:'progress.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});await expect(page.getByRole('status')).toHaveText('Progress imported.');await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.planner')||'{}').tasks?.['2011-05-01:x'])).toBe('done');
  await file.setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...data,progress:{...data.progress,game:{level:200}}}))});await expect(page.getByRole('status')).toContainText('Invalid progress file');await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.progress')||'{}').game?.level)).toBe(20);
 });
+test('merges legacy fields once without overwriting saved fields, and clearing lists persists',async({page})=>{
+ await page.addInitScript(()=>{if(localStorage.getItem('seeded'))return;localStorage.setItem('seeded','1');localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:[],notes:{},game:{level:12,readiness:{Chariot:'not-ready'},jobs:['Hospital']}}));localStorage.setItem('p4g.v1.scheduler',JSON.stringify({readiness:{Chariot:'ready'},personaArcana:['Magician'],inventoryKnown:true}))});
+ await page.goto('/');await page.getByRole('button',{name:'My Progress',exact:true}).first().click();await page.getByText('Edit game state').click();await expect(page.getByLabel('Game Chariot readiness')).toHaveValue('not-ready');await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.progress')!).game.personaArcana)).toEqual(['Magician']);await page.getByLabel('Game jobs').fill('');await page.getByLabel('Game jobs').blur();await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.progress')!).game.jobs)).toEqual([]);await page.reload();await page.getByRole('button',{name:'My Progress',exact:true}).first().click();await page.getByText('Edit game state').click();await expect(page.getByLabel('Game jobs')).toHaveValue('');
+});
+test('keeps malformed stored progress intact until the player explicitly edits',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('p4g.v1.progress','{broken'));
+ await page.goto('/');await page.waitForTimeout(150);expect(await page.evaluate(()=>localStorage.getItem('p4g.v1.progress'))).toBe('{broken');
+});
+test('invalid quest text is not saved silently',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'My Progress',exact:true}).first().click();await page.getByText('Edit game state').click();await page.getByLabel('Game quests').fill('Cat = maybe');await page.getByLabel('Game quests').blur();await expect(page.getByRole('alert')).toContainText('not saved');
+});
