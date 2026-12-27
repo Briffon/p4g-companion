@@ -45,10 +45,12 @@ function urgency(arcana:string|undefined,date:string,state:AdaptiveState){
 }
 /** Returns only user-recorded active rescues, never infers story progress from a calendar. */
 export function nextActiveRescue(state:AdaptiveState,date=state.date){return rescueDeadlines.filter(d=>state.dungeons?.[d.id]==='active'&&dayDiff(date,d.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0]}
-export type DeadlineEstimate={arcana:string;target:number;date:string;remainingRanks:number|null;daysLeft:number;warning:string};
+export type DeadlineEstimate={arcana:string;target:number;date:string;remainingRanks:number|null;daysLeft:number;warning:string;conditional:boolean};
 /** Deadline distance is arithmetic only. It does not count feasible meetings or establish a max run. */
 export function estimateDeadlineRisks(state:AdaptiveState):DeadlineEstimate[]{return deadlineItems.map(item=>{
- const date=yearlyDate(item.date);const rank=state.ranks[item.arcana];return {arcana:item.arcana,target:item.target,date,remainingRanks:rank===undefined?null:Math.max(0,item.target-rank),daysLeft:dayDiff(state.date,date),warning:`${item.description} Availability, affinity and feasible rank-up opportunities have not been established.`}
+ const date=yearlyDate(item.date);const rank=state.ranks[item.arcana];const minimum='minimumRank' in item?item.minimumRank:undefined;
+ const prerequisite=minimum===undefined?'':` This is a conditional opportunity requiring ${item.arcana} rank ${minimum}${rank===undefined?'; your rank is unknown':rank<minimum?`; your recorded rank ${rank} does not meet that requirement`:''}, plus story conditions.`;
+ return {arcana:item.arcana,target:item.target,date,remainingRanks:rank===undefined?null:Math.max(0,item.target-rank),daysLeft:dayDiff(state.date,date),conditional:minimum!==undefined,warning:`${item.description}${prerequisite} This is a reminder, not necessarily a hard deadline. Availability, affinity and feasible rank-up opportunities have not been established.`}
  }).filter(item=>item.daysLeft>=0&&(item.remainingRanks===null||item.remainingRanks>0))}
 export function evaluateActivity(activity:Activity,state:AdaptiveState,date:string):Candidate{
  const reasons:string[]=[];let unavailable=false;

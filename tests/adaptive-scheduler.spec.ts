@@ -29,6 +29,12 @@ test('deadline estimates do not promise completion and use actual ranks',()=>{
  const s={...base,date:'2011-10-30',ranks:{Jester:5}};const risks=estimateDeadlineRisks(s);const jester=risks.find(x=>x.arcana==='Jester'&&x.target===6)!;expect(jester.daysLeft).toBe(2);expect(jester.remainingRanks).toBe(1);expect(jester.warning).toContain('not been established');
  expect(estimateDeadlineRisks({...s,ranks:{Jester:6}}).some(x=>x.arcana==='Jester'&&x.target===6)).toBeFalsy();
 });
+test('conditional Jester reminder explains its minimum-rank prerequisite',()=>{
+ const state={...base,date:'2011-12-01',ranks:{Jester:3}};
+ const reminder=estimateDeadlineRisks(state).find(x=>x.arcana==='Jester'&&x.date==='2011-12-07')!;
+ expect(reminder.conditional).toBeTruthy();expect(reminder.warning).toContain('requiring');expect(reminder.warning).toContain('does not meet');expect(reminder.warning).toContain('not necessarily a hard deadline');
+ const unknown=estimateDeadlineRisks({...state,ranks:{}}).find(x=>x.arcana==='Jester'&&x.date==='2011-12-07')!;expect(unknown.remainingRanks).toBeNull();expect(unknown.warning).toContain('rank is unknown');
+});
 test('planning spans the remaining game without changing saved ranks',()=>{
  const state={...base,date:'2011-12-01',ranks:{...base.ranks}};const snapshot=JSON.stringify(state);const slots=generateSchedule(state,365);expect(slots.at(-1)?.date).toBe('2012-03-20');expect(JSON.stringify(state)).toBe(snapshot);
 });
