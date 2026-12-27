@@ -27,3 +27,14 @@ for(const event of entries){if(event.date<='2011-04-20'||event.targetRank<=1||ma
  if(!named.includes(event.arcana))needsReview.push(`${event.date} ${event.arcana} ${event.targetRank}`)
 }
 console.log(`Point-based rank days without matching-Arcana preparation recorded (${needsReview.length}): ${needsReview.join('; ')||'none'}. This is a review signal, not proof of an error.`);
+// Compare explicit baseline checkpoints with selected documented unlock gates.
+// These are conditional on the player actually attaining the source's stat gains.
+const {provisionalStats}=await import('../src/provisionalStats.ts');
+const checkpoints=[];for(const [date,tasks] of Object.entries(provisionalStats))for(const t of tasks)if(t.expectedStat&&t.expectedStatRank)checkpoints.push({date,stat:t.expectedStat,rank:t.expectedStatRank});
+const gates=[{arcana:'Empress',rank:1,stats:{Knowledge:3}},{arcana:'Moon',rank:1,stats:{Courage:3},link:{arcana:'Strength',rank:4}},{arcana:'Hanged Man',rank:1,stats:{Understanding:3}},{arcana:'Devil',rank:1,stats:{Diligence:3}},{arcana:'Death',rank:1,link:{arcana:'Devil',rank:4}},{arcana:'Tower',rank:1,stats:{Understanding:5}},{arcana:'Fortune',rank:1,stats:{Knowledge:5,Courage:5}},{arcana:'Aeon',rank:5,earliest:'2011-07-24'}];
+const gateProblems=[];for(const gate of gates){const event=entries.find(e=>e.arcana===gate.arcana&&e.targetRank===gate.rank);if(!event){gateProblems.push(`${gate.arcana} ${gate.rank}: missing`);continue}
+ for(const [stat,needed] of Object.entries(gate.stats??{})){const have=Math.max(1,...checkpoints.filter(c=>c.stat===stat&&c.date<event.date).map(c=>c.rank));if(have<needed)gateProblems.push(`${event.date} ${gate.arcana} ${gate.rank}: ${stat} expected ${have}, needs ${needed}`)}
+ if(gate.link){const have=Math.max(0,...entries.filter(e=>e.arcana===gate.link.arcana&&e.date<event.date).map(e=>e.targetRank));if(have<gate.link.rank)gateProblems.push(`${event.date} ${gate.arcana} ${gate.rank}: ${gate.link.arcana} expected ${have}, needs ${gate.link.rank}`)}
+ if(gate.earliest&&event.date<gate.earliest)gateProblems.push(`${event.date} ${gate.arcana} ${gate.rank}: before ${gate.earliest}`)
+}
+console.log(`Selected unlock-gate checks (${gates.length}): ${gateProblems.join('; ')||'no source-checkpoint contradictions detected'}. Actual stat gains and other gates remain unverified.`);

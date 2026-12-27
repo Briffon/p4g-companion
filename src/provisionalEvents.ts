@@ -90,6 +90,12 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
       "text": "Baseline activity: spend time with Nanako. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
       "provisional": true,
       "character": "nanako"
+    },
+    {
+      "id": "baseline-bug-net",
+      "period": "Daytime",
+      "text": "Begin obtaining the bug net: talk with the child at the shrine, then return at night to speak with the woman there; revisit the child during the day.",
+      "provisional": true
     }
   ],
   "2011-06-12": [
@@ -278,6 +284,18 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
+    },
+    {
+      "id": "baseline-investigate-2",
+      "period": "Daytime",
+      "text": "Gather the next investigation clues at Junes and the north shopping district.",
+      "provisional": true
+    },
+    {
+      "id": "baseline-scooter-2",
+      "period": "Daytime",
+      "text": "Ride the scooter around the neighborhood, trip 2 of 3.",
+      "provisional": true
     }
   ],
   "2011-07-30": [
@@ -778,6 +796,122 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
       "period": "Preparation",
       "text": "On the eligible final route, one Golden guide suggests around level 80 for the final boss. This is an estimate, not a strict requirement.",
       "provisional": true
+    }
+  ],
+  "2011-05-12": [
+    {
+      "id": "baseline-fox-quest-1",
+      "period": "After School",
+      "text": "Accept the first Fox request and speak with the student near the school lockers. Accepting the request does not use the afternoon.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-05-15": [
+    {
+      "id": "baseline-question-may15",
+      "period": "Evening",
+      "text": "During the story conversation, the baseline selects the neutral response to increase Courage.",
+      "provisional": true
+    }
+  ],
+  "2011-05-27": [
+    {
+      "id": "baseline-book-exchange",
+      "period": "After School",
+      "text": "Optional book exchange: offer a Peach Seed to the reader outside the bookstore for The Gentle Way.",
+      "provisional": true
+    }
+  ],
+  "2011-06-10": [
+    {
+      "id": "baseline-ai-meet",
+      "period": "After School",
+      "text": "Speak with Ai at school to prepare the Moon link; the source specifies Courage rank 3.",
+      "provisional": true,
+      "character": "ai",
+      "arcana": "Moon"
+    },
+    {
+      "id": "baseline-scooter-1",
+      "period": "After School",
+      "text": "Ride the scooter around the neighborhood, trip 1 of 3.",
+      "provisional": true
+    }
+  ],
+  "2011-07-27": [
+    {
+      "id": "baseline-investigate-1",
+      "period": "Daytime",
+      "text": "Gather the first set of investigation clues from Kanji and Dojima.",
+      "provisional": true
+    }
+  ],
+  "2011-07-29": [
+    {
+      "id": "baseline-investigate-3",
+      "period": "Daytime",
+      "text": "Finish gathering the investigation clues near the tofu shop to unlock the next rescue dungeon.",
+      "provisional": true
+    }
+  ],
+  "2011-08-02": [
+    {
+      "id": "baseline-scooter-3",
+      "period": "Daytime",
+      "text": "Ride around the neighborhood a third time to unlock Okina City; the baseline combines this outing with a movie invitation.",
+      "provisional": true
+    }
+  ],
+  "2011-08-06": [
+    {
+      "id": "baseline-long-1",
+      "period": "Daytime",
+      "text": "Take a long-distance scooter ride, trip 1 of 3.",
+      "provisional": true
+    }
+  ],
+  "2011-08-11": [
+    {
+      "id": "baseline-long-2",
+      "period": "Daytime",
+      "text": "Take a long-distance scooter ride, trip 2 of 3.",
+      "provisional": true
+    }
+  ],
+  "2011-08-21": [
+    {
+      "id": "baseline-festival",
+      "period": "Daytime",
+      "text": "The baseline attends the summer festival with an available invite and selects a study-focused wish; it lists The Divine Way as a reward.",
+      "provisional": true
+    }
+  ],
+  "2011-10-05": [
+    {
+      "id": "baseline-long-3",
+      "period": "After School",
+      "text": "Take the third long-distance scooter trip to unlock Shichiri Beach, needed for the final Fox request.",
+      "provisional": true
+    }
+  ],
+  "2011-11-04": [
+    {
+      "id": "baseline-revisit-dungeon",
+      "period": "After School",
+      "text": "Optional quest preparation: visit the earlier dungeon and collect the requested materials; follow the source for the target floors.",
+      "provisional": true
+    }
+  ],
+  "2011-11-20": [
+    {
+      "id": "baseline-november-movie",
+      "period": "Daytime",
+      "text": "If the November rescue is already complete, the baseline suggests a movie outing with Naoto; otherwise the rescue deadline takes priority.",
+      "provisional": true,
+      "character": "naoto",
+      "arcana": "Fortune"
     }
   ]
 };

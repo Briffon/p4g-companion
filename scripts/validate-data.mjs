@@ -1,4 +1,4 @@
-import {characters, arcanas} from '../src/data.ts';
+import {characters, arcanas, statNames} from '../src/data.ts';
 import {answers,deadlineItems} from '../src/answers.ts';
 import {automaticLinks,automaticMilestones,rankGuides} from '../src/rankGuides.ts';
 import {availability} from '../src/availability.ts';
@@ -45,11 +45,13 @@ const {provisionalRoute}=await import('../src/provisionalRoute.ts');
 const {provisionalExtras}=await import('../src/provisionalExtras.ts');
 const {provisionalEvents}=await import('../src/provisionalEvents.ts');
 const {provisionalPreparation}=await import('../src/provisionalPreparation.ts');
+const {provisionalAhead}=await import('../src/provisionalAhead.ts');
+const {provisionalStats}=await import('../src/provisionalStats.ts');
 const plannerMonths=new Set();let plannerCount=0;let plannerErrors=0;const plannerKeys=new Set();
-for(const route of [provisionalRoute,provisionalExtras,provisionalEvents,provisionalPreparation])for(const [date,tasks] of Object.entries(route)){
+for(const route of [provisionalRoute,provisionalExtras,provisionalEvents,provisionalPreparation,provisionalAhead,provisionalStats])for(const [date,tasks] of Object.entries(route)){
  if(!/^20(?:11|12)-\d{2}-\d{2}$/.test(date)||date<'2011-04-11'||date>'2012-03-20'||!Array.isArray(tasks)){console.error(`Invalid planner date: ${date}`);plannerErrors++;continue}
  plannerMonths.add(date.slice(0,7));
- for(const t of tasks){const key=`${date}:${t.id}`;if(!t.id||!t.period||!t.text||t.provisional!==true||t.rank!==undefined||(t.targetRank!==undefined&&(!Number.isInteger(t.targetRank)||t.targetRank<1||t.targetRank>10||!t.arcana))||plannerKeys.has(key)||(t.arcana&&!arcanas.includes(t.arcana))||(t.character&&!ids.has(t.character))){console.error(`Invalid provisional task: ${key}`);plannerErrors++}plannerKeys.add(key);plannerCount++}
+ for(const t of tasks){const key=`${date}:${t.id}`;if(!t.id||!t.period||!t.text||t.provisional!==true||t.rank!==undefined||(t.targetRank!==undefined&&(!Number.isInteger(t.targetRank)||t.targetRank<1||t.targetRank>10||!t.arcana))||(t.expectedStat!==undefined&&(!statNames.includes(t.expectedStat)||!Number.isInteger(t.expectedStatRank)||t.expectedStatRank<1||t.expectedStatRank>5))||plannerKeys.has(key)||(t.arcana&&!arcanas.includes(t.arcana))||(t.character&&!ids.has(t.character))){console.error(`Invalid provisional task: ${key}`);plannerErrors++}plannerKeys.add(key);plannerCount++}
 }
 console.log(`Provisional route outline: ${plannerCount} tasks across ${plannerMonths.size} months; viability is not yet verified.`);
 if(plannerMonths.size!==12||plannerErrors)process.exitCode=1;

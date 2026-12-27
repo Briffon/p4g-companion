@@ -3,7 +3,9 @@ import {provisionalRoute} from './provisionalRoute';
 import {provisionalExtras} from './provisionalExtras';
 import {provisionalEvents} from './provisionalEvents';
 import {provisionalPreparation} from './provisionalPreparation';
-export type PlannerTask={id:string; period:string; text:string; character?:string; arcana?:string; rank?:number; targetRank?:number; bulkRanks?:boolean; reviewWarning?:string; provisional?:boolean};
+import {provisionalAhead} from './provisionalAhead';
+import {provisionalStats} from './provisionalStats';
+export type PlannerTask={id:string; period:string; text:string; character?:string; arcana?:string; rank?:number; targetRank?:number; bulkRanks?:boolean; reviewWarning?:string; expectedStat?:string; expectedStatRank?:number; provisional?:boolean};
 export const plannerSource='https://steamcommunity.com/sharedfiles/filedetails?id=2314361996';
 // Initial verified milestones only; missing days are explicitly unverified, not empty recommendations.
 const opening:Record<string,PlannerTask[]>={
@@ -28,6 +30,6 @@ const dungeonDeadlines:Record<string,string>={
  '2011-11-20':'Confirm the November rescue dungeon is complete by today.',
  '2011-12-24':'On an eligible route, complete the December story dungeon by today; doing it early advances the calendar and can end Marie’s availability.'
 };
-export function tasksForDate(date:string):PlannerTask[]{const school=answers.filter(a=>a.date===date.slice(5)&&a.kind!=='homework').map((a,i)=>({id:`answer-${a.kind}-${a.order??i}`,period:a.kind==='exam'?'Exam':'Class',text:`${a.topic}: ${a.answer}`}));const deadline=dungeonDeadlines[date];return [...school,...(deadline?[{id:"dungeon-deadline",period:"Deadline",text:deadline}]:[]),...(opening[date]??[]),...(provisionalRoute[date]??[]),...(provisionalExtras[date]??[]),...(provisionalEvents[date]??[]),...(provisionalPreparation[date]??[])];}
+export function tasksForDate(date:string):PlannerTask[]{const school=answers.filter(a=>a.date===date.slice(5)).map((a,i)=>({id:`answer-${a.kind}-${a.order??i}`,period:a.kind==='exam'?'Exam':a.kind==='homework'?'Evening':'Class',text:`${a.kind==='homework'?'Optional homework, if you agreed to help: ':''}${a.topic}: ${a.answer}`}));const deadline=dungeonDeadlines[date];return [...school,...(deadline?[{id:"dungeon-deadline",period:"Deadline",text:deadline}]:[]),...(opening[date]??[]),...(provisionalRoute[date]??[]),...(provisionalExtras[date]??[]),...(provisionalEvents[date]??[]),...(provisionalPreparation[date]??[]),...(provisionalAhead[date]??[]),...(provisionalStats[date]??[])];}
 export const startDate='2011-04-11'; export const endDate='2012-03-20';
 export function shiftDate(date:string,days:number){const d=new Date(`${date}T12:00:00Z`);d.setUTCDate(d.getUTCDate()+days);return d.toISOString().slice(0,10)}
