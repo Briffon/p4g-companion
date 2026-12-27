@@ -2,8 +2,8 @@ import {answers} from './answers';
 
 /** Confirmed exclusions are separated from facts that still need an in-game check. */
 export type RuleActivity={id:string;slot:'day'|'evening'};
-export type RuleState={date:string;ranks:Record<string,number>;stats?:Record<string,number>;readiness:Record<string,string>;weather:'unknown'|'clear'|'rain';dungeons?:Record<string,'unknown'|'not-started'|'active'|'complete'>};
-export type RuleResult={unavailable:string[];uncertain:string[]};
+export type RuleState={date:string;ranks:Record<string,number>;stats?:Record<string,number>;readiness:Record<string,string>;weather:'unknown'|'clear'|'rain';dungeons?:Record<string,'unknown'|'not-started'|'active'|'complete'>;confirmations?:Record<string,'available'|'unavailable'>};
+export type RuleResult={unavailable:string[];uncertain:string[];playerConfirmed?:boolean};
 
 // https://megatenwiki.com/wiki/Gameplay:Tohru_Adachi
 // https://steamcommunity.com/sharedfiles/filedetails/?id=2156615735
@@ -26,6 +26,16 @@ export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,da
  if(activity.id==='naoki'&&state.ranks['Hanged Man']===0)startGate('Understanding',state.stats?.Understanding,3);
  if(activity.id==='hisano'&&state.ranks.Death===0)startGate('Devil',state.ranks.Devil,4);
  if(activity.id==='naoto'&&state.ranks.Fortune===0){startGate('Knowledge',state.stats?.Knowledge,5);startGate('Courage',state.stats?.Courage,5)}
+ // https://megatenwiki.com/wiki/Gameplay:Nanako_Dojima
+ // A stat gate can prevent the next rank, but does not establish that all interaction is impossible.
+ if(activity.id==='nanako'&&(state.ranks.Justice===3||state.ranks.Justice===5)){
+  const minimum=state.ranks.Justice===3?3:5;const expression=state.stats?.Expression;
+  if(expression===undefined||expression<minimum)result.uncertain.push(`The next Justice rank requires Expression ${minimum}; ${expression===undefined?'your Expression rank is not recorded':`the saved rank is ${expression}`}. Check whether a non-rank interaction is available.`);
+ }
+ // Sources disagree on which Hierophant ranks require Expression 3 and 4.
+ if(activity.id==='dojima'&&[3,4,5].includes(state.ranks.Hierophant??-1))result.uncertain.push('Sources disagree on the exact Expression gates for the next Hierophant ranks; check the character guide and in-game rank-up prompt.');
+ // https://megatenwiki.com/wiki/Gameplay:Fox
+ if(activity.id==='fox'&&state.ranks.Hermit===9&&(state.stats?.Expression===undefined||state.stats.Expression<5))result.uncertain.push('The final Hermit rank requires Expression 5 after the final request; working on the request may still be possible.');
  if(activity.id==='adachi-day'||activity.id==='adachi-night'){
   if(!adachiDates.has(day)||date.slice(0,4)!=='2011')result.unavailable.push('Adachi is not listed on the Golden-specific Social Link availability calendar for this date.');
   if(activity.slot==='day'&&nightOnly.has(day))result.unavailable.push('Adachi is listed as available only in the evening on this date.');
@@ -51,7 +61,20 @@ export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,da
  }
  // https://clutchpoints.com/gaming/naoki-konishi-hanged-man-social-link-guide
  if(activity.id==='naoki'&&date<'2011-06-08')result.unavailable.push('Naoki’s Social Link initiation is not available before the early-June school introductions.');
+ // https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/social-links
+ if(['yosuke','chie','yukiko','kanji','rise','naoto'].includes(activity.id)&&Object.values(state.dungeons??{}).includes('active'))result.uncertain.push('A rescue is recorded as active. Investigation Team availability may be restricted until it is completed; check in game.');
+ // Baseline and detailed schedules disagree on these Golden-specific Kanji events.
+ // https://megatenwiki.com/wiki/Gameplay:Kanji_Tatsumi
+ // https://steamcommunity.com/sharedfiles/filedetails/?id=2156615735
+ if(activity.id==='kanji'&&date==='2012-01-24')result.uncertain.push('Sources disagree whether this is a normal Social Link visit or a scooter outing. Confirm availability in game.');
+ if(activity.id==='kanji'&&date==='2012-01-14'&&state.ranks.Emperor===6)result.uncertain.push('Sources disagree about the rank 7 story condition on this date. Verify the event in game.');
  if(today&&activity.id==='naoto'&&state.dungeons?.Naoto==='active')result.unavailable.push('Naoto’s rescue is recorded as active; complete it before relying on a meeting.');
  if(activity.slot==='day'&&schoolActivities.has(activity.id)&&datedExams.has(day))result.uncertain.push('An exam is listed today; school, club and character availability may differ.');
+ const confirmation=state.confirmations?.[`${date}:${activity.id}`];
+ if(confirmation==='unavailable')result.unavailable.push('You recorded this activity as unavailable on this date.');
+ if(confirmation==='available'){
+  if(result.unavailable.length)result.uncertain.push('Your availability confirmation conflicts with another recorded or sourced restriction. Check the activity in game.');
+  else {result.playerConfirmed=true;result.uncertain.push('You confirmed availability for this date. Rank-up readiness, affinity and other prerequisites still need verification.');}
+ }
  return result;
 }

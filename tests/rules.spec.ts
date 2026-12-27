@@ -48,3 +48,24 @@ test('known unlock gates block today but never assume that future stats stay unc
  expect(rule('naoto','day','2011-05-23',early).uncertain.join(' ')).toContain('future date');
  expect(rule('naoto','day',early.date,{...early,ranks:{Fortune:1}}).unavailable).toEqual([]);
 });
+test('recorded availability is date-specific and never overrides sourced conflicts',()=>{
+ const yes={...base,confirmations:{'2011-05-20:adachi-day':'available' as const}};
+ const ok=rule('adachi-day','day','2011-05-20',yes);expect(ok.playerConfirmed).toBe(true);expect(ok.uncertain.join(' ')).toContain('Rank-up readiness');
+ const different=rule('adachi-day','day','2011-05-23',yes);expect(different.playerConfirmed).toBeUndefined();
+ const contradiction=rule('adachi-day','day','2011-05-20',{...yes,dungeons:{Kanji:'active'}});expect(contradiction.unavailable.join(' ')).toContain('rescue');expect(contradiction.uncertain.join(' ')).toContain('conflicts');expect(contradiction.playerConfirmed).toBeUndefined();
+ const no=rule('marie','day','2011-05-20',{...base,confirmations:{'2011-05-20:marie':'unavailable'}});expect(no.unavailable.join(' ')).toContain('You recorded');
+});
+test('rank stat requirements do not rule out non-rank visits',()=>{
+ const nanako=rule('nanako','evening',base.date,{...base,ranks:{Justice:3},stats:{Expression:2}});expect(nanako.unavailable).toEqual([]);expect(nanako.uncertain.join(' ')).toContain('Expression 3');
+ const late=rule('nanako','evening',base.date,{...base,ranks:{Justice:5},stats:{Expression:3}});expect(late.uncertain.join(' ')).toContain('Expression 5');
+ const fox=rule('fox','day',base.date,{...base,ranks:{Hermit:9},stats:{Expression:4}});expect(fox.uncertain.join(' ')).toContain('Expression 5');expect(fox.unavailable).toEqual([]);
+ const dojima=rule('dojima','evening',base.date,{...base,ranks:{Hierophant:4}});expect(dojima.uncertain.join(' ')).toContain('Sources disagree');
+});
+test('disputed Kanji dates are not converted into false hard exclusions',()=>{
+ const special=rule('kanji','day','2012-01-24',base);expect(special.unavailable).toEqual([]);expect(special.uncertain.join(' ')).toContain('scooter');
+ const rank=rule('kanji','day','2012-01-14',{...base,ranks:{Emperor:6}});expect(rank.uncertain.join(' ')).toContain('rank 7');
+});
+test('party-member rescue restrictions require an in-game check',()=>{
+ const r=rule('chie','day','2011-05-20',{...base,dungeons:{Kanji:'active'}});expect(r.unavailable).toEqual([]);expect(r.uncertain.join(' ')).toContain('Investigation Team');
+ const done=rule('chie','day','2011-05-20',{...base,dungeons:{Kanji:'complete'}});expect(done.uncertain.join(' ')).not.toContain('Investigation Team');
+});
