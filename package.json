@@ -8,7 +8,8 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "test": "playwright test",
-    "validate:data": "node --experimental-strip-types scripts/validate-data.mjs"
+    "validate:data": "node --experimental-strip-types scripts/validate-data.mjs",
+    "audit:planner": "node --experimental-strip-types scripts/audit-planner.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",

@@ -1,0 +1,18 @@
+import {provisionalRoute} from '../src/provisionalRoute.ts';
+import {provisionalExtras} from '../src/provisionalExtras.ts';
+import {provisionalEvents} from '../src/provisionalEvents.ts';
+import {arcanas} from '../src/data.ts';
+// Structural rank coverage only: this cannot prove affinity, stats, time slots or route viability.
+const early=[{date:'2011-04-16',arcana:'Magician',targetRank:1},{date:'2011-04-17',arcana:'Fool',targetRank:1},{date:'2011-04-18',arcana:'Chariot',targetRank:1},{date:'2011-04-18',arcana:'Aeon',targetRank:1},{date:'2011-04-19',arcana:'Strength',targetRank:1},{date:'2011-04-20',arcana:'Magician',targetRank:2}];
+const entries=[...early];for(const route of [provisionalRoute,provisionalExtras,provisionalEvents])for(const [date,tasks] of Object.entries(route))for(const task of tasks)if(task.arcana&&task.targetRank)entries.push({date,arcana:task.arcana,targetRank:task.targetRank,bulkRanks:task.bulkRanks});
+entries.sort((a,b)=>a.date.localeCompare(b.date)||a.targetRank-b.targetRank);
+const ranks=Object.fromEntries(arcanas.map(a=>[a,0]));const gaps=[];
+for(const event of entries){const previous=ranks[event.arcana];if(event.targetRank>previous+1&&!event.bulkRanks)gaps.push(`${event.date} ${event.arcana} ${previous} → ${event.targetRank}`);ranks[event.arcana]=Math.max(previous,event.targetRank)}
+const unfinished=Object.entries(ranks).filter(([,rank])=>rank<10).map(([arcana,rank])=>`${arcana} ${rank}`);
+console.log(`Provisional rank milestones: ${entries.length}; ranks below 10: ${unfinished.join(', ')||'none'}.`);
+console.log(`Structural jumps requiring review: ${gaps.length?gaps.join('; '):'none detected'}.`);
+console.log('This does not verify availability, affinity, stat gates, conditional branches, dungeon timing or actual completion.');
+// Typical weekdays are a review heuristic; holidays, special dates, weather and story events can override them.
+const typical={Temperance:[1,5,6],Devil:[3,4,5],Tower:[2,4,6],Death:[0], 'Hanged Man':[1,2,3,4],Moon:[3,4,5],Lovers:[0,5,6],Chariot:[1,2,4,6],Emperor:[0,3,4,6]};
+const exceptions=entries.filter(e=>typical[e.arcana]&&e.targetRank>1&&!typical[e.arcana].includes(new Date(`${e.date}T12:00:00Z`).getUTCDay()));
+console.log(`Typical-weekday exceptions to review (${exceptions.length}): ${exceptions.map(e=>`${e.date} ${e.arcana} ${e.targetRank}`).join('; ')||'none'}.`);

@@ -58,6 +58,12 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline: gather information for Kanji's rescue, step 2/2. Consult the source for the specific contacts.",
       "provisional": true
+    },
+    {
+      "id": "boss-prep-2",
+      "period": "Preparation",
+      "text": "Preparation estimate for the second rescue boss: around levels 25–28. The baseline allows an early visit; confirm the investigation prerequisite first.",
+      "provisional": true
     }
   ],
   "2011-06-03": [
@@ -117,7 +123,8 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hanged Man rank 1. Return the handkerchief; Understanding rank 3 is required.",
       "provisional": true,
       "character": "naoki",
-      "arcana": "Hanged Man"
+      "arcana": "Hanged Man",
+      "targetRank": 1
     }
   ],
   "2011-06-25": [
@@ -131,6 +138,12 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
       "id": "baseline-rescue-rise",
       "period": "After School",
       "text": "After the investigation, the baseline recommends completing the third rescue dungeon today; Star rank 2 requires that completion.",
+      "provisional": true
+    },
+    {
+      "id": "boss-prep-3",
+      "period": "Preparation",
+      "text": "Preparation estimates for the third rescue boss range from about level 35 to 40. Plan for consecutive fights and bring recovery items.",
       "provisional": true
     }
   ],
@@ -293,6 +306,12 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
       "period": "Daytime",
       "text": "Baseline: complete the fourth rescue dungeon. Consult the source for preparation and prerequisites.",
       "provisional": true
+    },
+    {
+      "id": "boss-prep-4",
+      "period": "Preparation",
+      "text": "Preparation estimate for the fourth rescue boss: around level 45. Check the full boss guide for mechanics and equipment.",
+      "provisional": true
     }
   ],
   "2011-08-24": [
@@ -363,6 +382,12 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
       "id": "baseline-event-39",
       "period": "After School",
       "text": "Baseline: complete the rescue dungeon for Naoto. Consult the source for requirements.",
+      "provisional": true
+    },
+    {
+      "id": "boss-prep-5",
+      "period": "Preparation",
+      "text": "Preparation estimate for the fifth rescue boss: around levels 50–55. Consult the source for boss mechanics.",
       "provisional": true
     }
   ],
@@ -495,7 +520,8 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fool rank 9 (story-driven).",
       "provisional": true,
       "character": "team",
-      "arcana": "Fool"
+      "arcana": "Fool",
+      "targetRank": 9
     }
   ],
   "2011-11-12": [
@@ -686,6 +712,12 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "The baseline recommends completing the November rescue dungeon today; some later story milestones depend on completion.",
       "provisional": true
+    },
+    {
+      "id": "boss-prep-6",
+      "period": "Preparation",
+      "text": "Preparation estimate for the November rescue boss: around level 60 or higher. Consult the source for boss mechanics.",
+      "provisional": true
     }
   ],
   "2011-12-22": [
@@ -693,6 +725,12 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
       "id": "baseline-december-dungeon",
       "period": "After School",
       "text": "On an eligible route, the baseline completes the December dungeon today. Clearing it earlier skips available days; complete Marie’s link first.",
+      "provisional": true
+    },
+    {
+      "id": "boss-prep-7",
+      "period": "Preparation",
+      "text": "Preparation estimate for the December boss: around level 70. This event is route-dependent; finish Marie’s link first.",
       "provisional": true
     }
   ],
@@ -724,6 +762,22 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
       "provisional": true,
       "character": "naoki",
       "arcana": "Hanged Man"
+    }
+  ],
+  "2011-04-21": [
+    {
+      "id": "boss-prep-1",
+      "period": "Preparation",
+      "text": "Preparation estimate: one Golden guide suggests levels 12–15 for the first boss, while another recommends above 17. Bring healing and consider fire resistance; difficulty and equipment matter.",
+      "provisional": true
+    }
+  ],
+  "2012-03-20": [
+    {
+      "id": "boss-prep-8",
+      "period": "Preparation",
+      "text": "On the eligible final route, one Golden guide suggests around level 80 for the final boss. This is an estimate, not a strict requirement.",
+      "provisional": true
     }
   ]
 };

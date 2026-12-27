@@ -8,7 +8,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Magician rank 3. Location: Classroom Building 2F. Carry a Magician Persona.",
       "provisional": true,
       "arcana": "Magician",
-      "character": "yosuke"
+      "character": "yosuke",
+      "targetRank": 3
     },
     {
       "id": "baseline-11",
@@ -23,7 +24,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Strength rank 2. Location: Classroom Building 2F. Carry a Strength Persona.",
       "provisional": true,
-      "arcana": "Strength"
+      "arcana": "Strength",
+      "targetRank": 2
     },
     {
       "id": "baseline-13",
@@ -39,7 +41,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Magician rank 4. Location: Junes. Carry a Magician Persona.",
       "provisional": true,
       "arcana": "Magician",
-      "character": "yosuke"
+      "character": "yosuke",
+      "targetRank": 4
     },
     {
       "id": "baseline-15",
@@ -54,7 +57,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Sun rank 1.",
       "provisional": true,
-      "arcana": "Sun"
+      "arcana": "Sun",
+      "targetRank": 1
     },
     {
       "id": "baseline-17",
@@ -70,7 +74,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Chariot rank 2. Location: School Rooftop. Carry a Chariot Persona.",
       "provisional": true,
       "arcana": "Chariot",
-      "character": "chie"
+      "character": "chie",
+      "targetRank": 2
     }
   ],
   "2011-04-27": [
@@ -87,7 +92,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After Class",
       "text": "Baseline target: Sun rank 2. Location: Classroom Building 2F. Carry a Sun Persona.",
       "provisional": true,
-      "arcana": "Sun"
+      "arcana": "Sun",
+      "targetRank": 2
     },
     {
       "id": "baseline-21",
@@ -111,7 +117,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fool rank 2 (story-driven).",
       "provisional": true,
       "arcana": "Fool",
-      "character": "team"
+      "character": "team",
+      "targetRank": 2
     },
     {
       "id": "baseline-24",
@@ -127,7 +134,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Aeon rank 2. Location: Shopping District, South.",
       "provisional": true,
       "arcana": "Aeon",
-      "character": "marie"
+      "character": "marie",
+      "targetRank": 2
     },
     {
       "id": "baseline-26",
@@ -157,7 +165,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Justice rank 1 (story-driven).",
       "provisional": true,
       "arcana": "Justice",
-      "character": "nanako"
+      "character": "nanako",
+      "targetRank": 1
     },
     {
       "id": "baseline-30",
@@ -173,7 +182,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Chariot rank 3. Location: Shopping District, South. Carry a Chariot Persona.",
       "provisional": true,
       "arcana": "Chariot",
-      "character": "chie"
+      "character": "chie",
+      "targetRank": 3
     },
     {
       "id": "baseline-32",
@@ -189,7 +199,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hermit rank 1 (story-driven).",
       "provisional": true,
       "arcana": "Hermit",
-      "character": "fox"
+      "character": "fox",
+      "targetRank": 1
     },
     {
       "id": "baseline-34",
@@ -205,7 +216,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hierophant rank 1.",
       "provisional": true,
       "arcana": "Hierophant",
-      "character": "dojima"
+      "character": "dojima",
+      "targetRank": 1
     }
   ],
   "2011-05-07": [
@@ -223,7 +235,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Magician rank 5. Location: Junes. Carry a Magician Persona.",
       "provisional": true,
       "arcana": "Magician",
-      "character": "yosuke"
+      "character": "yosuke",
+      "targetRank": 5
     },
     {
       "id": "baseline-38",
@@ -238,7 +251,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Strength rank 3. Location: Classroom Building 2F. Carry a Strength Persona.",
       "provisional": true,
-      "arcana": "Strength"
+      "arcana": "Strength",
+      "targetRank": 3
     }
   ],
   "2011-05-13": [
@@ -248,7 +262,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Jester rank 1.",
       "provisional": true,
       "arcana": "Jester",
-      "character": "adachi"
+      "character": "adachi",
+      "targetRank": 1
     }
   ],
   "2011-05-17": [
@@ -258,7 +273,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Priestess rank 1 (story-driven).",
       "provisional": true,
       "arcana": "Priestess",
-      "character": "yukiko"
+      "character": "yukiko",
+      "targetRank": 1
     }
   ],
   "2011-05-18": [
@@ -268,7 +284,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fool rank 3 (story-driven).",
       "provisional": true,
       "arcana": "Fool",
-      "character": "team"
+      "character": "team",
+      "targetRank": 3
     },
     {
       "id": "baseline-43",
@@ -276,7 +293,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hermit rank 2.",
       "provisional": true,
       "arcana": "Hermit",
-      "character": "fox"
+      "character": "fox",
+      "targetRank": 2
     },
     {
       "id": "baseline-44",
@@ -284,7 +302,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Justice rank 2. Location: Dojima Residence. Carry a Justice Persona.",
       "provisional": true,
       "arcana": "Justice",
-      "character": "nanako"
+      "character": "nanako",
+      "targetRank": 2
     }
   ],
   "2011-05-19": [
@@ -294,7 +313,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Empress rank 1.",
       "provisional": true,
       "arcana": "Empress",
-      "character": "margaret"
+      "character": "margaret",
+      "targetRank": 1
     }
   ],
   "2011-05-20": [
@@ -304,7 +324,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Temperance rank 1. Location: Day Care (Bus Stop, Shopping District, South).",
       "provisional": true,
       "arcana": "Temperance",
-      "character": "eri"
+      "character": "eri",
+      "targetRank": 1
     },
     {
       "id": "baseline-47",
@@ -320,7 +341,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Temperance rank 2. Location: Day Care (Bus Stop, Shopping District, South). Carry a Temperance Persona.",
       "provisional": true,
       "arcana": "Temperance",
-      "character": "eri"
+      "character": "eri",
+      "targetRank": 2
     },
     {
       "id": "baseline-49",
@@ -336,7 +358,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Priestess rank 2. Location: Shopping District, South. Carry a Priestess Persona.",
       "provisional": true,
       "arcana": "Priestess",
-      "character": "yukiko"
+      "character": "yukiko",
+      "targetRank": 2
     },
     {
       "id": "baseline-51",
@@ -352,7 +375,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Jester rank 2. Location: Junes. Carry a Jester Persona.",
       "provisional": true,
       "arcana": "Jester",
-      "character": "adachi"
+      "character": "adachi",
+      "targetRank": 2
     },
     {
       "id": "baseline-53",
@@ -368,7 +392,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Priestess rank 3. Location: Classroom Building 1F. Carry a Priestess Persona.",
       "provisional": true,
       "arcana": "Priestess",
-      "character": "yukiko"
+      "character": "yukiko",
+      "targetRank": 3
     }
   ],
   "2011-05-25": [
@@ -378,7 +403,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Priestess rank 4. Location: Classroom Building 1F. Carry a Priestess Persona.",
       "provisional": true,
       "arcana": "Priestess",
-      "character": "yukiko"
+      "character": "yukiko",
+      "targetRank": 4
     },
     {
       "id": "baseline-56",
@@ -394,7 +420,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Priestess rank 5. Location: Classroom Building 1F. Carry a Priestess Persona.",
       "provisional": true,
       "arcana": "Priestess",
-      "character": "yukiko"
+      "character": "yukiko",
+      "targetRank": 5
     },
     {
       "id": "baseline-58",
@@ -402,7 +429,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hierophant rank 2. Location: Dojima Residence. Carry a Hierophant Persona.",
       "provisional": true,
       "arcana": "Hierophant",
-      "character": "dojima"
+      "character": "dojima",
+      "targetRank": 2
     }
   ],
   "2011-05-27": [
@@ -412,7 +440,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Temperance rank 3. Location: Day Care (Bus Stop, Shopping District, South).",
       "provisional": true,
       "arcana": "Temperance",
-      "character": "eri"
+      "character": "eri",
+      "targetRank": 3
     },
     {
       "id": "baseline-60",
@@ -428,7 +457,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Chariot rank 4. Location: School Rooftop. Carry a Chariot Persona.",
       "provisional": true,
       "arcana": "Chariot",
-      "character": "chie"
+      "character": "chie",
+      "targetRank": 4
     },
     {
       "id": "baseline-62",
@@ -436,7 +466,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hierophant rank 3. Location: Dojima Residence. Carry a Hierophant Persona.",
       "provisional": true,
       "arcana": "Hierophant",
-      "character": "dojima"
+      "character": "dojima",
+      "targetRank": 3
     }
   ],
   "2011-05-29": [
@@ -454,7 +485,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Chariot rank 5. Location: School Rooftop. Carry a Chariot Persona.",
       "provisional": true,
       "arcana": "Chariot",
-      "character": "chie"
+      "character": "chie",
+      "targetRank": 5
     }
   ],
   "2011-05-31": [
@@ -463,7 +495,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Strength rank 4. Location: Classroom Building 2F. Carry a Strength Persona.",
       "provisional": true,
-      "arcana": "Strength"
+      "arcana": "Strength",
+      "targetRank": 4
     }
   ],
   "2011-06-01": [
@@ -472,7 +505,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Strength rank 5. Location: Classroom Building 2F. Carry a Strength Persona.",
       "provisional": true,
-      "arcana": "Strength"
+      "arcana": "Strength",
+      "targetRank": 5
     },
     {
       "id": "baseline-67",
@@ -487,7 +521,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Sun rank 3. Location: Classroom Building 2F. Carry a Sun Persona.",
       "provisional": true,
-      "arcana": "Sun"
+      "arcana": "Sun",
+      "targetRank": 3
     },
     {
       "id": "baseline-69",
@@ -495,7 +530,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Justice rank 3. Location: Dojima Residence. Carry a Justice Persona.",
       "provisional": true,
       "arcana": "Justice",
-      "character": "nanako"
+      "character": "nanako",
+      "targetRank": 3
     }
   ],
   "2011-06-04": [
@@ -513,7 +549,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Chariot rank 6. Location: Shopping District, South. Carry a Chariot Persona.",
       "provisional": true,
       "arcana": "Chariot",
-      "character": "chie"
+      "character": "chie",
+      "targetRank": 6
     }
   ],
   "2011-06-06": [
@@ -523,7 +560,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fool rank 4 (story-driven).",
       "provisional": true,
       "arcana": "Fool",
-      "character": "team"
+      "character": "team",
+      "targetRank": 4
     },
     {
       "id": "baseline-73",
@@ -531,7 +569,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hierophant rank 4. Location: Dojima Residence. Carry a Hierophant Persona.",
       "provisional": true,
       "arcana": "Hierophant",
-      "character": "dojima"
+      "character": "dojima",
+      "targetRank": 4
     }
   ],
   "2011-06-07": [
@@ -557,7 +596,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Emperor rank 1.",
       "provisional": true,
       "arcana": "Emperor",
-      "character": "kanji"
+      "character": "kanji",
+      "targetRank": 1
     },
     {
       "id": "baseline-77",
@@ -581,7 +621,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Chariot rank 7. Location: School Rooftop. Carry a Chariot Persona.",
       "provisional": true,
       "arcana": "Chariot",
-      "character": "chie"
+      "character": "chie",
+      "targetRank": 7
     },
     {
       "id": "baseline-80",
@@ -589,7 +630,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Justice rank 4. Location: Dojima Residence. Carry a Justice Persona.",
       "provisional": true,
       "arcana": "Justice",
-      "character": "nanako"
+      "character": "nanako",
+      "targetRank": 4
     }
   ],
   "2011-06-12": [
@@ -599,7 +641,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hierophant rank 5. Location: Dojima Residence. Carry a Hierophant Persona.",
       "provisional": true,
       "arcana": "Hierophant",
-      "character": "dojima"
+      "character": "dojima",
+      "targetRank": 5
     }
   ],
   "2011-06-13": [
@@ -616,7 +659,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Sun rank 4. Location: Classroom Building 2F. Carry a Sun Persona.",
       "provisional": true,
-      "arcana": "Sun"
+      "arcana": "Sun",
+      "targetRank": 4
     }
   ],
   "2011-06-16": [
@@ -634,7 +678,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Aeon rank 3. Location: Shopping District, South. Carry a Aeon Persona.",
       "provisional": true,
       "arcana": "Aeon",
-      "character": "marie"
+      "character": "marie",
+      "targetRank": 3
     }
   ],
   "2011-06-20": [
@@ -644,7 +689,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Priestess rank 6. Location: Classroom Building 1F. Carry a Priestess Persona.",
       "provisional": true,
       "arcana": "Priestess",
-      "character": "yukiko"
+      "character": "yukiko",
+      "targetRank": 6
     }
   ],
   "2011-06-21": [
@@ -654,14 +700,16 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Moon rank 1.",
       "provisional": true,
       "arcana": "Moon",
-      "character": "ai"
+      "character": "ai",
+      "targetRank": 1
     },
     {
       "id": "baseline-88",
       "period": "After School",
       "text": "Baseline target: Sun rank 5. Location: Classroom Building 2F. Carry a Sun Persona.",
       "provisional": true,
-      "arcana": "Sun"
+      "arcana": "Sun",
+      "targetRank": 5
     }
   ],
   "2011-06-24": [
@@ -671,7 +719,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Star rank 1 (story-driven).",
       "provisional": true,
       "arcana": "Star",
-      "character": "teddie"
+      "character": "teddie",
+      "targetRank": 1
     },
     {
       "id": "baseline-90",
@@ -679,7 +728,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Justice rank 5. Location: Dojima Residence. Carry a Justice Persona.",
       "provisional": true,
       "arcana": "Justice",
-      "character": "nanako"
+      "character": "nanako",
+      "targetRank": 5
     }
   ],
   "2011-06-25": [
@@ -689,7 +739,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Star rank 2 (story-driven).",
       "provisional": true,
       "arcana": "Star",
-      "character": "teddie"
+      "character": "teddie",
+      "targetRank": 2
     }
   ],
   "2011-06-26": [
@@ -699,7 +750,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Aeon rank 4. Location: Shopping District, South. Carry a Aeon Persona.",
       "provisional": true,
       "arcana": "Aeon",
-      "character": "marie"
+      "character": "marie",
+      "targetRank": 4
     },
     {
       "id": "baseline-93",
@@ -707,7 +759,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Jester rank 3. Location: Shopping District, South. Carry a Jester Persona.",
       "provisional": true,
       "arcana": "Jester",
-      "character": "adachi"
+      "character": "adachi",
+      "targetRank": 3
     }
   ],
   "2011-06-27": [
@@ -717,7 +770,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Magician rank 6. Location: Classroom Building 2F. Carry a Magician Persona.",
       "provisional": true,
       "arcana": "Magician",
-      "character": "yosuke"
+      "character": "yosuke",
+      "targetRank": 6
     },
     {
       "id": "baseline-95",
@@ -725,7 +779,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hierophant rank 6. Location: Dojima Residence. Carry a Hierophant Persona.",
       "provisional": true,
       "arcana": "Hierophant",
-      "character": "dojima"
+      "character": "dojima",
+      "targetRank": 6
     }
   ],
   "2011-06-28": [
@@ -734,7 +789,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Strength rank 6. Location: Classroom Building 2F. Carry a Strength Persona.",
       "provisional": true,
-      "arcana": "Strength"
+      "arcana": "Strength",
+      "targetRank": 6
     },
     {
       "id": "baseline-97",
@@ -742,7 +798,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Jester rank 4. Location: Shopping District, South. Carry a Jester Persona.",
       "provisional": true,
       "arcana": "Jester",
-      "character": "adachi"
+      "character": "adachi",
+      "targetRank": 4
     }
   ],
   "2011-06-30": [
@@ -752,7 +809,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Chariot rank 8. Location: School Rooftop. Carry a Chariot Persona.",
       "provisional": true,
       "arcana": "Chariot",
-      "character": "chie"
+      "character": "chie",
+      "targetRank": 8
     },
     {
       "id": "baseline-99",
@@ -760,7 +818,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Devil rank 1. Location: Hospital (Bus Stop, Shopping District, South).",
       "provisional": true,
       "arcana": "Devil",
-      "character": "sayoko"
+      "character": "sayoko",
+      "targetRank": 1
     }
   ],
   "2011-07-01": [
@@ -770,7 +829,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hermit rank 3.",
       "provisional": true,
       "arcana": "Hermit",
-      "character": "fox"
+      "character": "fox",
+      "targetRank": 3
     },
     {
       "id": "baseline-101",
@@ -778,7 +838,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Devil rank 2. Location: Hospital (Bus Stop, Shopping District, South). Carry a Devil Persona.",
       "provisional": true,
       "arcana": "Devil",
-      "character": "sayoko"
+      "character": "sayoko",
+      "targetRank": 2
     }
   ],
   "2011-07-02": [
@@ -802,7 +863,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Magician rank 7. Location: Junes. Carry a Magician Persona.",
       "provisional": true,
       "arcana": "Magician",
-      "character": "yosuke"
+      "character": "yosuke",
+      "targetRank": 7
     },
     {
       "id": "baseline-105",
@@ -818,7 +880,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Magician rank 8. Location: Classroom Building 2F. Carry a Magician Persona.",
       "provisional": true,
       "arcana": "Magician",
-      "character": "yosuke"
+      "character": "yosuke",
+      "targetRank": 8
     },
     {
       "id": "baseline-107",
@@ -833,7 +896,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Strength rank 7. Location: Classroom Building 2F. Carry a Strength Persona.",
       "provisional": true,
-      "arcana": "Strength"
+      "arcana": "Strength",
+      "targetRank": 7
     },
     {
       "id": "baseline-109",
@@ -849,7 +913,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Moon rank 2. Location: Classroom Building 1F. Carry a Moon Persona.",
       "provisional": true,
       "arcana": "Moon",
-      "character": "ai"
+      "character": "ai",
+      "targetRank": 2
     }
   ],
   "2011-07-07": [
@@ -859,7 +924,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Devil rank 3. Location: Hospital (Bus Stop, Shopping District, South). Carry a Devil Persona.",
       "provisional": true,
       "arcana": "Devil",
-      "character": "sayoko"
+      "character": "sayoko",
+      "targetRank": 3
     }
   ],
   "2011-07-08": [
@@ -869,7 +935,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hermit rank 4.",
       "provisional": true,
       "arcana": "Hermit",
-      "character": "fox"
+      "character": "fox",
+      "targetRank": 4
     },
     {
       "id": "baseline-113",
@@ -877,7 +944,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Devil rank 4. Location: Hospital (Bus Stop, Shopping District, South). Carry a Devil Persona.",
       "provisional": true,
       "arcana": "Devil",
-      "character": "sayoko"
+      "character": "sayoko",
+      "targetRank": 4
     }
   ],
   "2011-07-09": [
@@ -903,7 +971,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Jester rank 5. Location: Shopping District, South. Carry a Jester Persona.",
       "provisional": true,
       "arcana": "Jester",
-      "character": "adachi"
+      "character": "adachi",
+      "targetRank": 5
     }
   ],
   "2011-07-13": [
@@ -913,7 +982,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Priestess rank 7. Location: Classroom Building 1F. Carry a Priestess Persona.",
       "provisional": true,
       "arcana": "Priestess",
-      "character": "yukiko"
+      "character": "yukiko",
+      "targetRank": 7
     },
     {
       "id": "baseline-118",
@@ -929,7 +999,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Chariot rank 9. Location: School Rooftop. Carry a Chariot Persona.",
       "provisional": true,
       "arcana": "Chariot",
-      "character": "chie"
+      "character": "chie",
+      "targetRank": 9
     },
     {
       "id": "baseline-120",
@@ -937,7 +1008,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Devil rank 5. Location: Hospital (Bus Stop, Shopping District, South). Carry a Devil Persona.",
       "provisional": true,
       "arcana": "Devil",
-      "character": "sayoko"
+      "character": "sayoko",
+      "targetRank": 5
     }
   ],
   "2011-07-16": [
@@ -969,7 +1041,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Death rank 1.",
       "provisional": true,
       "arcana": "Death",
-      "character": "hisano"
+      "character": "hisano",
+      "targetRank": 1
     },
     {
       "id": "baseline-125",
@@ -985,7 +1058,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Lovers rank 1 (story-driven).",
       "provisional": true,
       "arcana": "Lovers",
-      "character": "rise"
+      "character": "rise",
+      "targetRank": 1
     }
   ],
   "2011-07-24": [
@@ -995,7 +1069,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Death rank 2. Location: Samegawa Riverbank.",
       "provisional": true,
       "arcana": "Death",
-      "character": "hisano"
+      "character": "hisano",
+      "targetRank": 2
     },
     {
       "id": "baseline-128",
@@ -1018,7 +1093,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Sun rank 6. Location: Classroom Building 2F. Carry a Sun Persona.",
       "provisional": true,
-      "arcana": "Sun"
+      "arcana": "Sun",
+      "targetRank": 6
     },
     {
       "id": "baseline-131",
@@ -1026,7 +1102,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Star rank 3 (story-driven).",
       "provisional": true,
       "arcana": "Star",
-      "character": "teddie"
+      "character": "teddie",
+      "targetRank": 3
     }
   ],
   "2011-07-27": [
@@ -1036,7 +1113,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fool rank 7 (story-driven).",
       "provisional": true,
       "arcana": "Fool",
-      "character": "team"
+      "character": "team",
+      "targetRank": 7
     },
     {
       "id": "baseline-133",
@@ -1044,7 +1122,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hermit rank 5.",
       "provisional": true,
       "arcana": "Hermit",
-      "character": "fox"
+      "character": "fox",
+      "targetRank": 5
     },
     {
       "id": "baseline-134",
@@ -1060,7 +1139,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Devil rank 6. Location: Hospital (Bus Stop, Shopping District, South). Carry a Devil Persona.",
       "provisional": true,
       "arcana": "Devil",
-      "character": "sayoko"
+      "character": "sayoko",
+      "targetRank": 6
     }
   ],
   "2011-07-29": [
@@ -1070,7 +1150,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Temperance rank 4. Location: Day Care (Bus Stop, Shopping District, South). Carry a Temperance Persona.",
       "provisional": true,
       "arcana": "Temperance",
-      "character": "eri"
+      "character": "eri",
+      "targetRank": 4
     },
     {
       "id": "baseline-137",
@@ -1086,7 +1167,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Temperance rank 5. Location: Day Care (Bus Stop, Shopping District, South). Carry a Temperance Persona.",
       "provisional": true,
       "arcana": "Temperance",
-      "character": "eri"
+      "character": "eri",
+      "targetRank": 5
     }
   ],
   "2011-07-31": [
@@ -1096,7 +1178,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Death rank 3. Location: Samegawa Riverbank.",
       "provisional": true,
       "arcana": "Death",
-      "character": "hisano"
+      "character": "hisano",
+      "targetRank": 3
     }
   ],
   "2011-08-01": [
@@ -1106,7 +1189,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Star rank 4 (story-driven).",
       "provisional": true,
       "arcana": "Star",
-      "character": "teddie"
+      "character": "teddie",
+      "targetRank": 4
     }
   ],
   "2011-08-02": [
@@ -1124,7 +1208,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Aeon rank 5. Location: Shopping District, South. Carry a Aeon Persona.",
       "provisional": true,
       "arcana": "Aeon",
-      "character": "marie"
+      "character": "marie",
+      "targetRank": 5
     },
     {
       "id": "baseline-143",
@@ -1132,7 +1217,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Devil rank 7. Location: Hospital (Bus Stop, Shopping District, South). Carry a Devil Persona.",
       "provisional": true,
       "arcana": "Devil",
-      "character": "sayoko"
+      "character": "sayoko",
+      "targetRank": 7
     }
   ],
   "2011-08-04": [
@@ -1142,7 +1228,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Chariot rank 10. Location: Shopping District, South. Carry a Chariot Persona.",
       "provisional": true,
       "arcana": "Chariot",
-      "character": "chie"
+      "character": "chie",
+      "targetRank": 10
     },
     {
       "id": "baseline-145",
@@ -1158,7 +1245,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Lovers rank 2. Location: Shopping District, South. Carry a Lovers Persona.",
       "provisional": true,
       "arcana": "Lovers",
-      "character": "rise"
+      "character": "rise",
+      "targetRank": 2
     },
     {
       "id": "baseline-147",
@@ -1166,7 +1254,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Devil rank 8 (story-driven). Location: Hospital (Bus Stop, Shopping District, South).",
       "provisional": true,
       "arcana": "Devil",
-      "character": "sayoko"
+      "character": "sayoko",
+      "targetRank": 8
     }
   ],
   "2011-08-06": [
@@ -1184,7 +1273,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Death rank 4. Location: Samegawa Riverbank. Carry a Death Persona.",
       "provisional": true,
       "arcana": "Death",
-      "character": "hisano"
+      "character": "hisano",
+      "targetRank": 4
     },
     {
       "id": "baseline-150",
@@ -1214,7 +1304,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Lovers rank 3. Location: Shopping District, South. Carry a Lovers Persona.",
       "provisional": true,
       "arcana": "Lovers",
-      "character": "rise"
+      "character": "rise",
+      "targetRank": 3
     },
     {
       "id": "baseline-154",
@@ -1254,7 +1345,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Lovers rank 4. Location: Shopping District, South. Carry a Lovers Persona.",
       "provisional": true,
       "arcana": "Lovers",
-      "character": "rise"
+      "character": "rise",
+      "targetRank": 4
     }
   ],
   "2011-08-14": [
@@ -1264,7 +1356,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Death rank 5. Location: Samegawa Riverbank.",
       "provisional": true,
       "arcana": "Death",
-      "character": "hisano"
+      "character": "hisano",
+      "targetRank": 5
     },
     {
       "id": "baseline-160",
@@ -1272,7 +1365,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hierophant rank 7. Location: Dojima Residence. Carry a Hierophant Persona.",
       "provisional": true,
       "arcana": "Hierophant",
-      "character": "dojima"
+      "character": "dojima",
+      "targetRank": 7
     }
   ],
   "2011-08-22": [
@@ -1296,7 +1390,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Jester rank 6. Location: Junes. Carry a Jester Persona.",
       "provisional": true,
       "arcana": "Jester",
-      "character": "adachi"
+      "character": "adachi",
+      "targetRank": 6
     }
   ],
   "2011-08-26": [
@@ -1306,7 +1401,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Temperance rank 6. Location: Day Care (Bus Stop, Shopping District, South). Carry a Temperance Persona.",
       "provisional": true,
       "arcana": "Temperance",
-      "character": "eri"
+      "character": "eri",
+      "targetRank": 6
     }
   ],
   "2011-08-27": [
@@ -1324,7 +1420,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Aeon rank 6. Location: Shopping District, South. Carry a Aeon Persona.",
       "provisional": true,
       "arcana": "Aeon",
-      "character": "marie"
+      "character": "marie",
+      "targetRank": 6
     }
   ],
   "2011-09-01": [
@@ -1334,7 +1431,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Devil rank 9. Location: Hospital (Bus Stop, Shopping District, South). Carry a Devil Persona.",
       "provisional": true,
       "arcana": "Devil",
-      "character": "sayoko"
+      "character": "sayoko",
+      "targetRank": 9
     }
   ],
   "2011-09-02": [
@@ -1351,7 +1449,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Strength rank 8. Location: Classroom Building 2F. Carry a Strength Persona.",
       "provisional": true,
-      "arcana": "Strength"
+      "arcana": "Strength",
+      "targetRank": 8
     },
     {
       "id": "baseline-170",
@@ -1367,7 +1466,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Aeon rank 7. Location: Shopping District, South. Carry a Aeon Persona.",
       "provisional": true,
       "arcana": "Aeon",
-      "character": "marie"
+      "character": "marie",
+      "targetRank": 7
     }
   ],
   "2011-09-05": [
@@ -1377,7 +1477,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Priestess rank 8. Location: Classroom Building 1F. Carry a Priestess Persona.",
       "provisional": true,
       "arcana": "Priestess",
-      "character": "yukiko"
+      "character": "yukiko",
+      "targetRank": 8
     },
     {
       "id": "baseline-173",
@@ -1393,7 +1494,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Moon rank 3. Location: Classroom Building 1F. Carry a Moon Persona.",
       "provisional": true,
       "arcana": "Moon",
-      "character": "ai"
+      "character": "ai",
+      "targetRank": 3
     }
   ],
   "2011-09-08": [
@@ -1403,7 +1505,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Star rank 5 (story-driven).",
       "provisional": true,
       "arcana": "Star",
-      "character": "teddie"
+      "character": "teddie",
+      "targetRank": 5
     }
   ],
   "2011-09-11": [
@@ -1413,7 +1516,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Lovers rank 5. Location: Shopping District, South. Carry a Lovers Persona.",
       "provisional": true,
       "arcana": "Lovers",
-      "character": "rise"
+      "character": "rise",
+      "targetRank": 5
     },
     {
       "id": "baseline-177",
@@ -1421,7 +1525,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hierophant rank 8. Location: Dojima Residence. Carry a Hierophant Persona.",
       "provisional": true,
       "arcana": "Hierophant",
-      "character": "dojima"
+      "character": "dojima",
+      "targetRank": 8
     }
   ],
   "2011-09-12": [
@@ -1431,7 +1536,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Temperance rank 7. Location: Day Care (Bus Stop, Shopping District, South). Carry a Temperance Persona.",
       "provisional": true,
       "arcana": "Temperance",
-      "character": "eri"
+      "character": "eri",
+      "targetRank": 7
     }
   ],
   "2011-09-13": [
@@ -1440,7 +1546,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Strength rank 9. Location: Classroom Building 2F. Carry a Strength Persona.",
       "provisional": true,
-      "arcana": "Strength"
+      "arcana": "Strength",
+      "targetRank": 9
     }
   ],
   "2011-09-14": [
@@ -1450,7 +1557,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hermit rank 6.",
       "provisional": true,
       "arcana": "Hermit",
-      "character": "fox"
+      "character": "fox",
+      "targetRank": 6
     }
   ],
   "2011-09-16": [
@@ -1460,7 +1568,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Temperance rank 8. Location: Day Care (Bus Stop, Shopping District, South). Carry a Temperance Persona.",
       "provisional": true,
       "arcana": "Temperance",
-      "character": "eri"
+      "character": "eri",
+      "targetRank": 8
     }
   ],
   "2011-09-17": [
@@ -1484,7 +1593,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Death rank 6. Location: Samegawa Riverbank. Carry a Death Persona.",
       "provisional": true,
       "arcana": "Death",
-      "character": "hisano"
+      "character": "hisano",
+      "targetRank": 6
     },
     {
       "id": "baseline-185",
@@ -1500,7 +1610,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Priestess rank 9. Location: Classroom Building 1F. Carry a Priestess Persona.",
       "provisional": true,
       "arcana": "Priestess",
-      "character": "yukiko"
+      "character": "yukiko",
+      "targetRank": 9
     },
     {
       "id": "baseline-187",
@@ -1516,7 +1627,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Moon rank 4. Location: Classroom Building 1F. Carry a Moon Persona.",
       "provisional": true,
       "arcana": "Moon",
-      "character": "ai"
+      "character": "ai",
+      "targetRank": 4
     },
     {
       "id": "baseline-189",
@@ -1524,7 +1636,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Devil rank 10. Location: Hospital (Bus Stop, Shopping District, South).",
       "provisional": true,
       "arcana": "Devil",
-      "character": "sayoko"
+      "character": "sayoko",
+      "targetRank": 10
     }
   ],
   "2011-09-22": [
@@ -1534,7 +1647,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Moon rank 5. Location: Classroom Building 1F. Carry a Moon Persona.",
       "provisional": true,
       "arcana": "Moon",
-      "character": "ai"
+      "character": "ai",
+      "targetRank": 5
     },
     {
       "id": "baseline-191",
@@ -1550,7 +1664,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Death rank 7. Carry a Death Persona.",
       "provisional": true,
       "arcana": "Death",
-      "character": "hisano"
+      "character": "hisano",
+      "targetRank": 7
     },
     {
       "id": "baseline-193",
@@ -1566,7 +1681,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Lovers rank 6. Location: Classroom Building 1F. Carry a Lovers Persona.",
       "provisional": true,
       "arcana": "Lovers",
-      "character": "rise"
+      "character": "rise",
+      "targetRank": 6
     },
     {
       "id": "baseline-195",
@@ -1574,7 +1690,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Tower rank 1. Carry a Tower Persona.",
       "provisional": true,
       "arcana": "Tower",
-      "character": "shu"
+      "character": "shu",
+      "targetRank": 1
     }
   ],
   "2011-09-25": [
@@ -1584,7 +1701,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Death rank 8.",
       "provisional": true,
       "arcana": "Death",
-      "character": "hisano"
+      "character": "hisano",
+      "targetRank": 8
     },
     {
       "id": "baseline-197",
@@ -1592,7 +1710,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hierophant rank 9. Location: Dojima Residence. Carry a Hierophant Persona.",
       "provisional": true,
       "arcana": "Hierophant",
-      "character": "dojima"
+      "character": "dojima",
+      "targetRank": 9
     }
   ],
   "2011-09-27": [
@@ -1601,7 +1720,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Strength rank 10. Location: Classroom Building 2F. Carry a Strength Persona.",
       "provisional": true,
-      "arcana": "Strength"
+      "arcana": "Strength",
+      "targetRank": 10
     },
     {
       "id": "baseline-199",
@@ -1609,7 +1729,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Justice rank 6. Location: Dojima Residence. Carry a Justice Persona.",
       "provisional": true,
       "arcana": "Justice",
-      "character": "nanako"
+      "character": "nanako",
+      "targetRank": 6
     }
   ],
   "2011-09-28": [
@@ -1619,7 +1740,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Moon rank 6. Location: Classroom Building 1F. Carry a Moon Persona.",
       "provisional": true,
       "arcana": "Moon",
-      "character": "ai"
+      "character": "ai",
+      "targetRank": 6
     },
     {
       "id": "baseline-201",
@@ -1635,7 +1757,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Tower rank 2. Location: Shu's Home (Bus Stop, Shopping District, South). Carry a Tower Persona.",
       "provisional": true,
       "arcana": "Tower",
-      "character": "shu"
+      "character": "shu",
+      "targetRank": 2
     }
   ],
   "2011-09-30": [
@@ -1645,7 +1768,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Lovers rank 7. Location: Classroom Building 1F. Carry a Lovers Persona.",
       "provisional": true,
       "arcana": "Lovers",
-      "character": "rise"
+      "character": "rise",
+      "targetRank": 7
     }
   ],
   "2011-10-01": [
@@ -1655,7 +1779,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hermit rank 7.",
       "provisional": true,
       "arcana": "Hermit",
-      "character": "fox"
+      "character": "fox",
+      "targetRank": 7
     }
   ],
   "2011-10-02": [
@@ -1665,7 +1790,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Aeon rank 8. Location: Shopping District, South. Carry a Aeon Persona.",
       "provisional": true,
       "arcana": "Aeon",
-      "character": "marie"
+      "character": "marie",
+      "targetRank": 8
     },
     {
       "id": "baseline-206",
@@ -1673,7 +1799,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hierophant rank 10. Location: Dojima Residence. Carry a Hierophant Persona.",
       "provisional": true,
       "arcana": "Hierophant",
-      "character": "dojima"
+      "character": "dojima",
+      "targetRank": 10
     }
   ],
   "2011-10-03": [
@@ -1690,7 +1817,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Sun rank 7. Location: Classroom Building 2F. Carry a Sun Persona.",
       "provisional": true,
-      "arcana": "Sun"
+      "arcana": "Sun",
+      "targetRank": 7
     },
     {
       "id": "baseline-209",
@@ -1706,7 +1834,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fool rank 8 (story-driven).",
       "provisional": true,
       "arcana": "Fool",
-      "character": "team"
+      "character": "team",
+      "targetRank": 8
     },
     {
       "id": "baseline-211",
@@ -1714,7 +1843,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Justice rank 7. Location: Dojima Residence. Carry a Justice Persona.",
       "provisional": true,
       "arcana": "Justice",
-      "character": "nanako"
+      "character": "nanako",
+      "targetRank": 7
     }
   ],
   "2011-10-07": [
@@ -1724,7 +1854,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Star rank 6 (story-driven).",
       "provisional": true,
       "arcana": "Star",
-      "character": "teddie"
+      "character": "teddie",
+      "targetRank": 6
     },
     {
       "id": "baseline-213",
@@ -1756,7 +1887,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Star rank 7 (story-driven).",
       "provisional": true,
       "arcana": "Star",
-      "character": "teddie"
+      "character": "teddie",
+      "targetRank": 7
     },
     {
       "id": "baseline-217",
@@ -1764,7 +1896,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Justice rank 8. Location: Dojima Residence. Carry a Justice Persona.",
       "provisional": true,
       "arcana": "Justice",
-      "character": "nanako"
+      "character": "nanako",
+      "targetRank": 8
     }
   ],
   "2011-10-13": [
@@ -1774,7 +1907,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Emperor rank 2. Location: Practice Building 1F. Carry a Emperor Persona.",
       "provisional": true,
       "arcana": "Emperor",
-      "character": "kanji"
+      "character": "kanji",
+      "targetRank": 2
     },
     {
       "id": "baseline-219",
@@ -1782,7 +1916,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Tower rank 3. Location: Shu's Home (Bus Stop, Shopping District, South). Carry a Tower Persona.",
       "provisional": true,
       "arcana": "Tower",
-      "character": "shu"
+      "character": "shu",
+      "targetRank": 3
     }
   ],
   "2011-10-16": [
@@ -1792,7 +1927,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Aeon rank 9. Location: Shopping District, South. Carry a Aeon Persona.",
       "provisional": true,
       "arcana": "Aeon",
-      "character": "marie"
+      "character": "marie",
+      "targetRank": 9
     },
     {
       "id": "baseline-221",
@@ -1808,7 +1944,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Temperance rank 9. Location: Day Care (Bus Stop, Shopping District, South). Carry a Temperance Persona.",
       "provisional": true,
       "arcana": "Temperance",
-      "character": "eri"
+      "character": "eri",
+      "targetRank": 9
     },
     {
       "id": "baseline-223",
@@ -1816,7 +1953,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Justice rank 9. Location: Dojima Residence. Carry a Justice Persona.",
       "provisional": true,
       "arcana": "Justice",
-      "character": "nanako"
+      "character": "nanako",
+      "targetRank": 9
     }
   ],
   "2011-10-22": [
@@ -1826,7 +1964,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fortune rank 1.",
       "provisional": true,
       "arcana": "Fortune",
-      "character": "naoto"
+      "character": "naoto",
+      "targetRank": 1
     }
   ],
   "2011-10-23": [
@@ -1836,7 +1975,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Death rank 9. Location: Samegawa Riverbank.",
       "provisional": true,
       "arcana": "Death",
-      "character": "hisano"
+      "character": "hisano",
+      "targetRank": 9
     },
     {
       "id": "baseline-226",
@@ -1852,7 +1992,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fortune rank 2. Location: Classroom Building 1F. Carry a Fortune Persona.",
       "provisional": true,
       "arcana": "Fortune",
-      "character": "naoto"
+      "character": "naoto",
+      "targetRank": 2
     },
     {
       "id": "baseline-228",
@@ -1860,7 +2001,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Justice rank 10. Location: Dojima Residence. Carry a Justice Persona.",
       "provisional": true,
       "arcana": "Justice",
-      "character": "nanako"
+      "character": "nanako",
+      "targetRank": 10
     }
   ],
   "2011-10-25": [
@@ -1869,7 +2011,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Sun rank 8. Location: Classroom Building 2F. Carry a Sun Persona.",
       "provisional": true,
-      "arcana": "Sun"
+      "arcana": "Sun",
+      "targetRank": 8
     },
     {
       "id": "baseline-230",
@@ -1877,7 +2020,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Tower rank 4. Location: Shu's Home (Bus Stop, Shopping District, South). Carry a Tower Persona.",
       "provisional": true,
       "arcana": "Tower",
-      "character": "shu"
+      "character": "shu",
+      "targetRank": 4
     }
   ],
   "2011-10-26": [
@@ -1887,7 +2031,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Moon rank 7. Location: Classroom Building 1F. Carry a Moon Persona.",
       "provisional": true,
       "arcana": "Moon",
-      "character": "ai"
+      "character": "ai",
+      "targetRank": 7
     },
     {
       "id": "baseline-232",
@@ -1903,7 +2048,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Tower rank 5. Location: Shu's Home (Bus Stop, Shopping District, South). Carry a Tower Persona.",
       "provisional": true,
       "arcana": "Tower",
-      "character": "shu"
+      "character": "shu",
+      "targetRank": 5
     }
   ],
   "2011-10-30": [
@@ -1913,7 +2059,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Star rank 8 (story-driven).",
       "provisional": true,
       "arcana": "Star",
-      "character": "teddie"
+      "character": "teddie",
+      "targetRank": 8
     }
   ],
   "2011-11-01": [
@@ -1923,7 +2070,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fortune rank 3. Location: Classroom Building 1F. Carry a Fortune Persona.",
       "provisional": true,
       "arcana": "Fortune",
-      "character": "naoto"
+      "character": "naoto",
+      "targetRank": 3
     },
     {
       "id": "baseline-236",
@@ -1931,7 +2079,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Tower rank 6. Location: Shu's Home (Bus Stop, Shopping District, South). Carry a Tower Persona.",
       "provisional": true,
       "arcana": "Tower",
-      "character": "shu"
+      "character": "shu",
+      "targetRank": 6
     }
   ],
   "2011-11-02": [
@@ -1941,7 +2090,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fortune rank 4. Location: Classroom Building 1F. Carry a Fortune Persona.",
       "provisional": true,
       "arcana": "Fortune",
-      "character": "naoto"
+      "character": "naoto",
+      "targetRank": 4
     },
     {
       "id": "baseline-238",
@@ -1957,7 +2107,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hermit rank 8.",
       "provisional": true,
       "arcana": "Hermit",
-      "character": "fox"
+      "character": "fox",
+      "targetRank": 8
     },
     {
       "id": "baseline-240",
@@ -1973,7 +2124,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hermit rank 9.",
       "provisional": true,
       "arcana": "Hermit",
-      "character": "fox"
+      "character": "fox",
+      "targetRank": 9
     },
     {
       "id": "baseline-242",
@@ -1989,7 +2141,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Star rank 9 (story-driven).",
       "provisional": true,
       "arcana": "Star",
-      "character": "teddie"
+      "character": "teddie",
+      "targetRank": 9
     },
     {
       "id": "baseline-244",
@@ -1997,7 +2150,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Jester rank 7 (story-driven).",
       "provisional": true,
       "arcana": "Jester",
-      "character": "adachi"
+      "character": "adachi",
+      "targetRank": 7
     }
   ],
   "2011-11-08": [
@@ -2007,7 +2161,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fortune rank 5. Location: Classroom Building 1F. Carry a Fortune Persona.",
       "provisional": true,
       "arcana": "Fortune",
-      "character": "naoto"
+      "character": "naoto",
+      "targetRank": 5
     },
     {
       "id": "baseline-246",
@@ -2015,7 +2170,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Tower rank 7. Location: Shu's Home (Bus Stop, Shopping District, South). Carry a Tower Persona.",
       "provisional": true,
       "arcana": "Tower",
-      "character": "shu"
+      "character": "shu",
+      "targetRank": 7
     }
   ],
   "2011-11-09": [
@@ -2025,7 +2181,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fortune rank 6. Location: Classroom Building 1F. Carry a Fortune Persona.",
       "provisional": true,
       "arcana": "Fortune",
-      "character": "naoto"
+      "character": "naoto",
+      "targetRank": 6
     },
     {
       "id": "baseline-248",
@@ -2041,7 +2198,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Moon rank 8. Location: Classroom Building 1F. Carry a Moon Persona.",
       "provisional": true,
       "arcana": "Moon",
-      "character": "ai"
+      "character": "ai",
+      "targetRank": 8
     },
     {
       "id": "baseline-250",
@@ -2065,7 +2223,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Lovers rank 8. Location: Classroom Building 1F. Carry a Lovers Persona.",
       "provisional": true,
       "arcana": "Lovers",
-      "character": "rise"
+      "character": "rise",
+      "targetRank": 8
     },
     {
       "id": "baseline-253",
@@ -2073,7 +2232,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Tower rank 8. Location: Shu's Home (Bus Stop, Shopping District, South). Carry a Tower Persona.",
       "provisional": true,
       "arcana": "Tower",
-      "character": "shu"
+      "character": "shu",
+      "targetRank": 8
     }
   ],
   "2011-11-13": [
@@ -2091,7 +2251,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fortune rank 7. Location: Classroom Building 1F. Carry a Fortune Persona.",
       "provisional": true,
       "arcana": "Fortune",
-      "character": "naoto"
+      "character": "naoto",
+      "targetRank": 7
     }
   ],
   "2011-11-15": [
@@ -2101,7 +2262,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Priestess rank 10. Location: Classroom Building 1F. Carry a Priestess Persona.",
       "provisional": true,
       "arcana": "Priestess",
-      "character": "yukiko"
+      "character": "yukiko",
+      "targetRank": 10
     }
   ],
   "2011-11-16": [
@@ -2111,7 +2273,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Moon rank 9. Location: Classroom Building 1F. Carry a Moon Persona.",
       "provisional": true,
       "arcana": "Moon",
-      "character": "ai"
+      "character": "ai",
+      "targetRank": 9
     }
   ],
   "2011-11-17": [
@@ -2121,7 +2284,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fortune rank 8. Location: Classroom Building 1F. Carry a Fortune Persona.",
       "provisional": true,
       "arcana": "Fortune",
-      "character": "naoto"
+      "character": "naoto",
+      "targetRank": 8
     },
     {
       "id": "baseline-259",
@@ -2145,7 +2309,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Tower rank 9. Location: Shu's Home (Bus Stop, Shopping District, South). Carry a Tower Persona.",
       "provisional": true,
       "arcana": "Tower",
-      "character": "shu"
+      "character": "shu",
+      "targetRank": 9
     }
   ],
   "2011-11-22": [
@@ -2155,7 +2320,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Tower rank 10. Location: Shu's Home (Bus Stop, Shopping District, South). Carry a Tower Persona.",
       "provisional": true,
       "arcana": "Tower",
-      "character": "shu"
+      "character": "shu",
+      "targetRank": 10
     }
   ],
   "2011-11-23": [
@@ -2165,7 +2331,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Aeon rank 10. Location: Shopping District, South. Carry a Aeon Persona.",
       "provisional": true,
       "arcana": "Aeon",
-      "character": "marie"
+      "character": "marie",
+      "targetRank": 10
     }
   ],
   "2011-11-24": [
@@ -2175,7 +2342,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fortune rank 9. Location: Classroom Building 1F. Carry a Fortune Persona.",
       "provisional": true,
       "arcana": "Fortune",
-      "character": "naoto"
+      "character": "naoto",
+      "targetRank": 9
     }
   ],
   "2011-11-25": [
@@ -2185,7 +2353,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Lovers rank 9. Location: Classroom Building 1F. Carry a Lovers Persona.",
       "provisional": true,
       "arcana": "Lovers",
-      "character": "rise"
+      "character": "rise",
+      "targetRank": 9
     }
   ],
   "2011-11-26": [
@@ -2195,7 +2364,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Magician rank 9. Location: Classroom Building 2F. Carry a Magician Persona.",
       "provisional": true,
       "arcana": "Magician",
-      "character": "yosuke"
+      "character": "yosuke",
+      "targetRank": 9
     }
   ],
   "2011-11-27": [
@@ -2205,7 +2375,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Magician rank 10. Location: Junes. Carry a Magician Persona.",
       "provisional": true,
       "arcana": "Magician",
-      "character": "yosuke"
+      "character": "yosuke",
+      "targetRank": 10
     }
   ],
   "2011-12-03": [
@@ -2215,7 +2386,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fool rank 10 (story-driven).",
       "provisional": true,
       "arcana": "Fool",
-      "character": "team"
+      "character": "team",
+      "targetRank": 10
     },
     {
       "id": "baseline-269",
@@ -2223,7 +2395,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Judgement rank 1 (story-driven).",
       "provisional": true,
       "arcana": "Judgement",
-      "character": "seekers"
+      "character": "seekers",
+      "targetRank": 1
     },
     {
       "id": "baseline-270",
@@ -2231,7 +2404,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Jester rank 8 (story-driven).",
       "provisional": true,
       "arcana": "Jester",
-      "character": "adachi"
+      "character": "adachi",
+      "targetRank": 8
     }
   ],
   "2011-12-04": [
@@ -2241,7 +2415,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Judgement rank 2 (story-driven).",
       "provisional": true,
       "arcana": "Judgement",
-      "character": "seekers"
+      "character": "seekers",
+      "targetRank": 2
     },
     {
       "id": "baseline-272",
@@ -2249,7 +2424,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Judgement rank 3 (story-driven).",
       "provisional": true,
       "arcana": "Judgement",
-      "character": "seekers"
+      "character": "seekers",
+      "targetRank": 3
     }
   ],
   "2011-12-05": [
@@ -2259,7 +2435,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Judgement rank 4 (story-driven).",
       "provisional": true,
       "arcana": "Judgement",
-      "character": "seekers"
+      "character": "seekers",
+      "targetRank": 4
     },
     {
       "id": "baseline-274",
@@ -2267,7 +2444,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Judgement rank 5 (story-driven).",
       "provisional": true,
       "arcana": "Judgement",
-      "character": "seekers"
+      "character": "seekers",
+      "targetRank": 5
     },
     {
       "id": "baseline-275",
@@ -2275,7 +2453,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Star rank 10 (story-driven).",
       "provisional": true,
       "arcana": "Star",
-      "character": "teddie"
+      "character": "teddie",
+      "targetRank": 10
     }
   ],
   "2011-12-06": [
@@ -2285,7 +2464,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Judgement rank 6 (story-driven).",
       "provisional": true,
       "arcana": "Judgement",
-      "character": "seekers"
+      "character": "seekers",
+      "targetRank": 6
     }
   ],
   "2011-12-07": [
@@ -2295,7 +2475,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Judgement rank 7 (story-driven).",
       "provisional": true,
       "arcana": "Judgement",
-      "character": "seekers"
+      "character": "seekers",
+      "targetRank": 7
     },
     {
       "id": "baseline-278",
@@ -2303,7 +2484,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Judgement rank 8 (story-driven).",
       "provisional": true,
       "arcana": "Judgement",
-      "character": "seekers"
+      "character": "seekers",
+      "targetRank": 8
     },
     {
       "id": "baseline-279",
@@ -2311,7 +2493,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hunger rank 8.",
       "provisional": true,
       "arcana": "Jester",
-      "character": "adachi"
+      "character": "adachi",
+      "targetRank": 8
     }
   ],
   "2011-12-09": [
@@ -2321,7 +2504,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Moon rank 10. Location: Classroom Building 1F. Carry a Moon Persona.",
       "provisional": true,
       "arcana": "Moon",
-      "character": "ai"
+      "character": "ai",
+      "targetRank": 10
     },
     {
       "id": "baseline-281",
@@ -2337,7 +2521,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Temperance rank 10. Location: Day Care (Bus Stop, Shopping District, South). Carry a Temperance Persona.",
       "provisional": true,
       "arcana": "Temperance",
-      "character": "eri"
+      "character": "eri",
+      "targetRank": 10
     },
     {
       "id": "baseline-283",
@@ -2353,7 +2538,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Emperor rank 3. Location: Shopping District, North. Carry a Emperor Persona.",
       "provisional": true,
       "arcana": "Emperor",
-      "character": "kanji"
+      "character": "kanji",
+      "targetRank": 3
     }
   ],
   "2011-12-12": [
@@ -2362,7 +2548,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Sun rank 9. Location: Classroom Building 2F. Carry a Sun Persona.",
       "provisional": true,
-      "arcana": "Sun"
+      "arcana": "Sun",
+      "targetRank": 9
     },
     {
       "id": "baseline-286",
@@ -2386,7 +2573,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Fortune rank 10. Location: Classroom Building 1F. Carry a Fortune Persona.",
       "provisional": true,
       "arcana": "Fortune",
-      "character": "naoto"
+      "character": "naoto",
+      "targetRank": 10
     },
     {
       "id": "baseline-289",
@@ -2402,7 +2590,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Emperor rank 4. Location: Shopping District, North. Carry a Emperor Persona.",
       "provisional": true,
       "arcana": "Emperor",
-      "character": "kanji"
+      "character": "kanji",
+      "targetRank": 4
     }
   ],
   "2011-12-19": [
@@ -2411,7 +2600,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "period": "After School",
       "text": "Baseline target: Sun rank 10. Location: Classroom Building 2F. Carry a Sun Persona.",
       "provisional": true,
-      "arcana": "Sun"
+      "arcana": "Sun",
+      "targetRank": 10
     },
     {
       "id": "baseline-292",
@@ -2427,7 +2617,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Emperor rank 5. Location: Practice Building 1F. Carry a Emperor Persona.",
       "provisional": true,
       "arcana": "Emperor",
-      "character": "kanji"
+      "character": "kanji",
+      "targetRank": 5
     }
   ],
   "2011-12-22": [
@@ -2437,7 +2628,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hunger rank 9 (story-driven).",
       "provisional": true,
       "arcana": "Jester",
-      "character": "adachi"
+      "character": "adachi",
+      "targetRank": 9
     },
     {
       "id": "baseline-295",
@@ -2445,7 +2637,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Judgement rank 9 (story-driven).",
       "provisional": true,
       "arcana": "Judgement",
-      "character": "seekers"
+      "character": "seekers",
+      "targetRank": 9
     },
     {
       "id": "baseline-296",
@@ -2453,7 +2646,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Judgement rank 10 (story-driven).",
       "provisional": true,
       "arcana": "Judgement",
-      "character": "seekers"
+      "character": "seekers",
+      "targetRank": 10
     }
   ],
   "2012-01-10": [
@@ -2463,7 +2657,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Emperor rank 6. Location: Practice Building 1F. Carry a Emperor Persona.",
       "provisional": true,
       "arcana": "Emperor",
-      "character": "kanji"
+      "character": "kanji",
+      "targetRank": 6
     }
   ],
   "2012-01-12": [
@@ -2473,7 +2668,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hermit rank 10.",
       "provisional": true,
       "arcana": "Hermit",
-      "character": "fox"
+      "character": "fox",
+      "targetRank": 10
     }
   ],
   "2012-01-13": [
@@ -2483,7 +2679,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Lovers rank 10. Location: Classroom Building 1F. Carry a Lovers Persona.",
       "provisional": true,
       "arcana": "Lovers",
-      "character": "rise"
+      "character": "rise",
+      "targetRank": 10
     }
   ],
   "2012-01-14": [
@@ -2493,7 +2690,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Emperor rank 7. Location: Practice Building 1F. Carry a Emperor Persona.",
       "provisional": true,
       "arcana": "Emperor",
-      "character": "kanji"
+      "character": "kanji",
+      "targetRank": 7
     }
   ],
   "2012-01-15": [
@@ -2503,7 +2701,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Death rank 10. Location: Samegawa Riverbank.",
       "provisional": true,
       "arcana": "Death",
-      "character": "hisano"
+      "character": "hisano",
+      "targetRank": 10
     },
     {
       "id": "baseline-302",
@@ -2535,7 +2734,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Emperor rank 8. Location: Practice Building 1F. Carry a Emperor Persona.",
       "provisional": true,
       "arcana": "Emperor",
-      "character": "kanji"
+      "character": "kanji",
+      "targetRank": 8
     }
   ],
   "2012-01-20": [
@@ -2553,7 +2753,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Emperor rank 9. Location: Practice Building 1F. Carry a Emperor Persona.",
       "provisional": true,
       "arcana": "Emperor",
-      "character": "kanji"
+      "character": "kanji",
+      "targetRank": 9
     }
   ],
   "2012-01-22": [
@@ -2579,7 +2780,9 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Emperor rank 10. Location: Practice Building 1F. Carry a Emperor Persona.",
       "provisional": true,
       "arcana": "Emperor",
-      "character": "kanji"
+      "character": "kanji",
+      "targetRank": 10,
+      "reviewWarning": "Availability conflict: the baseline places this rank here, but other sources list January 24 as a scooter day and do not list this Tuesday as a normal Social Link day. Do not rely on this step until resolved."
     },
     {
       "id": "baseline-311",
@@ -2697,7 +2900,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "text": "Baseline target: Hunger rank 10 (story-driven).",
       "provisional": true,
       "arcana": "Jester",
-      "character": "adachi"
+      "character": "adachi",
+      "targetRank": 10
     }
   ]
 };
