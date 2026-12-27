@@ -119,6 +119,10 @@ Weekday audit: eight rank milestones fall outside typical weekdays. Chie’s May
 
 A second Kanji conflict affects the January 14 rank 7 target: the detailed availability guide says that rank is unavailable until January 20, while the baseline schedules it on January 14; other player reports describe a changed scene instead. This disagreement and the later dependent ranks remain unresolved.
 
+An independent [Golden day-by-day availability calendar](https://megatenwiki.com/wiki/Calendar_in_Persona_4_Golden) was compared with 217 dated rank targets. It presents May 31 Strength as a night interaction, but [another Golden daily route](https://www.neoseeker.com/p4golden/May) independently schedules a Strength rank-up that afternoon. The same calendar marks Adachi's July 12 and August 25 meetings as special; the detailed availability schedule supports those day/night exceptions. Kanji on January 24 remains disputed. This comparison is not proof of route feasibility or of the other dates' affinity requirements.
+
+The Fox checklist now spells out baseline quest steps and item preparation. Cross-checking with the [Golden Fox quest guide](https://www.rpgsite.net/feature/9832-persona-4-golden-fox-quests-hermit-social-link-guide) exposed an omitted Red Goldfish handover and follow-up visit in the baseline's October cat-request sequence. The affected October 20 activity is flagged; no replacement date is assumed. Quest details and the full route still require verification.
+
 Matching-Persona audit: three initially flagged rank days have no point-bearing dialogue (Aeon 2, Devil 8 and Devil 10). The baseline does not specify Temperance on May 27 despite a point-bearing rank 3 response; the day is flagged for review, and carrying a matching Persona can help. The effect on later rank readiness is not yet proven.
 
 Route prerequisite coverage now includes the baseline scooter rides to beach access, the bug-net setup, selected investigation steps and the first Fox request. These entries still require a full time-slot and quest-dependency audit.

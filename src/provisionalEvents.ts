@@ -30,7 +30,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-4",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 1, step 2/3. Check the linked guide for prerequisites.",
+      "text": "Fox request: talk to the student outside your classroom again and confirm that you read her letter.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -46,7 +46,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-6",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 1, step 3/3. Check the linked guide for prerequisites.",
+      "text": "Fox request: return to the student outside your classroom, then report the completed request to the Fox.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -157,7 +157,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-15",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 2. Check the linked guide for prerequisites.",
+      "text": "Fox request: accept at the shrine, speak to the woman near Shiroku, obtain Meat Gum from Chie on the roof, and give it to the woman.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -167,7 +167,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-16",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 3, step 1/4. Check the linked guide for prerequisites.",
+      "text": "Fox request: accept at the shrine and meet the dog on the riverbank.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -177,7 +177,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-17",
       "period": "Daytime",
-      "text": "Baseline activity: advance Fox request 3, step 2/4. Check the linked guide for prerequisites.",
+      "text": "Fox request: find the dog in the northern shopping district and speak gently.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -187,7 +187,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-18",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 3, step 3/4. Check the linked guide for prerequisites.",
+      "text": "Fox request: speak gently to the dog at the flood plain; buy a Steak Skewer from Souzai Daigaku.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -197,7 +197,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-19",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 3, step 4/4. Check the linked guide for prerequisites.",
+      "text": "Fox request: give the Steak Skewer to the dog at the flood plain.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -233,7 +233,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-23",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 4, step 1/4. Check the linked guide for prerequisites.",
+      "text": "Fox request: accept at the shrine, meet the boy at the flood plain, decline his money, and give him a Prize Sticker.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -243,7 +243,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-24",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 4, step 2/4. Check the linked guide for prerequisites.",
+      "text": "Fox request: talk to the boy at the flood plain again.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -260,7 +260,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-26",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 4, step 3/4. Check the linked guide for prerequisites.",
+      "text": "Fox request: give the boy at the flood plain the Tankiriman Sticker obtained from Nanako.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -270,7 +270,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-27",
       "period": "Daytime",
-      "text": "Baseline activity: advance Fox request 4, step 4/4. Check the linked guide for prerequisites.",
+      "text": "Fox request: talk to the boy at the flood plain again to complete the request.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -280,7 +280,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-28",
       "period": "Daytime",
-      "text": "Baseline activity: advance Fox request 5, step 1/5. Check the linked guide for prerequisites.",
+      "text": "Fox request: accept at the shrine and collect the model from the man in the northern shopping district.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -302,7 +302,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-29",
       "period": "Evening",
-      "text": "Baseline activity: advance Fox request 5, step 2/5. Check the linked guide for prerequisites.",
+      "text": "Fox request: work on the model at home, as directed by the baseline.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -312,7 +312,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-30",
       "period": "Evening",
-      "text": "Baseline activity: advance Fox request 5, step 3/5. Check the linked guide for prerequisites.",
+      "text": "Fox request: work on the model at home again.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -345,7 +345,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-33",
       "period": "Evening",
-      "text": "Baseline activity: advance Fox request 5, step 4/5. Check the linked guide for prerequisites.",
+      "text": "Fox request: finish working on the model at home.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -355,7 +355,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-34",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 5, step 5/5. Check the linked guide for prerequisites.",
+      "text": "Fox request: return the completed model to the man in the northern shopping district.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -413,7 +413,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-40",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 6, step 1/3. Check the linked guide for prerequisites.",
+      "text": "Fox request: talk to the student on the school roof.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -423,7 +423,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-41",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 6, step 2/3. Check the linked guide for prerequisites.",
+      "text": "Fox request: return to the student on the roof and offer to help her practice speaking.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -433,7 +433,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-42",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 6, step 3/3. Check the linked guide for prerequisites.",
+      "text": "Fox request: speak to the student on the roof and advise her to apologize.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -470,7 +470,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-46",
       "period": "Daytime",
-      "text": "Baseline activity: advance Fox request 8, step 1/3. Check the linked guide for prerequisites.",
+      "text": "Fox request: accept at the shrine. Complete the bookstore reader’s cat-feeding request with Inaba Trout; ask the man at the flood plain about his fear, then bring him the cat from outside home.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -498,7 +498,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-49",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 8, step 2/3. Check the linked guide for prerequisites.",
+      "text": "Fox request: revisit the man at the flood plain and show him the cat.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -507,8 +507,9 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
   "2011-10-20": [
     {
       "id": "baseline-event-50",
+      "reviewWarning": "The baseline omits the Red Goldfish handover visit described by the independent quest guide. Its exact timing and this completion date need verification.",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 8, step 3/3. Check the linked guide for prerequisites.",
+      "text": "Fox request: revisit the man at the flood plain. A Red Goldfish and an additional visit are required by another guide; the baseline does not clearly schedule that step.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -527,7 +528,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-52",
       "period": "Daytime",
-      "text": "Baseline activity: advance Fox request 8. Check the linked guide for prerequisites.",
+      "text": "Fox request: accept at the shrine. Help the woman at the flood plain locate both wallets, checking the riverbed bushes and the pole south of the shrine gate.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -546,7 +547,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-53",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 9, step 1/5. Check the linked guide for prerequisites.",
+      "text": "Final Fox request: accept at the shrine, try fishing at the beach, and ask the riverbank fisherman about the Guardian and its bait.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -592,7 +593,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-58",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 9, step 2/5. Check the linked guide for prerequisites.",
+      "text": "Final Fox request: try to catch the River Guardian using an Inaba Jewel Beetle; look for splashing ripples. Conditions and bait remain subject to verification.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -611,7 +612,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-60",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 9, step 3/5. Check the linked guide for prerequisites.",
+      "text": "Final Fox request: show the River Guardian to the fisherman to receive the Deep-Sea Rod, and ask about the next catch. Obtain Genji Beetles if needed.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -628,7 +629,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-62",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 9, step 4/5. Check the linked guide for prerequisites.",
+      "text": "Final Fox request: attempt to catch the Sea Guardian at the beach with a Genji Beetle and Deep-Sea Rod. Sources differ on the required weather.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -638,7 +639,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-63",
       "period": "After School",
-      "text": "Baseline activity: advance Fox request 9, step 5/5. Check the linked guide for prerequisites.",
+      "text": "Final Fox request: show the Sea Guardian to the riverbank fisherman. Report to the Fox on the baseline’s later date.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
