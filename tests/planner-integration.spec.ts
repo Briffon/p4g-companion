@@ -2,6 +2,37 @@ import {test,expect} from '@playwright/test';
 import {isKnownTimeActivity,reservesSlot,taskSlot} from '../src/checklistSlots';
 import {tasksForDate} from '../src/plannerData';
 
+test('player availability checks regenerate the draft and persist by date',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:[],notes:{},date:'2011-05-16',ranks:{Chariot:2},game:{weather:'clear'}})));
+ await page.goto('/');await page.getByRole('button',{name:'Open run planner'}).click();await page.getByText('Generate a conditional seven-day draft').click();await page.getByText('Record an in-game availability check').click();
+ await page.getByLabel('Availability activity').selectOption('chie');await page.getByLabel('Availability observation').selectOption('unavailable');await page.getByRole('button',{name:'Save availability check'}).click();
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.adaptive')||'{}').confirmations?.['2011-05-16:chie'])).toBe('unavailable');
+ const card=page.locator('article.choice').filter({has:page.getByText('2011-05-16 / day',{exact:true})});await expect(card.locator('p').filter({hasText:'Conditional suggestion:'})).not.toContainText('Spend time with Chie');
+ await page.reload();await page.getByRole('button',{name:'Open run planner'}).click();await page.getByText('Generate a conditional seven-day draft').click();await page.getByText('Record an in-game availability check').click();await expect(page.getByText('2011-05-16 — Spend time with Chie: unavailable')).toBeVisible();
+ await page.getByRole('button',{name:'Remove availability check 2011-05-16 Spend time with Chie'}).click();await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.adaptive')||'{}').confirmations?.['2011-05-16:chie']??null)).toBeNull();
+ await page.getByLabel('Availability date').fill('2011-05-17');await page.getByLabel('Availability activity').selectOption('chie');await page.getByLabel('Availability observation').selectOption('unavailable');await page.getByRole('button',{name:'Save availability check'}).click();
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.adaptive')||'{}').confirmations?.['2011-05-17:chie'])).toBe('unavailable');await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.adaptive')||'{}').confirmations?.['2011-05-16:chie']??null)).toBeNull();
+});
+
+test('a player availability check does not override a known rain restriction',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:[],notes:{},date:'2011-05-16',ranks:{Chariot:2},game:{weather:'rain'}})));
+ await page.goto('/');await page.getByRole('button',{name:'Open run planner'}).click();await page.getByText('Generate a conditional seven-day draft').click();await page.getByText('Record an in-game availability check').click();await page.getByLabel('Availability activity').selectOption('chie');await page.getByRole('button',{name:'Save availability check'}).click();
+ await page.getByLabel('Preferred activity 2011-05-16:day').selectOption('chie');const card=page.locator('article.choice').filter({has:page.getByText('2011-05-16 / day',{exact:true})});await expect(card.getByText('Locked activity conflicts with recorded state.')).toBeVisible();await expect(card.getByText(/not available in rain/)).toBeVisible();
+});
+
+test('manually assigning a completed story activity preserves that time slot',async({page})=>{
+ await page.addInitScript(()=>{if(localStorage.getItem('p4g.v1.progress'))return;localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:[],notes:{},date:'2011-04-11'}));localStorage.setItem('p4g.v1.planner',JSON.stringify({date:'2011-04-11',tasks:{},notes:{}}))});
+ await page.goto('/');await page.getByRole('button',{name:'Open run planner'}).click();const intro=page.locator('.planner-task').filter({hasText:'Begin the new game'});await intro.getByRole('button',{name:'Mark done'}).click();await intro.getByLabel('Time used for intro').selectOption('day');
+ await page.getByText('Generate a conditional seven-day draft').click();const card=page.locator('article.choice').filter({has:page.getByText('2011-04-11 / day',{exact:true})});await expect(card.getByText('Recorded complete: daily checklist activity')).toBeVisible();
+ await page.reload();await page.getByRole('button',{name:'Open run planner'}).click();await expect(page.locator('.planner-task').filter({hasText:'Begin the new game'}).getByLabel('Time used for intro')).toHaveValue('day');await page.getByText('Generate a conditional seven-day draft').click();await expect(card.getByText('Recorded complete: daily checklist activity')).toBeVisible();
+ await intro.getByLabel('Time used for intro').selectOption('');await expect(card.getByText('Conditional suggestion:',{exact:false})).toBeVisible();
+});
+
+test('past active rescue deadline is shown as a discrepancy, not a recovery promise',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:[],notes:{},date:'2011-06-05',game:{dungeons:{Kanji:'active'}}})));
+ await page.goto('/');await page.getByRole('button',{name:'Open run planner'}).click();await page.getByText('Generate a conditional seven-day draft').click();await expect(page.getByText(/recorded Kanji rescue deadline.*has passed/i)).toContainText('recovery is not established');
+});
+
 test('time-slot classification distinguishes study and reading from free Fox errands',()=>{
  const reading=tasksForDate('2011-04-22').find(t=>t.text.includes('read The Lovely Man'))!;
  const fox=tasksForDate('2011-05-13').find(t=>t.text.startsWith('Fox request:'))!;
@@ -40,6 +71,7 @@ test('a completed baseline rank reserves its slot in the adaptive draft',async({
  await page.locator('.planner-task').filter({hasText:'Magician rank 3'}).getByRole('button',{name:'Mark done'}).click();
  await page.getByText('Generate a conditional seven-day draft').click();const card=page.locator('article.choice').filter({has:page.getByText('2011-04-22 / day',{exact:true})});
  await expect(card.getByText('Recorded complete:',{exact:false})).toBeVisible();await expect(card.getByText('Marked complete in the daily checklist.',{exact:false})).toBeVisible();await expect(card.getByText('Conditional suggestion:',{exact:false})).toHaveCount(0);
+ const task=page.locator('.planner-task').filter({hasText:'Magician rank 3'});await task.getByRole('button',{name:'Uses time slot'}).click();await expect(card.getByText('Conditional suggestion:',{exact:false})).toBeVisible();
 });
 
 for(const width of [344,700])test(`adaptive checklist and calendar synchronize at ${width}px`,async({page})=>{
