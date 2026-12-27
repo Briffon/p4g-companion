@@ -130,3 +130,5 @@ Route prerequisite coverage now includes the baseline scooter rides to beach acc
 The outline includes ahead-of-time matching-Arcana reminders from the baseline, including dates when the guide says a lunch event leaves no time to prepare that day. They specify Arcana rather than verified affordable fusion recipes; item costs and inventory feasibility remain open.
 
 Twenty baseline stat-rank checkpoints are recorded with the source’s dates. They can vary with dialogue, random gains and earlier deviations; they do not automatically modify saved stats and do not establish recoverability. The planner compares them only with stats explicitly saved by the player.
+
+The state-aware baseline review is an initial diagnostic, not a scheduling engine or feasibility proof. It compares dated provisional rank targets with explicitly saved ranks, readiness and held Arcana, leaving unrecorded information unknown. It does not yet model availability, weather, affinity, deadlines, other prerequisites, alternatives, future planning, locks or undo. Readiness and Arcana selections are saved separately on this device and are not yet included in progress JSON export/import.
