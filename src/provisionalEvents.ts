@@ -1,0 +1,729 @@
+import type {PlannerTask} from './plannerData';
+// Additional baseline activities; unverified and potentially conditional.
+export const provisionalEvents:Record<string,PlannerTask[]>={
+  "2011-04-27": [
+    {
+      "id": "baseline-event-1",
+      "period": "After School",
+      "text": "If the first rescue remains incomplete, the baseline suggests finishing it today; see the source for its alternative timing.",
+      "provisional": true
+    }
+  ],
+  "2011-04-29": [
+    {
+      "id": "baseline-event-2",
+      "period": "Daytime",
+      "text": "If not already completed, the source marks this as the last day for Yukiko. Consult the source for requirements.",
+      "provisional": true
+    }
+  ],
+  "2011-05-07": [
+    {
+      "id": "baseline-event-3",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Nanako. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "nanako"
+    }
+  ],
+  "2011-05-13": [
+    {
+      "id": "baseline-event-4",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 1, step 2/3. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-05-18": [
+    {
+      "id": "baseline-event-5",
+      "period": "After School",
+      "text": "Baseline: gather information for Kanji's rescue, step 1/2. Consult the source for the specific contacts.",
+      "provisional": true
+    },
+    {
+      "id": "baseline-event-6",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 1, step 3/3. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-05-19": [
+    {
+      "id": "baseline-event-7",
+      "period": "After School",
+      "text": "Baseline: gather information for Kanji's rescue, step 2/2. Consult the source for the specific contacts.",
+      "provisional": true
+    }
+  ],
+  "2011-06-03": [
+    {
+      "id": "baseline-event-8",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Dojima. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "dojima"
+    }
+  ],
+  "2011-06-04": [
+    {
+      "id": "baseline-event-9",
+      "period": "After School",
+      "text": "If not already completed, the source marks this as the last day for Kanji. Consult the source for requirements.",
+      "provisional": true
+    }
+  ],
+  "2011-06-05": [
+    {
+      "id": "baseline-event-10",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Nanako. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "nanako"
+    }
+  ],
+  "2011-06-12": [
+    {
+      "id": "baseline-event-11",
+      "period": "Daytime",
+      "text": "Baseline activity: spend time with Marie. Location: Shopping District, South. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "marie"
+    }
+  ],
+  "2011-06-15": [
+    {
+      "id": "baseline-event-12",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Nanako. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "nanako"
+    }
+  ],
+  "2011-06-24": [
+    {
+      "id": "baseline-event-13",
+      "period": "After School",
+      "text": "Baseline: gather information for Rise's rescue, step 1/2. Consult the source for the specific contacts.",
+      "provisional": true
+    },
+    {
+      "id": "baseline-naoki-meet-3",
+      "period": "After School",
+      "text": "Baseline target: Hanged Man rank 1. Return the handkerchief; Understanding rank 3 is required.",
+      "provisional": true,
+      "character": "naoki",
+      "arcana": "Hanged Man"
+    }
+  ],
+  "2011-06-25": [
+    {
+      "id": "baseline-event-14",
+      "period": "After School",
+      "text": "Baseline: gather information for Rise's rescue, step 2/2. Consult the source for the specific contacts.",
+      "provisional": true
+    },
+    {
+      "id": "baseline-rescue-rise",
+      "period": "After School",
+      "text": "After the investigation, the baseline recommends completing the third rescue dungeon today; Star rank 2 requires that completion.",
+      "provisional": true
+    }
+  ],
+  "2011-06-27": [
+    {
+      "id": "baseline-event-15",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 2. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-07-02": [
+    {
+      "id": "baseline-event-16",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 3, step 1/4. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-07-03": [
+    {
+      "id": "baseline-event-17",
+      "period": "Daytime",
+      "text": "Baseline activity: advance Fox request 3, step 2/4. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-07-04": [
+    {
+      "id": "baseline-event-18",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 3, step 3/4. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-07-05": [
+    {
+      "id": "baseline-event-19",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 3, step 4/4. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-07-06": [
+    {
+      "id": "baseline-event-20",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Dojima. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "dojima"
+    }
+  ],
+  "2011-07-07": [
+    {
+      "id": "baseline-event-21",
+      "period": "After School",
+      "text": "Baseline activity: spend time with Yukiko. Location: Classroom Building, 1F. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "yukiko"
+    }
+  ],
+  "2011-07-09": [
+    {
+      "id": "baseline-event-22",
+      "period": "After School",
+      "text": "If not already completed, the source marks this as the last day for Rise. Consult the source for requirements.",
+      "provisional": true
+    }
+  ],
+  "2011-07-13": [
+    {
+      "id": "baseline-event-23",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 4, step 1/4. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-07-14": [
+    {
+      "id": "baseline-event-24",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 4, step 2/4. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    },
+    {
+      "id": "baseline-event-25",
+      "period": "After School",
+      "text": "Baseline activity: spend time with Adachi. Location: Junes. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "adachi"
+    }
+  ],
+  "2011-07-15": [
+    {
+      "id": "baseline-event-26",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 4, step 3/4. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-07-24": [
+    {
+      "id": "baseline-event-27",
+      "period": "Daytime",
+      "text": "Baseline activity: advance Fox request 4, step 4/4. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-07-28": [
+    {
+      "id": "baseline-event-28",
+      "period": "Daytime",
+      "text": "Baseline activity: advance Fox request 5, step 1/5. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-07-30": [
+    {
+      "id": "baseline-event-29",
+      "period": "Evening",
+      "text": "Baseline activity: advance Fox request 5, step 2/5. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-07-31": [
+    {
+      "id": "baseline-event-30",
+      "period": "Evening",
+      "text": "Baseline activity: advance Fox request 5, step 3/5. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-08-01": [
+    {
+      "id": "baseline-event-31",
+      "period": "Daytime",
+      "text": "Baseline: complete the fourth rescue dungeon. Consult the source for preparation and prerequisites.",
+      "provisional": true
+    }
+  ],
+  "2011-08-24": [
+    {
+      "id": "baseline-event-32",
+      "period": "Daytime",
+      "text": "Baseline activity: spend time with Marie. Location: Shopping District, South. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "marie"
+    }
+  ],
+  "2011-09-04": [
+    {
+      "id": "baseline-event-33",
+      "period": "Evening",
+      "text": "Baseline activity: advance Fox request 5, step 4/5. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-09-05": [
+    {
+      "id": "baseline-event-34",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 5, step 5/5. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-09-06": [
+    {
+      "id": "baseline-event-35",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Dojima. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "dojima"
+    }
+  ],
+  "2011-09-13": [
+    {
+      "id": "baseline-event-36",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Dojima. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "dojima"
+    }
+  ],
+  "2011-09-16": [
+    {
+      "id": "baseline-event-37",
+      "period": "After School",
+      "text": "Baseline: gather information for Naoto's rescue, step 1/2. Consult the source for the specific contacts.",
+      "provisional": true
+    }
+  ],
+  "2011-09-17": [
+    {
+      "id": "baseline-event-38",
+      "period": "After School",
+      "text": "Baseline: gather information for Naoto's rescue, step 2/2. Consult the source for the specific contacts.",
+      "provisional": true
+    }
+  ],
+  "2011-09-19": [
+    {
+      "id": "baseline-event-39",
+      "period": "After School",
+      "text": "Baseline: complete the rescue dungeon for Naoto. Consult the source for requirements.",
+      "provisional": true
+    }
+  ],
+  "2011-09-20": [
+    {
+      "id": "baseline-event-40",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 6, step 1/3. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-09-21": [
+    {
+      "id": "baseline-event-41",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 6, step 2/3. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-09-22": [
+    {
+      "id": "baseline-event-42",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 6, step 3/3. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-09-26": [
+    {
+      "id": "baseline-event-43",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Dojima. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "dojima"
+    }
+  ],
+  "2011-09-30": [
+    {
+      "id": "baseline-event-44",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Nanako. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "nanako"
+    }
+  ],
+  "2011-10-01": [
+    {
+      "id": "baseline-event-45",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Nanako. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "nanako"
+    }
+  ],
+  "2011-10-02": [
+    {
+      "id": "baseline-event-46",
+      "period": "Daytime",
+      "text": "Baseline activity: advance Fox request 8, step 1/3. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-10-08": [
+    {
+      "id": "baseline-event-47",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Nanako. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "nanako"
+    }
+  ],
+  "2011-10-12": [
+    {
+      "id": "baseline-event-48",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Nanako. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "nanako"
+    }
+  ],
+  "2011-10-13": [
+    {
+      "id": "baseline-event-49",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 8, step 2/3. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-10-20": [
+    {
+      "id": "baseline-event-50",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 8, step 3/3. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-10-22": [
+    {
+      "id": "baseline-event-51",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Nanako. Location: Dojima Residence. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "nanako"
+    }
+  ],
+  "2011-11-06": [
+    {
+      "id": "baseline-event-52",
+      "period": "Daytime",
+      "text": "Baseline activity: advance Fox request 8. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    },
+    {
+      "id": "baseline-fool-9",
+      "period": "After School",
+      "text": "Baseline target: Fool rank 9 (story-driven).",
+      "provisional": true,
+      "character": "team",
+      "arcana": "Fool"
+    }
+  ],
+  "2011-11-12": [
+    {
+      "id": "baseline-event-53",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 9, step 1/5. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-11-13": [
+    {
+      "id": "baseline-event-54",
+      "period": "Daytime",
+      "text": "Baseline activity: spend time with Marie. Location: Shopping District, South. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "marie"
+    }
+  ],
+  "2011-11-14": [
+    {
+      "id": "baseline-event-55",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Rise. Location: Shopping District, South. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "rise"
+    }
+  ],
+  "2011-11-15": [
+    {
+      "id": "baseline-event-56",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Ai. Location: Shopping District, South. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "ai"
+    }
+  ],
+  "2011-11-16": [
+    {
+      "id": "baseline-event-57",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Naoto. Location: Shopping District, South. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "naoto"
+    }
+  ],
+  "2011-11-18": [
+    {
+      "id": "baseline-event-58",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 9, step 2/5. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-11-21": [
+    {
+      "id": "baseline-event-59",
+      "period": "Evening",
+      "text": "Baseline activity: spend time with Rise. Location: Shopping District, South. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "rise"
+    }
+  ],
+  "2011-11-22": [
+    {
+      "id": "baseline-event-60",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 9, step 3/5. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    },
+    {
+      "id": "baseline-event-61",
+      "period": "After School",
+      "text": "Baseline activity: spend time with Naoto. Location: Classroom Building 1F. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "naoto"
+    }
+  ],
+  "2011-12-20": [
+    {
+      "id": "baseline-event-62",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 9, step 4/5. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2011-12-21": [
+    {
+      "id": "baseline-event-63",
+      "period": "After School",
+      "text": "Baseline activity: advance Fox request 9, step 5/5. Check the linked guide for prerequisites.",
+      "provisional": true,
+      "character": "fox",
+      "arcana": "Hermit"
+    }
+  ],
+  "2012-01-16": [
+    {
+      "id": "baseline-event-64",
+      "period": "After School",
+      "text": "Baseline activity: spend time with Yukiko. Location: Classroom Building 1F. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "yukiko"
+    }
+  ],
+  "2012-01-17": [
+    {
+      "id": "baseline-event-65",
+      "period": "After School",
+      "text": "Baseline activity: spend time with Chie. Location: School Rooftop. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "chie"
+    }
+  ],
+  "2012-01-18": [
+    {
+      "id": "baseline-event-66",
+      "period": "After School",
+      "text": "Baseline activity: spend time with Kanji. Location: Practice Building 1F. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "kanji"
+    }
+  ],
+  "2012-01-23": [
+    {
+      "id": "baseline-event-67",
+      "period": "After School",
+      "text": "Baseline activity: spend time with Naoto. Location: Classroom Building 1F. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "naoto"
+    }
+  ],
+  "2012-01-25": [
+    {
+      "id": "baseline-event-68",
+      "period": "After School",
+      "text": "Baseline activity: spend time with Teddie. Location: Junes. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "teddie"
+    }
+  ],
+  "2012-01-26": [
+    {
+      "id": "baseline-event-69",
+      "period": "After School",
+      "text": "Baseline activity: spend time with Yosuke. Location: Classroom Building 2F. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "yosuke"
+    }
+  ],
+  "2012-01-27": [
+    {
+      "id": "baseline-event-70",
+      "period": "After School",
+      "text": "Baseline activity: spend time with Rise. Location: Classroom Building 1F. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "rise"
+    }
+  ],
+  "2012-02-01": [
+    {
+      "id": "baseline-event-71",
+      "period": "After School",
+      "text": "Baseline activity: spend time with Kanji. Location: Practice Building 1F. Check the source for the purpose and prerequisites.",
+      "provisional": true,
+      "character": "kanji"
+    }
+  ],
+  "2012-02-13": [
+    {
+      "id": "baseline-event-72",
+      "period": "Daytime",
+      "text": "Baseline: complete the rescue dungeon for Marie. Consult the source for requirements.",
+      "provisional": true
+    }
+  ],
+  "2011-11-07": [
+    {
+      "id": "baseline-rescue-november",
+      "period": "After School",
+      "text": "The baseline recommends completing the November rescue dungeon today; some later story milestones depend on completion.",
+      "provisional": true
+    }
+  ],
+  "2011-12-22": [
+    {
+      "id": "baseline-december-dungeon",
+      "period": "After School",
+      "text": "On an eligible route, the baseline completes the December dungeon today. Clearing it earlier skips available days; complete Marie’s link first.",
+      "provisional": true
+    }
+  ],
+  "2012-01-02": [
+    {
+      "id": "baseline-january-request",
+      "period": "Daytime",
+      "text": "On an eligible route, visit the Velvet Room and ask Margaret to investigate Marie’s situation; completing Aeon beforehand is required for later Golden content.",
+      "provisional": true,
+      "character": "marie",
+      "arcana": "Aeon"
+    }
+  ],
+  "2011-06-09": [
+    {
+      "id": "baseline-naoki-meet-1",
+      "period": "After School",
+      "text": "Baseline: speak with Naoki at school; this is the first of several prerequisite conversations.",
+      "provisional": true,
+      "character": "naoki",
+      "arcana": "Hanged Man"
+    }
+  ],
+  "2011-06-13": [
+    {
+      "id": "baseline-naoki-meet-2",
+      "period": "After School",
+      "text": "Baseline: speak with Naoki again at school; continue his prerequisite conversations.",
+      "provisional": true,
+      "character": "naoki",
+      "arcana": "Hanged Man"
+    }
+  ]
+};

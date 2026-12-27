@@ -39,3 +39,16 @@ if(missingHomework.length||extraHomework.length){console.error('Optional homewor
 for(const id of Object.keys(automaticLinks)){const entries=automaticMilestones[id];if(!ids.has(id)||!Array.isArray(entries)||entries.length!==10||entries.some(value=>typeof value!=='string'||!value.trim())){console.error(`Invalid automatic milestones: ${id}`);process.exitCode=1}}
 for(const id of Object.keys(automaticMilestones))if(!automaticLinks[id]){console.error(`Unknown automatic milestones: ${id}`);process.exitCode=1}
 console.log(`Automatic milestone coverage: ${Object.keys(automaticMilestones).length} profiles`);
+
+// Structural route checks do not establish that the suggested itinerary is viable.
+const {provisionalRoute}=await import('../src/provisionalRoute.ts');
+const {provisionalExtras}=await import('../src/provisionalExtras.ts');
+const {provisionalEvents}=await import('../src/provisionalEvents.ts');
+const plannerMonths=new Set();let plannerCount=0;let plannerErrors=0;const plannerKeys=new Set();
+for(const route of [provisionalRoute,provisionalExtras,provisionalEvents])for(const [date,tasks] of Object.entries(route)){
+ if(!/^20(?:11|12)-\d{2}-\d{2}$/.test(date)||date<'2011-04-11'||date>'2012-03-20'||!Array.isArray(tasks)){console.error(`Invalid planner date: ${date}`);plannerErrors++;continue}
+ plannerMonths.add(date.slice(0,7));
+ for(const t of tasks){const key=`${date}:${t.id}`;if(!t.id||!t.period||!t.text||t.provisional!==true||t.rank!==undefined||plannerKeys.has(key)||(t.arcana&&!arcanas.includes(t.arcana))||(t.character&&!ids.has(t.character))){console.error(`Invalid provisional task: ${key}`);plannerErrors++}plannerKeys.add(key);plannerCount++}
+}
+console.log(`Provisional route outline: ${plannerCount} tasks across ${plannerMonths.size} months; viability is not yet verified.`);
+if(plannerMonths.size!==12||plannerErrors)process.exitCode=1;
