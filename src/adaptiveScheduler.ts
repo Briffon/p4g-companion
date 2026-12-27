@@ -1,6 +1,8 @@
 /** Conditional offline planning. Recommendations do not alter recorded game state. */
 import {deadlineItems} from './answers';
 import {tasksForDate} from './plannerData';
+import {arcanas} from './data';
+import {evaluateStructuredRules} from './activityRules';
 export type Slot='day'|'evening';
 export type Eligibility='eligible'|'unavailable'|'uncertain';
 export type AdaptiveState={date:string;slot:Slot;ranks:Record<string,number>;stats?:Record<string,number>;readiness:Record<string,string>;weather:'unknown'|'clear'|'rain';unavailable:string[];personaArcana:string[];inventoryKnown:boolean;completed:string[];skipped:string[];locks:Record<string,string>;dungeons?:Record<string,'unknown'|'not-started'|'active'|'complete'>};
@@ -52,13 +54,47 @@ export function estimateDeadlineRisks(state:AdaptiveState):DeadlineEstimate[]{re
  const prerequisite=minimum===undefined?'':` This is a conditional opportunity requiring ${item.arcana} rank ${minimum}${rank===undefined?'; your rank is unknown':rank<minimum?`; your recorded rank ${rank} does not meet that requirement`:''}, plus story conditions.`;
  return {arcana:item.arcana,target:item.target,date,remainingRanks:rank===undefined?null:Math.max(0,item.target-rank),daysLeft:dayDiff(state.date,date),conditional:minimum!==undefined,warning:`${item.description}${prerequisite} This is a reminder, not necessarily a hard deadline. Availability, affinity and feasible rank-up opportunities have not been established.`}
  }).filter(item=>item.daysLeft>=0&&(item.remainingRanks===null||item.remainingRanks>0))}
+
+export type OpportunityEstimate={arcana:string;currentRank:number|null;targetRank:number;through:string;typicalDays:number|null;conditionalTargetDate:string|null;status:'complete'|'unknown'|'conditional'|'attention';explanation:string};
+/**
+ * Calendar-pattern estimates, not a max-run proof. Weekday patterns omit special dates,
+ * unknown weather, quest/story restrictions and competition with other Social Links.
+ * Conditional dates assume every counted visit advances one rank.
+ */
+export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]{
+ return arcanas.map(arcana=>{
+  const rank=state.ranks[arcana];const targetRank=arcana==='Jester'&&(rank===undefined||rank<6)?6:10;
+  const through=arcana==='Aeon'?'2011-12-21':arcana==='Jester'&&targetRank===6?'2011-11-01':'2012-02-05';
+  const basic={arcana,currentRank:rank??null,targetRank,through};
+  if(rank===10)return {...basic,typicalDays:0,conditionalTargetDate:null,status:'complete',explanation:'Already recorded at rank 10.'};
+  const candidates=activities.filter(a=>a.arcana===arcana&&a.weekdays?.length);
+  if(!candidates.length||['Fool','Star','Judgement','Hermit','Empress'].includes(arcana)||arcana==='Jester')return {...basic,typicalDays:null,conditionalTargetDate:null,status:'unknown',explanation:'This link uses story, quest, special-date, or incompletely modeled availability; no opportunity count is reliable.'};
+  const options:string[]=[];
+  for(let date=state.date;date<=through;date=addDate(date,1)){
+   const day=new Date(`${date}T12:00:00Z`).getUTCDay();
+   if(candidates.some(a=>{
+    if(!a.weekdays?.includes(day)||(a.earliest&&date<a.earliest)||(date===state.date&&state.slot==='evening'&&a.slot==='day'))return false;
+    if(state.unavailable.includes(`${date}:${a.id}`)||state.skipped.includes(`${date}:${a.id}`)||state.completed.includes(`${date}:${a.id}`)||state.completed.includes(`${date}:slot:${a.slot}`))return false;
+    if(evaluateStructuredRules(a,state,date).unavailable.length)return false;
+    if(activities.some(other=>other.slot===a.slot&&state.completed.includes(`${date}:${other.id}`)))return false;
+    const locked=state.locks[`${date}:${a.slot}`];if(locked&&locked!==a.id)return false;
+    return !(date===state.date&&state.weather==='rain'&&a.noRain);
+   }))options.push(date);
+  }
+  const needed=rank===undefined?null:Math.max(0,targetRank-rank);
+  const conditionalTargetDate=needed&&options.length>=needed?options[needed-1]:null;
+  const explanation='Typical-weekday count only, through the displayed planning date. It assumes unlock and stat gates are met, every visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
+  return {...basic,typicalDays:options.length,conditionalTargetDate,status:rank===undefined?'unknown':needed!==null&&options.length<needed?'attention':'conditional',explanation};
+ });
+}
 export function evaluateActivity(activity:Activity,state:AdaptiveState,date:string):Candidate{
  const reasons:string[]=[];let unavailable=false;
+ const structured=evaluateStructuredRules(activity,state,date);if(structured.unavailable.length)unavailable=true;reasons.push(...structured.unavailable,...structured.uncertain);
  if(activity.earliest&&date<activity.earliest){unavailable=true;reasons.push(`This activity cannot start before ${activity.earliest}; additional unlock conditions may apply.`)}
  if(state.unavailable.includes(`${date}:${activity.id}`)){unavailable=true;reasons.push('You recorded this activity as unavailable on this date.')}
  if(activity.arcana&&state.ranks[activity.arcana]===10){unavailable=true;reasons.push('This Social Link is already at rank 10.')}
  if(activity.noRain&&date===state.date&&state.weather==='rain'){unavailable=true;reasons.push('The usual meeting is not available in rain.')}
- if(activity.stat){const actual=state.stats?.[activity.stat.name];if(actual===undefined)reasons.push(`${activity.stat.name} rank is not recorded; this activity needs rank ${activity.stat.minimum}.`);else if(actual<activity.stat.minimum){unavailable=true;reasons.push(`${activity.stat.name} rank ${activity.stat.minimum} is required; the saved rank is ${actual}.`)}}
+ if(activity.stat){const actual=state.stats?.[activity.stat.name];if(actual===undefined)reasons.push(`${activity.stat.name} rank is not recorded; this activity needs rank ${activity.stat.minimum}.`);else if(actual<activity.stat.minimum){if(date===state.date)unavailable=true;reasons.push(`${activity.stat.name} rank ${activity.stat.minimum} is required; the saved rank is ${actual}.${date===state.date?'':' The stat could increase before this future date.'}`)}}
  if(activity.arcana&&state.ranks[activity.arcana]===undefined)reasons.push('The current rank and unlock status are not recorded.');
  if(activity.arcana&&state.readiness[activity.arcana]==='not-ready')reasons.push('You recorded this link as not ready; a visit may build affinity rather than advance a rank.');
  if(activity.arcana&&state.inventoryKnown&&!state.personaArcana.includes(activity.arcana))reasons.push(`A matching ${activity.arcana} Persona is not recorded.`);
@@ -71,13 +107,15 @@ export function evaluateActivity(activity:Activity,state:AdaptiveState,date:stri
 }
 /** Deterministic multi-day priority draft, not a proof of rank feasibility. */
 export function generateSchedule(state:AdaptiveState,days=7):PlannedSlot[]{
- const result:PlannedSlot[]=[];const lastChosen=new Map<string,number>();let rescueReserved=false;
+ const result:PlannedSlot[]=[];const lastChosen=new Map<string,number>();const proposedVisits=new Map<string,number>();let rescueReserved=false;
+ const estimates=new Map(estimateOpportunities(state).map(item=>[item.arcana,item]));
  for(let offset=0;offset<Math.min(Math.max(days,1),365);offset++){
   const date=addDate(state.date,offset);
   if(date>'2012-03-20')break;
   for(const slot of ['day','evening'] as const){
    if(offset===0&&state.slot==='evening'&&slot==='day')continue;
    const key=`${date}:${slot}`;
+   if(state.completed.includes(`${date}:slot:${slot}`)){result.push({date,slot,completed:true,alternatives:[],warning:'A time-consuming daily checklist activity is recorded complete in this slot. No replacement has been generated.'});continue}
    const occupied=activities.find(a=>a.slot===slot&&state.completed.includes(`${date}:${a.id}`));
    if(occupied){result.push({date,slot,completed:true,alternatives:[],warning:`Recorded complete: ${occupied.title}. No replacement has been generated.`});continue}
    const evaluated=activities.filter(a=>a.slot===slot&&!state.completed.includes(`${date}:${a.id}`)&&!state.skipped.includes(`${date}:${a.id}`)).map(a=>evaluateActivity(a,state,date));
@@ -86,11 +124,17 @@ export function generateSchedule(state:AdaptiveState,days=7):PlannedSlot[]{
    possible.sort((a,b)=>{const score=(x:Candidate)=>{
     const activity=x.activity;const deadline=urgency(activity.arcana,date,state);const rescue=activity.id==='dungeon'&&!rescueReserved?nextActiveRescue(state,date):undefined;
     const target=baseline.find(t=>t.arcana===activity.arcana&&!!t.targetRank&&(slot==='evening'?t.period.toLowerCase()==='evening':['after school','after class','daytime','afternoon'].includes(t.period.toLowerCase()))&&(!activity.arcana||state.ranks[activity.arcana]===undefined||t.targetRank===state.ranks[activity.arcana]+1));
-    return activity.priority-(activity.weekdays&&!activity.weekdays.includes(new Date(`${date}T12:00:00Z`).getUTCDay())?30:0)-(lastChosen.has(activity.id)?Math.max(0,20-(offset-lastChosen.get(activity.id)!)*5):0)+(activity.arcana&&state.readiness[activity.arcana]==='ready'?10:0)+(deadline?Math.max(0,45-dayDiff(date,deadline.date)):0)+(rescue?Math.max(0,150-dayDiff(date,rescue.date)*10):0)+(target?12:0)
+    const estimate=activity.arcana?estimates.get(activity.arcana):undefined;const rank=activity.arcana?state.ranks[activity.arcana]:undefined;
+    const required=rank===undefined||!estimate||estimate.typicalDays===null?null:Math.max(0,estimate.targetRank-rank)+(state.readiness[activity.arcana!]==='not-ready'?1:0);
+    const visits=activity.arcana?(proposedVisits.get(activity.arcana)??0):0;
+    const remaining=required===null?null:Math.max(0,required-visits);
+    const slack=remaining===null||!estimate||estimate.typicalDays===null?null:estimate.typicalDays-remaining;
+    const scarce=slack===null||remaining===0?0:Math.max(0,25-Math.max(0,slack));
+    return activity.priority-(activity.weekdays&&!activity.weekdays.includes(new Date(`${date}T12:00:00Z`).getUTCDay())?30:0)-(lastChosen.has(activity.id)?Math.max(0,20-(offset-lastChosen.get(activity.id)!)*5):0)+(activity.arcana&&state.readiness[activity.arcana]==='ready'&&visits===0?10:0)+(deadline?Math.max(0,45-dayDiff(date,deadline.date)):0)+(rescue?Math.max(0,150-dayDiff(date,rescue.date)*10):0)+(target?12:0)+scarce-(remaining===0?80:0)
    };return score(b)-score(a)||a.activity.id.localeCompare(b.activity.id)});
    const locked=state.locks[key];const selected=locked?evaluated.find(c=>c.activity.id===locked):possible[0];
    const warning=locked&&!selected?'Locked activity is not available in the current candidate catalog.':selected?.eligibility==='unavailable'?'Locked activity conflicts with recorded state.':undefined;
-   if(selected){lastChosen.set(selected.activity.id,offset);if(selected.activity.id==='dungeon'&&nextActiveRescue(state,date)){if(rescueReserved)selected.reasons.push('An earlier dungeon slot was already proposed; actual completion remains unconfirmed.');else {rescueReserved=true;selected.reasons.push('One slot is reserved for this active rescue in the draft; record completion after playing.')}}}
+   if(selected){lastChosen.set(selected.activity.id,offset);if(selected.activity.arcana){const prior=proposedVisits.get(selected.activity.arcana)??0;if(prior)selected.reasons.push(`This draft already proposes ${prior} earlier visit${prior===1?'':'s'} to this link. Their outcomes and later rank-up readiness are unverified.`);proposedVisits.set(selected.activity.arcana,prior+1)}if(selected.activity.id==='dungeon'&&nextActiveRescue(state,date)){if(rescueReserved)selected.reasons.push('An earlier dungeon slot was already proposed; actual completion remains unconfirmed.');else {rescueReserved=true;selected.reasons.push('One slot is reserved for this active rescue in the draft; record completion after playing.')}}}
    result.push({date,slot,recommendation:selected,alternatives:possible.filter(c=>c.activity.id!==selected?.activity.id).slice(0,3),locked:!!locked,warning});
   }
  }

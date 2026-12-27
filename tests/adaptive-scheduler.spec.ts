@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
-import {activities,evaluateActivity,generateSchedule,estimateDeadlineRisks,type AdaptiveState} from '../src/adaptiveScheduler';
+import {activities,evaluateActivity,generateSchedule,estimateDeadlineRisks,estimateOpportunities,type AdaptiveState} from '../src/adaptiveScheduler';
+import {arcanas} from '../src/data';
 
 const base:AdaptiveState={date:'2011-05-16',slot:'day',ranks:{Chariot:2,Magician:2,Priestess:1},readiness:{},weather:'clear',unavailable:[],personaArcana:[],inventoryKnown:false,completed:[],skipped:[],locks:{}};
 test('draft preserves state, responds to exclusions and ranks, and honors locks',()=>{
@@ -16,6 +17,7 @@ test('rain, unknown weather, readiness, Arcana and elapsed slots are distinguish
  expect(evaluateActivity(chie,{...base,readiness:{Chariot:'not-ready'},inventoryKnown:true},base.date).reasons.join(' ')).toContain('not ready');
  const tutor=activities.find(a=>a.id==='shu')!;
  expect(evaluateActivity(tutor,{...base,stats:{Understanding:3}},base.date).eligibility).toBe('unavailable');
+ const futureTutor=evaluateActivity(tutor,{...base,stats:{Understanding:3}},'2011-05-17');expect(futureTutor.eligibility).toBe('uncertain');expect(futureTutor.reasons.join(' ')).toContain('could increase');
  expect(evaluateActivity(tutor,{...base,stats:{Understanding:5}},base.date).eligibility).toBe('uncertain');
  expect(generateSchedule({...base,slot:'evening'})[0].slot).toBe('evening');
 });
@@ -37,6 +39,23 @@ test('conditional Jester reminder explains its minimum-rank prerequisite',()=>{
 });
 test('planning spans the remaining game without changing saved ranks',()=>{
  const state={...base,date:'2011-12-01',ranks:{...base.ranks}};const snapshot=JSON.stringify(state);const slots=generateSchedule(state,365);expect(slots.at(-1)?.date).toBe('2012-03-20');expect(JSON.stringify(state)).toBe(snapshot);
+});
+test('opportunity estimates are conditional and honor actual state and occupied slots',()=>{
+ const state={...base,date:'2012-01-31',ranks:{Chariot:9,Magician:10}};
+ const all=estimateOpportunities(state);expect(all).toHaveLength(23);
+ const chie=all.find(x=>x.arcana==='Chariot')!;expect(chie.status).toBe('conditional');expect(chie.typicalDays).toBeGreaterThan(0);expect(chie.explanation).toContain('not a feasibility proof');
+ expect(all.find(x=>x.arcana==='Magician')?.status).toBe('complete');expect(all.find(x=>x.arcana==='Hermit')?.status).toBe('unknown');
+ const occupied=estimateOpportunities({...state,completed:['2012-01-31:slot:day']}).find(x=>x.arcana==='Chariot')!;
+ expect(occupied.typicalDays).toBe(chie.typicalDays!-1);
+ expect(estimateOpportunities({...state,ranks:{}}).find(x=>x.arcana==='Chariot')?.conditionalTargetDate).toBeNull();
+});
+test('generic occupied time slot cannot be replaced or silently bypassed',()=>{
+ const s={...base,completed:['2011-05-16:slot:day'],locks:{'2011-05-16:day':'chie'}};const item=generateSchedule(s,1)[0];expect(item.completed).toBeTruthy();expect(item.recommendation).toBeUndefined();expect(item.warning).toContain('daily checklist');
+});
+test('future draft spreads conditional visits without inventing saved ranks',()=>{
+ const ranks=Object.fromEntries(arcanas.map(a=>[a,10]));ranks.Chariot=9;ranks.Magician=9;
+ const state={...base,ranks,readiness:{Chariot:'ready',Magician:'ready'}};const snapshot=JSON.stringify(state);
+ const slots=generateSchedule(state,7);expect(slots.filter(x=>x.recommendation?.activity.arcana==='Chariot').length).toBe(1);expect(slots.filter(x=>x.recommendation?.activity.arcana==='Magician').length).toBe(1);expect(JSON.stringify(state)).toBe(snapshot);
 });
 for(let n=0;n<30;n++)test(`conditional planner scenario ${n+1} yields an alternative after an exclusion`,()=>{
  const date=`2011-05-${String(1+n).padStart(2,'0')}`;const state={...base,date,ranks:{...base.ranks,Chariot:n%3===0?10:n%10},weather:n%4===0?'rain' as const:'unknown' as const};
