@@ -1,0 +1,43 @@
+import {answers} from './answers';
+
+/** Confirmed exclusions are separated from facts that still need an in-game check. */
+export type RuleActivity={id:string;slot:'day'|'evening'};
+export type RuleState={date:string;ranks:Record<string,number>;readiness:Record<string,string>;weather:'unknown'|'clear'|'rain';dungeons?:Record<string,'unknown'|'not-started'|'active'|'complete'>};
+export type RuleResult={unavailable:string[];uncertain:string[]};
+
+// https://megatenwiki.com/wiki/Gameplay:Tohru_Adachi
+// https://steamcommunity.com/sharedfiles/filedetails/?id=2156615735
+const adachiDates=new Set(['05-13','05-20','05-23','05-25','05-27','05-30','06-05','06-10','06-11','06-15','06-26','06-28','07-02','07-04','07-05','07-12','07-14','07-24','07-25','08-23','08-25','09-01','09-19','09-20','09-21','09-23','09-24','09-27','09-30','10-06','10-12','10-21','10-24','10-26','11-01']);
+const nightOnly=new Set(['06-15','08-23','09-01','10-06']);
+const datedExams=new Set(answers.filter(a=>a.kind==='exam').map(a=>a.date));
+const schoolActivities=new Set(['chie','yosuke','yukiko','kanji','rise','naoto','naoki','ai','strength','sun']);
+
+/** The caller must still evaluate all other requirements and must not treat uncertainty as eligibility. */
+export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,date:string):RuleResult{
+ const result:RuleResult={unavailable:[],uncertain:[]};
+ const day=date.slice(5),today=date===state.date;
+ if(activity.id==='adachi-day'||activity.id==='adachi-night'){
+  if(!adachiDates.has(day)||date.slice(0,4)!=='2011')result.unavailable.push('Adachi is not listed on the Golden-specific Social Link availability calendar for this date.');
+  if(activity.slot==='day'&&nightOnly.has(day))result.unavailable.push('Adachi is listed as available only in the evening on this date.');
+  if(day==='08-25'||day==='09-23')result.uncertain.push('Sources differ about the time slot for this specific Adachi date; verify in game.');
+  const active=Object.entries(state.dungeons??{}).filter(([,value])=>value==='active').map(([name])=>name);
+  if(active.length){if(today)result.unavailable.push('A rescue is recorded as active; Adachi is unavailable while someone remains in the TV.');else result.uncertain.push('A rescue is currently recorded as active; Adachi depends on it being completed.');}
+  const rank=state.ranks.Jester,readiness=state.readiness.Jester;
+  if(today&&activity.slot==='evening'&&rank!==undefined&&rank<6){
+   if(rank===0||rank===1||rank===5)result.unavailable.push('The next Jester rank occurs during the day; ordinary affinity visits are daytime only.');
+   else if(readiness==='not-ready')result.unavailable.push('Adachi does not offer an ordinary affinity visit at night when the next rank is not ready.');
+   else if(readiness!=='ready')result.uncertain.push('Nighttime ranks require enough affinity; readiness is not recorded.');
+  }
+  if(!today&&rank!==undefined&&rank<6)result.uncertain.push('Future Jester rank and readiness can change; recheck the required time slot on the day.');
+  if(rank===undefined)result.uncertain.push('Jester rank and rank-specific time slot are unknown.');
+  if(rank!==undefined&&rank>=6)result.uncertain.push('Later Jester progression is story-dependent; a normal hangout is not a verified rank-up.');
+ }
+ if(activity.id==='marie'){
+  if(today&&state.weather==='rain')result.unavailable.push('The cited Golden schedule does not list Marie on rainy days.');
+  if(state.dungeons?.December==='complete')result.uncertain.push('The December dungeon is recorded complete; Marie’s earlier Social Link window may already have ended.');
+  if((state.ranks.Aeon??0)===4&&date<'2011-07-24')result.uncertain.push('The next Aeon rank is gated until late July; confirm story prerequisites before relying on a rank-up.');
+ }
+ if(today&&activity.id==='naoto'&&state.dungeons?.Naoto==='active')result.unavailable.push('Naoto’s rescue is recorded as active; complete it before relying on a meeting.');
+ if(activity.slot==='day'&&schoolActivities.has(activity.id)&&datedExams.has(day))result.uncertain.push('An exam is listed today; school, club and character availability may differ.');
+ return result;
+}
