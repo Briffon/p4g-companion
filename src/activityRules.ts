@@ -42,11 +42,15 @@ export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,da
   if(rank===undefined)result.uncertain.push('Jester rank and rank-specific time slot are unknown.');
   if(rank!==undefined&&rank>=6)result.uncertain.push('Later Jester progression is story-dependent; a normal hangout is not a verified rank-up.');
  }
+ // https://arcanafuse.com/p4-golden/social-links/marie/
  if(activity.id==='marie'){
+  if(date>'2011-12-23')result.unavailable.push('Marie’s Social Link window ends no later than December 23 on eligible routes; story progression can end it earlier.');
   if(today&&state.weather==='rain')result.unavailable.push('The cited Golden schedule does not list Marie on rainy days.');
   if(state.dungeons?.December==='complete')result.uncertain.push('The December dungeon is recorded complete; Marie’s earlier Social Link window may already have ended.');
   if((state.ranks.Aeon??0)===4&&date<'2011-07-24')result.uncertain.push('The next Aeon rank is gated until late July; confirm story prerequisites before relying on a rank-up.');
  }
+ // https://clutchpoints.com/gaming/naoki-konishi-hanged-man-social-link-guide
+ if(activity.id==='naoki'&&date<'2011-06-08')result.unavailable.push('Naoki’s Social Link initiation is not available before the early-June school introductions.');
  if(today&&activity.id==='naoto'&&state.dungeons?.Naoto==='active')result.unavailable.push('Naoto’s rescue is recorded as active; complete it before relying on a meeting.');
  if(activity.slot==='day'&&schoolActivities.has(activity.id)&&datedExams.has(day))result.uncertain.push('An exam is listed today; school, club and character availability may differ.');
  return result;

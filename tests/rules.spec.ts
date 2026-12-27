@@ -34,6 +34,9 @@ test('recorded weather and rescue apply only today; exams remain conditional',()
 test('finished December dungeon warns without inventing the actual story date',()=>{
  const r=rule('marie','day','2011-12-22',{...base,date:'2011-12-22',dungeons:{December:'complete'}});
  expect(r.uncertain.join(' ')).toContain('window may already have ended');
+ expect(rule('marie','day','2011-12-24',base).unavailable.join(' ')).toContain('December 23');
+ expect(rule('naoki','day','2011-06-07',base).unavailable.join(' ')).toContain('early-June');
+ expect(rule('naoki','day','2011-06-08',base).unavailable).toEqual([]);
 });
 test('known unlock gates block today but never assume that future stats stay unchanged',()=>{
  const early={...base,ranks:{Fortune:0,Strength:2,Moon:0,'Hanged Man':0,Death:0,Devil:2},stats:{Knowledge:3,Courage:2,Understanding:2}};
