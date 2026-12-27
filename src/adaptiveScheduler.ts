@@ -5,7 +5,7 @@ import {arcanas} from './data';
 import {evaluateStructuredRules} from './activityRules';
 export type Slot='day'|'evening';
 export type Eligibility='eligible'|'unavailable'|'uncertain';
-export type AdaptiveState={date:string;slot:Slot;ranks:Record<string,number>;stats?:Record<string,number>;readiness:Record<string,string>;weather:'unknown'|'clear'|'rain';unavailable:string[];personaArcana:string[];inventoryKnown:boolean;completed:string[];skipped:string[];locks:Record<string,string>;dungeons?:Record<string,'unknown'|'not-started'|'active'|'complete'>};
+export type AdaptiveState={date:string;slot:Slot;ranks:Record<string,number>;stats?:Record<string,number>;readiness:Record<string,string>;weather:'unknown'|'clear'|'rain';unavailable:string[];personaArcana:string[];inventoryKnown:boolean;completed:string[];skipped:string[];locks:Record<string,string>;dungeons?:Record<string,'unknown'|'not-started'|'active'|'complete'>;quests?:Record<string,'active'|'complete'>;confirmations?:Record<string,'available'|'unavailable'>};
 export type Activity={id:string;title:string;slot:Slot;arcana?:string;weekdays?:number[];noRain?:boolean;location:string;priority:number;stat?:{name:string;minimum:number};earliest?:string};
 export type Candidate={activity:Activity;eligibility:Eligibility;reasons:string[]};
 export type PlannedSlot={date:string;slot:Slot;recommendation?:Candidate;alternatives:Candidate[];locked?:boolean;warning?:string;completed?:boolean};
@@ -39,6 +39,7 @@ export const activities:Activity[]=[
 ];
 const addDate=(date:string,n:number)=>{const d=new Date(`${date}T12:00:00Z`);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const dayDiff=(a:string,b:string)=>Math.round((Date.parse(`${b}T12:00:00Z`)-Date.parse(`${a}T12:00:00Z`))/86400000);
+const remainingDates=(dates:string[],date:string)=>{let lo=0,hi=dates.length;while(lo<hi){const mid=(lo+hi)>>1;if(dates[mid]<date)lo=mid+1;else hi=mid}return dates.length-lo};
 const yearlyDate=(date:string)=>`${date<'04-01'?'2012':'2011'}-${date}`;
 const rescueDeadlines=[{id:'Yukiko',date:'2011-04-29'},{id:'Kanji',date:'2011-06-04'},{id:'Rise',date:'2011-07-09'},{id:'Mitsuo',date:'2011-08-12'},{id:'Naoto',date:'2011-10-05'},{id:'November',date:'2011-11-20'},{id:'December',date:'2011-12-24'}];
 function urgency(arcana:string|undefined,date:string,state:AdaptiveState){
@@ -47,6 +48,11 @@ function urgency(arcana:string|undefined,date:string,state:AdaptiveState){
 }
 /** Returns only user-recorded active rescues, never infers story progress from a calendar. */
 export function nextActiveRescue(state:AdaptiveState,date=state.date){return rescueDeadlines.filter(d=>state.dungeons?.[d.id]==='active'&&dayDiff(date,d.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0]}
+/** A past deadline is surfaced as a state discrepancy, not a claim of recovery or failure. */
+export function getRescueDeadlineWarnings(state:AdaptiveState){return rescueDeadlines.filter(d=>state.dungeons?.[d.id]==='active').map(d=>{
+ const daysLeft=dayDiff(state.date,d.date);
+ return {...d,daysLeft,message:daysLeft<0?`The recorded ${d.id} rescue deadline (${d.date}) has passed. Check the saved date and rescue status in game; recovery is not established.`:daysLeft===0?`The recorded ${d.id} rescue deadline is today (${d.date}). Confirm the deadline and complete the objective in game.`:`Recorded active ${d.id} rescue: ${daysLeft} day${daysLeft===1?'':'s'} until ${d.date}. Confirm the deadline and complete the objective in game.`}
+ }).sort((a,b)=>a.date.localeCompare(b.date))}
 export type DeadlineEstimate={arcana:string;target:number;date:string;remainingRanks:number|null;daysLeft:number;warning:string;conditional:boolean};
 /** Deadline distance is arithmetic only. It does not count feasible meetings or establish a max run. */
 export function estimateDeadlineRisks(state:AdaptiveState):DeadlineEstimate[]{return deadlineItems.map(item=>{
@@ -55,7 +61,7 @@ export function estimateDeadlineRisks(state:AdaptiveState):DeadlineEstimate[]{re
  return {arcana:item.arcana,target:item.target,date,remainingRanks:rank===undefined?null:Math.max(0,item.target-rank),daysLeft:dayDiff(state.date,date),conditional:minimum!==undefined,warning:`${item.description}${prerequisite} This is a reminder, not necessarily a hard deadline. Availability, affinity and feasible rank-up opportunities have not been established.`}
  }).filter(item=>item.daysLeft>=0&&(item.remainingRanks===null||item.remainingRanks>0))}
 
-export type OpportunityEstimate={arcana:string;currentRank:number|null;targetRank:number;through:string;typicalDays:number|null;conditionalTargetDate:string|null;status:'complete'|'unknown'|'conditional'|'attention';explanation:string};
+export type OpportunityEstimate={arcana:string;currentRank:number|null;targetRank:number;through:string;typicalDays:number|null;conditionalTargetDate:string|null;status:'complete'|'unknown'|'conditional'|'attention';explanation:string;candidateDates?:string[]};
 /**
  * Calendar-pattern estimates, not a max-run proof. Weekday patterns omit special dates,
  * unknown weather, quest/story restrictions and competition with other Social Links.
@@ -73,7 +79,9 @@ export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]
   for(let date=state.date;date<=through;date=addDate(date,1)){
    const day=new Date(`${date}T12:00:00Z`).getUTCDay();
    if(candidates.some(a=>{
-    if(!a.weekdays?.includes(day)||(a.earliest&&date<a.earliest)||(date===state.date&&state.slot==='evening'&&a.slot==='day'))return false;
+    const confirmed=state.confirmations?.[`${date}:${a.id}`]==='available';
+    if((!a.weekdays?.includes(day)&&!confirmed)||(a.earliest&&date<a.earliest)||(date===state.date&&state.slot==='evening'&&a.slot==='day'))return false;
+    if(state.confirmations?.[`${date}:${a.id}`]==='unavailable')return false;
     if(state.unavailable.includes(`${date}:${a.id}`)||state.skipped.includes(`${date}:${a.id}`)||state.completed.includes(`${date}:${a.id}`)||state.completed.includes(`${date}:slot:${a.slot}`))return false;
     if(evaluateStructuredRules(a,state,date).unavailable.length)return false;
     if(activities.some(other=>other.slot===a.slot&&state.completed.includes(`${date}:${other.id}`)))return false;
@@ -83,8 +91,8 @@ export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]
   }
   const needed=rank===undefined?null:Math.max(0,targetRank-rank);
   const conditionalTargetDate=needed&&options.length>=needed?options[needed-1]:null;
-  const explanation='Typical-weekday count only, through the displayed planning date. It assumes unlock and stat gates are met, every visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
-  return {...basic,typicalDays:options.length,conditionalTargetDate,status:rank===undefined?'unknown':needed!==null&&options.length<needed?'attention':'conditional',explanation};
+  const explanation='Typical weekdays and player-confirmed dates only, through the displayed planning date. It assumes unlock and stat gates are met, every visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
+  return {...basic,typicalDays:options.length,candidateDates:options,conditionalTargetDate,status:rank===undefined?'unknown':needed!==null&&options.length<needed?'attention':'conditional',explanation};
  });
 }
 export function evaluateActivity(activity:Activity,state:AdaptiveState,date:string):Candidate{
@@ -102,6 +110,7 @@ export function evaluateActivity(activity:Activity,state:AdaptiveState,date:stri
  if(activity.noRain&&(date!==state.date||state.weather==='unknown'))reasons.push('Weather for this date is unknown.');
  const deadline=urgency(activity.arcana,date,state);if(deadline&&dayDiff(date,deadline.date)<=45)reasons.push(`Priority reminder for ${deadline.item.title} on ${deadline.date}: ${deadline.item.description}`);
  if(activity.id==='dungeon'){const rescue=nextActiveRescue(state,date);if(rescue)reasons.push(`Recorded active rescue: ${rescue.id}; deadline ${rescue.date}. Check access and preparation in game.`);else reasons.push('Dungeon access and an active objective have not been confirmed.')}
+ if(unavailable&&state.confirmations?.[`${date}:${activity.id}`]==='available')reasons.push('Your availability confirmation conflicts with another recorded or sourced restriction; check this activity in game.');
  reasons.push('Story, event and other prerequisites are not fully modeled; check in game.');
  return {activity,eligibility:unavailable?'unavailable':'uncertain',reasons};
 }
@@ -128,9 +137,13 @@ export function generateSchedule(state:AdaptiveState,days=7):PlannedSlot[]{
     const required=rank===undefined||!estimate||estimate.typicalDays===null?null:Math.max(0,estimate.targetRank-rank)+(state.readiness[activity.arcana!]==='not-ready'?1:0);
     const visits=activity.arcana?(proposedVisits.get(activity.arcana)??0):0;
     const remaining=required===null?null:Math.max(0,required-visits);
-    const slack=remaining===null||!estimate||estimate.typicalDays===null?null:estimate.typicalDays-remaining;
+    // Recompute time pressure as the plan advances, rather than reusing the
+    // initial year's total after opportunities have already passed.
+    const futureDates=estimate?.candidateDates?remainingDates(estimate.candidateDates,date):undefined;
+    const slack=remaining===null||futureDates===undefined?null:futureDates-remaining;
     const scarce=slack===null||remaining===0?0:Math.max(0,25-Math.max(0,slack));
-    return activity.priority-(activity.weekdays&&!activity.weekdays.includes(new Date(`${date}T12:00:00Z`).getUTCDay())?30:0)-(lastChosen.has(activity.id)?Math.max(0,20-(offset-lastChosen.get(activity.id)!)*5):0)+(activity.arcana&&state.readiness[activity.arcana]==='ready'&&visits===0?10:0)+(deadline?Math.max(0,45-dayDiff(date,deadline.date)):0)+(rescue?Math.max(0,150-dayDiff(date,rescue.date)*10):0)+(target?12:0)+scarce-(remaining===0?80:0)
+    const confirmed=state.confirmations?.[`${date}:${activity.id}`]==='available';
+    return activity.priority-(activity.weekdays&&!activity.weekdays.includes(new Date(`${date}T12:00:00Z`).getUTCDay())&&!confirmed?30:0)-(lastChosen.has(activity.id)?Math.max(0,20-(offset-lastChosen.get(activity.id)!)*5):0)+(activity.arcana&&state.readiness[activity.arcana]==='ready'&&visits===0?10:0)+(deadline?Math.max(0,45-dayDiff(date,deadline.date)):0)+(rescue?Math.max(0,150-dayDiff(date,rescue.date)*10):0)+(target?12:0)+(confirmed?35:0)+scarce-(remaining===0?80:0)
    };return score(b)-score(a)||a.activity.id.localeCompare(b.activity.id)});
    const locked=state.locks[key];const selected=locked?evaluated.find(c=>c.activity.id===locked):possible[0];
    const warning=locked&&!selected?'Locked activity is not available in the current candidate catalog.':selected?.eligibility==='unavailable'?'Locked activity conflicts with recorded state.':undefined;

@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {activities,evaluateActivity,generateSchedule,estimateDeadlineRisks,estimateOpportunities,type AdaptiveState} from '../src/adaptiveScheduler';
+import {activities,evaluateActivity,generateSchedule,estimateDeadlineRisks,estimateOpportunities,getRescueDeadlineWarnings,type AdaptiveState} from '../src/adaptiveScheduler';
 import {arcanas} from '../src/data';
 
 const base:AdaptiveState={date:'2011-05-16',slot:'day',ranks:{Chariot:2,Magician:2,Priestess:1},readiness:{},weather:'clear',unavailable:[],personaArcana:[],inventoryKnown:false,completed:[],skipped:[],locks:{}};
@@ -39,6 +39,25 @@ test('conditional Jester reminder explains its minimum-rank prerequisite',()=>{
 });
 test('planning spans the remaining game without changing saved ranks',()=>{
  const state={...base,date:'2011-12-01',ranks:{...base.ranks}};const snapshot=JSON.stringify(state);const slots=generateSchedule(state,365);expect(slots.at(-1)?.date).toBe('2012-03-20');expect(JSON.stringify(state)).toBe(snapshot);
+});
+test('player-confirmed dates update availability and conditional opportunity counts without overriding hard restrictions',()=>{
+ const before=estimateOpportunities(base).find(x=>x.arcana==='Chariot')!;
+ const confirm={...base,confirmations:{'2011-05-18:chie':'available' as const}};
+ const after=estimateOpportunities(confirm).find(x=>x.arcana==='Chariot')!;
+ expect(after.typicalDays).toBe(before.typicalDays!+1);expect(after.candidateDates).toContain('2011-05-18');
+ expect(evaluateActivity(activities.find(a=>a.id==='chie')!,confirm,'2011-05-18').eligibility).toBe('uncertain');
+ const conflict={...base,weather:'rain' as const,confirmations:{'2011-05-16:chie':'available' as const}};
+ const evaluated=evaluateActivity(activities.find(a=>a.id==='chie')!,conflict,base.date);expect(evaluated.eligibility).toBe('unavailable');expect(evaluated.reasons.join(' ')).toContain('conflicts');
+ const legacyConflict={...base,unavailable:['2011-05-16:chie'],confirmations:{'2011-05-16:chie':'available' as const}};
+ expect(evaluateActivity(activities.find(a=>a.id==='chie')!,legacyConflict,base.date).eligibility).toBe('unavailable');expect(generateSchedule(legacyConflict,1)[0].recommendation?.activity.id).not.toBe('chie');
+ const excluded=estimateOpportunities({...base,confirmations:{'2011-05-16:chie':'unavailable'}}).find(x=>x.arcana==='Chariot')!;
+ expect(excluded.typicalDays).toBe(before.typicalDays!-1);
+});
+test('past and imminent active rescue deadlines remain visible as uncertainties',()=>{
+ const active={...base,date:'2011-06-05',dungeons:{Kanji:'active' as const}};
+ const warning=getRescueDeadlineWarnings(active)[0];expect(warning.daysLeft).toBe(-1);expect(warning.message).toContain('recovery is not established');
+ expect(getRescueDeadlineWarnings({...active,dungeons:{Kanji:'complete'}})).toHaveLength(0);
+ expect(getRescueDeadlineWarnings({...active,date:'2011-06-03'})[0].daysLeft).toBe(1);
 });
 test('opportunity estimates are conditional and honor actual state and occupied slots',()=>{
  const state={...base,date:'2012-01-31',ranks:{Chariot:9,Magician:10}};
