@@ -1,0 +1,22 @@
+import {test,expect} from '@playwright/test';
+import {validGameState} from '../src/gameState';
+import {validPlannerBackup} from '../src/progressBackup';
+
+test('game and planner backup validation reject invalid data',()=>{
+ expect(validGameState({level:30,money:0,quests:{'Find a cat':'active'}})).toBeTruthy();
+ expect(validGameState({level:100})).toBeFalsy();expect(validGameState({quests:{q:'maybe'}})).toBeFalsy();
+ expect(validPlannerBackup({planner:{date:'2011-05-01',tasks:{foo:'done'},notes:{}}})).toBeTruthy();
+ expect(validPlannerBackup({planner:{date:'2011-05-01',tasks:{foo:'bad'},notes:{}}})).toBeFalsy();
+});
+test('migrates legacy scheduler, edits actual state and exports it with planner data',async({page})=>{
+ await page.addInitScript(()=>{if(localStorage.getItem('p4g.v1.progress'))return;localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:[],notes:{},ranks:{Chariot:2}}));localStorage.setItem('p4g.v1.scheduler',JSON.stringify({readiness:{Chariot:'ready'},personaArcana:['Chariot'],inventoryKnown:true}));localStorage.setItem('p4g.v1.adaptive',JSON.stringify({slot:'evening',weather:'clear',unavailable:[],locks:{}}));localStorage.setItem('p4g.v1.planner',JSON.stringify({date:'2011-05-01',tasks:{'2011-05-01:test':'done'},notes:{}}))});
+ await page.goto('/');await page.getByRole('button',{name:'My Progress',exact:true}).first().click();await page.getByText('Edit game state').click();await expect(page.getByLabel('Game Chariot readiness')).toHaveValue('ready');await expect(page.getByLabel('Game time slot')).toHaveValue('evening');await page.getByLabel('Player level').fill('25');await page.getByLabel('Yukiko dungeon status').selectOption('complete');await page.getByLabel('Game jobs').fill('Hospital');await page.getByLabel('Game jobs').blur();
+ const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export JSON'}).click();const file=await download;const stream=await file.createReadStream();let content='';for await(const chunk of stream!)content+=chunk.toString();const data=JSON.parse(content);expect(data.progress.game.level).toBe(25);expect(data.progress.game.jobs).toEqual(['Hospital']);expect(data.progress.game.dungeons.Yukiko).toBe('complete');expect(data.plannerBackup.planner.tasks['2011-05-01:test']).toBe('done');
+ await page.reload();await page.getByRole('button',{name:'My Progress',exact:true}).first().click();await page.getByText('Edit game state').click();await expect(page.getByLabel('Player level')).toHaveValue('25');await expect(page.getByLabel('Game Chariot readiness')).toHaveValue('ready');
+});
+test('imports game state and checklist atomically while rejecting malformed state',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'My Progress',exact:true}).first().click();const file=page.locator('input[type=file]');
+ const data={format:'inaba-companion-progress',version:1,progress:{favorites:[],notes:{},game:{level:20,dungeons:{Yukiko:'complete'}}},plannerBackup:{planner:{date:'2011-05-01',tasks:{'2011-05-01:x':'done'},notes:{}}}};
+ await file.setInputFiles({name:'progress.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))});await expect(page.getByRole('status')).toHaveText('Progress imported.');await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.planner')||'{}').tasks?.['2011-05-01:x'])).toBe('done');
+ await file.setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...data,progress:{...data.progress,game:{level:200}}}))});await expect(page.getByRole('status')).toContainText('Invalid progress file');await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.progress')||'{}').game?.level)).toBe(20);
+});

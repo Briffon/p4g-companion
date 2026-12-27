@@ -1,0 +1,24 @@
+import {arcanas,type Progress} from './data';
+import type {GameState} from './gameState';
+
+type Setter=React.Dispatch<React.SetStateAction<Progress>>;
+const dungeons=['Yukiko','Kanji','Rise','Mitsuo','Naoto','November','December'];
+const list=(value:string)=>value.split('\n').map(s=>s.trim()).filter(Boolean);
+export function GameStateEditor({progress,setProgress}:{progress:Progress;setProgress:Setter}){
+ const game=progress.game??{};
+ const update=(patch:Partial<GameState>)=>setProgress(p=>({...p,game:{...p.game,...patch}}));
+ return <details className="progress-panel game-state-editor"><summary>Edit game state</summary>
+  <p className="muted">Record what is true in your game. Blank fields are unknown; these entries do not modify your rank or checklist automatically. List fields save when you leave the field.</p>
+  <div className="stats-grid"><label>Time slot<select aria-label="Game time slot" value={game.slot??''} onChange={e=>update({slot:(e.target.value||undefined) as GameState['slot']})}><option value="">Unknown</option><option value="day">Day</option><option value="evening">Evening</option></select></label>
+  <label>Weather<select aria-label="Game weather" value={game.weather??'unknown'} onChange={e=>update({weather:e.target.value as GameState['weather']})}><option value="unknown">Unknown</option><option value="clear">Not raining</option><option value="rain">Rain</option></select></label>
+  <label>Player level<input aria-label="Player level" type="number" min="1" max="99" value={game.level??''} onChange={e=>{const n=Number(e.target.value);if(!e.target.value)update({level:undefined});else if(Number.isInteger(n)&&n>=1&&n<=99)update({level:n})}}/></label>
+  <label>Money<input aria-label="Money" type="number" min="0" max="999999999" value={game.money??''} onChange={e=>{const n=Number(e.target.value);if(!e.target.value)update({money:undefined});else if(Number.isInteger(n)&&n>=0&&n<=999999999)update({money:n})}}/></label></div>
+  <h3>Social Link readiness</h3><div className="stats-grid">{arcanas.map(a=><label key={a}>{a}<select aria-label={`Game ${a} readiness`} value={game.readiness?.[a]??'unknown'} onChange={e=>update({readiness:{...game.readiness,[a]:e.target.value as 'unknown'|'ready'|'not-ready'}})}><option value="unknown">Unknown</option><option value="ready">Ready</option><option value="not-ready">Not ready</option></select></label>)}</div>
+  <h3>Persona inventory</h3><label><input type="checkbox" checked={game.inventoryKnown??false} onChange={e=>update({inventoryKnown:e.target.checked})}/> Arcana list is complete</label><div className="stats-grid">{arcanas.map(a=><label key={a}><input type="checkbox" checked={game.personaArcana?.includes(a)??false} onChange={e=>update({personaArcana:e.target.checked?[...(game.personaArcana??[]),a]:(game.personaArcana??[]).filter(x=>x!==a)})}/>{a}</label>)}</div>
+  <label className="field-label">PERSONAS (ONE PER LINE)<textarea key={`personas-${(game.personas??[]).join('|')}`} aria-label="Persona names" defaultValue={(game.personas??[]).join('\n')} onBlur={e=>update({personas:list(e.target.value)})}/></label>
+  <h3>Dungeon progress</h3><div className="stats-grid">{dungeons.map(name=><label key={name}>{name}<select aria-label={`${name} dungeon status`} value={game.dungeons?.[name]??'unknown'} onChange={e=>update({dungeons:{...game.dungeons,[name]:e.target.value as 'unknown'|'not-started'|'active'|'complete'}})}><option value="unknown">Unknown</option><option value="not-started">Not started</option><option value="active">Active</option><option value="complete">Complete</option></select></label>)}</div>
+  {(['jobs','clubs','items'] as const).map(field=><label className="field-label" key={field}>{field.toUpperCase()} (ONE PER LINE)<textarea key={`${field}-${(game[field]??[]).join('|')}`} aria-label={`Game ${field}`} defaultValue={(game[field]??[]).join('\n')} onBlur={e=>update({[field]:list(e.target.value)})}/></label>)}
+  <label className="field-label">QUESTS (NAME = ACTIVE OR COMPLETE)<textarea key={`quests-${JSON.stringify(game.quests??{})}`} aria-label="Game quests" defaultValue={Object.entries(game.quests??{}).map(([k,v])=>`${k} = ${v}`).join('\n')} onBlur={e=>{const entries=list(e.target.value).map(x=>x.split('=').map(y=>y.trim()));if(entries.every(([k,v])=>k&&(v==='active'||v==='complete')))update({quests:Object.fromEntries(entries)})}}/></label>
+  <label className="field-label">DECISIONS (NAME = CHOICE)<textarea key={`decisions-${JSON.stringify(game.decisions??{})}`} aria-label="Game decisions" defaultValue={Object.entries(game.decisions??{}).map(([k,v])=>`${k} = ${v}`).join('\n')} onBlur={e=>{const entries=list(e.target.value).map(x=>x.split('=').map(y=>y.trim()));if(entries.every(([k,v])=>k&&v))update({decisions:Object.fromEntries(entries)})}}/></label>
+ </details>
+}

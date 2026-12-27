@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, CalendarDays, Check, ChevronRight, CircleHelp, GraduationCap, Home, Menu, Moon, Search, Settings, Sparkles, Star, Sun, Users, X } from 'lucide-react';
 import { characters, arcanas, type Character, type Progress } from './data';
 import { ProfileDetails, ProgressTools, AnswerBrowser } from './Phase2';
-import { useStoredState } from './storage';
+import { useStoredState, useProgressState } from './storage';
 import { Planner } from './Planner';
 import './App.css';
 
@@ -16,7 +16,7 @@ function App() {
  const [page,setPage] = useState<Page>('home'); const [selected,setSelected] = useState<string | null>(null); const [menu,setMenu] = useState(false); const [query,setQuery] = useState('');
  const [profileRank,setProfileRank] = useState(1); const [arcana,setArcana] = useState('all'); const [status,setStatus] = useState('all');
  const [theme,setTheme] = useStoredState<'dark'|'light'>('theme','dark');
- const [progress,setProgress] = useStoredState<Progress>('progress',{favorites:[],notes:{}});
+ const [progress,setProgress] = useProgressState();
  useEffect(() => { document.documentElement.dataset.theme = theme; },[theme]);
  const go = (id: Page) => { setPage(id); setSelected(null); setMenu(false); window.scrollTo(0,0); };
  const openCharacter = (id: string, rank=1) => {setProfileRank(rank); setPage('links'); setSelected(id); window.scrollTo(0,0)};
