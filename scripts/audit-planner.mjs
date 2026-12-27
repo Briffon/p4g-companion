@@ -38,3 +38,9 @@ const gateProblems=[];for(const gate of gates){const event=entries.find(e=>e.arc
  if(gate.earliest&&event.date<gate.earliest)gateProblems.push(`${event.date} ${gate.arcana} ${gate.rank}: before ${gate.earliest}`)
 }
 console.log(`Selected unlock-gate checks (${gates.length}): ${gateProblems.join('; ')||'no source-checkpoint contradictions detected'}. Actual stat gains and other gates remain unverified.`);
+// Only activities confidently classified as time-consuming are compared; unclassified
+// steps and conditional branches may still conflict and need independent verification.
+const {isKnownTimeActivity,taskSlot}=await import('../src/checklistSlots.ts');
+const slots=new Map();for(const route of [provisionalRoute,provisionalExtras,provisionalEvents])for(const [date,tasks] of Object.entries(route))for(const task of tasks){const slot=taskSlot(task);if(!slot||!isKnownTimeActivity(task))continue;const key=`${date}:${slot}`;slots.set(key,[...(slots.get(key)??[]),task.id])}
+const overlaps=[...slots].filter(([,ids])=>ids.length>1).map(([key,ids])=>`${key} (${ids.join(', ')})`);
+console.log(`Classified baseline time-slot overlaps: ${overlaps.join('; ')||'none detected'}. Free/unclassified tasks and actual game availability were not validated.`);

@@ -8,7 +8,7 @@ export function readPlannerBackup():ExtraBackup{const backup:ExtraBackup={};for(
 export function validPlannerBackup(v:unknown):v is ExtraBackup{
  if(!record(v))return false;
  if(v.planner!==undefined){const p=v.planner;if(!record(p)||typeof p.date!=='string'||!record(p.tasks)||!Object.values(p.tasks).every(x=>x==='done'||x==='skipped')||!stringMap(p.notes))return false}
- if(v.adaptive!==undefined){const p=v.adaptive;if(!record(p)||!['day','evening'].includes(String(p.slot))||!['unknown','clear','rain'].includes(String(p.weather))||!Array.isArray(p.unavailable)||!p.unavailable.every(x=>typeof x==='string')||!stringMap(p.locks))return false}
+ if(v.adaptive!==undefined){const p=v.adaptive;if(!record(p)||!['day','evening'].includes(String(p.slot))||!['unknown','clear','rain'].includes(String(p.weather))||!Array.isArray(p.unavailable)||!p.unavailable.every(x=>typeof x==='string')||!stringMap(p.locks)||(p.confirmations!==undefined&&(!record(p.confirmations)||!Object.values(p.confirmations).every(x=>x==='available'||x==='unavailable'))))return false}
  return Object.keys(v).every(k=>keys.includes(k as BackupKey));
 }
 export function restorePlannerBackup(v:ExtraBackup){for(const key of keys)if(v[key]!==undefined)localStorage.setItem(`p4g.v1.${key}`,JSON.stringify(v[key]))}

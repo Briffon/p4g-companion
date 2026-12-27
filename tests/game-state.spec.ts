@@ -7,6 +7,9 @@ test('game and planner backup validation reject invalid data',()=>{
  expect(validGameState({level:100})).toBeFalsy();expect(validGameState({quests:{q:'maybe'}})).toBeFalsy();
  expect(validPlannerBackup({planner:{date:'2011-05-01',tasks:{foo:'done'},notes:{}}})).toBeTruthy();
  expect(validPlannerBackup({planner:{date:'2011-05-01',tasks:{foo:'bad'},notes:{}}})).toBeFalsy();
+ const adaptive={slot:'day',weather:'unknown',unavailable:[],locks:{}};
+ expect(validPlannerBackup({adaptive:{...adaptive,confirmations:{'2011-05-16:chie':'available'}}})).toBeTruthy();
+ expect(validPlannerBackup({adaptive:{...adaptive,confirmations:{'2011-05-16:chie':'maybe'}}})).toBeFalsy();
 });
 test('migrates legacy scheduler, edits actual state and exports it with planner data',async({page})=>{
  await page.addInitScript(()=>{if(localStorage.getItem('p4g.v1.progress'))return;localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:[],notes:{},ranks:{Chariot:2}}));localStorage.setItem('p4g.v1.scheduler',JSON.stringify({readiness:{Chariot:'ready'},personaArcana:['Chariot'],inventoryKnown:true}));localStorage.setItem('p4g.v1.adaptive',JSON.stringify({slot:'evening',weather:'clear',unavailable:[],locks:{}}));localStorage.setItem('p4g.v1.planner',JSON.stringify({date:'2011-05-01',tasks:{'2011-05-01:test':'done'},notes:{}}))});
