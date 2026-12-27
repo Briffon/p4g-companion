@@ -498,7 +498,8 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-49",
       "period": "After School",
-      "text": "Fox request: revisit the man at the flood plain and show him the cat.",
+      "text": "Fox request: revisit the man at the flood plain and show him the Red Goldfish ordered on October 2. If the handover does not appear, check your quest and inventory before continuing.",
+      "reviewWarning": "The baseline says to show him the item; other Golden walkthroughs identify it as the Red Goldfish. One guide describes an extra intermediate visit, so verify the in-game quest state.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -507,9 +508,9 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
   "2011-10-20": [
     {
       "id": "baseline-event-50",
-      "reviewWarning": "The baseline omits the Red Goldfish handover visit described by the independent quest guide. Its exact timing and this completion date need verification.",
+      "reviewWarning": "This follow-up assumes the Red Goldfish was handed over on an earlier visit. One guide describes an extra intermediate visit; verify that the request is complete before reporting to the Fox.",
       "period": "After School",
-      "text": "Fox request: revisit the man at the flood plain. A Red Goldfish and an additional visit are required by another guide; the baseline does not clearly schedule that step.",
+      "text": "Fox request: after giving the man a Red Goldfish on the previous visit, speak to him again at the flood plain to complete the request.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"
@@ -682,6 +683,15 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     }
   ],
   "2012-01-25": [
+    {
+      "id": "conditional-kanji-jan25",
+      "period": "After School",
+      "text": "Conditional alternative: if Kanji is already rank 9 and ready to advance, check his normal daytime Social Link at school instead of the optional Teddie outing. A Golden calendar lists Kanji as available today.",
+      "reviewWarning": "This uses the same time slot as the baseline Teddie outing. Availability and rank readiness must be checked in game; the disputed earlier Kanji steps and full max-run route are not verified.",
+      "provisional": true,
+      "character": "kanji",
+      "arcana": "Emperor"
+    },
     {
       "id": "baseline-event-68",
       "period": "After School",

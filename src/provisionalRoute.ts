@@ -2784,7 +2784,7 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "arcana": "Emperor",
       "character": "kanji",
       "targetRank": 10,
-      "reviewWarning": "Availability conflict: the baseline places this rank here, but other sources list January 24 as a scooter day and do not list this Tuesday as a normal Social Link day. Do not rely on this step until resolved."
+      "reviewWarning": "Availability conflict: the baseline places this rank here, but a Golden calendar and character schedule list January 24 as a scooter-only day. If Kanji is rank 9 and ready, check the conditional January 25 alternative; its effect on the full route is unverified."
     },
     {
       "id": "baseline-311",
