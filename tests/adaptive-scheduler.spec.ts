@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import {activities,evaluateActivity,generateSchedule,type AdaptiveState} from '../src/adaptiveScheduler';
+import {activities,evaluateActivity,generateSchedule,estimateDeadlineRisks,type AdaptiveState} from '../src/adaptiveScheduler';
 
 const base:AdaptiveState={date:'2011-05-16',slot:'day',ranks:{Chariot:2,Magician:2,Priestess:1},readiness:{},weather:'clear',unavailable:[],personaArcana:[],inventoryKnown:false,completed:[],skipped:[],locks:{}};
 test('draft preserves state, responds to exclusions and ranks, and honors locks',()=>{
@@ -18,6 +18,19 @@ test('rain, unknown weather, readiness, Arcana and elapsed slots are distinguish
  expect(evaluateActivity(tutor,{...base,stats:{Understanding:3}},base.date).eligibility).toBe('unavailable');
  expect(evaluateActivity(tutor,{...base,stats:{Understanding:5}},base.date).eligibility).toBe('uncertain');
  expect(generateSchedule({...base,slot:'evening'})[0].slot).toBe('evening');
+});
+test('active dungeon deadlines reserve one proposed day and completed slots are not replaced',()=>{
+ const s={...base,date:'2011-05-31',dungeons:{Kanji:'active' as const},completed:['2011-05-31:chie']};
+ const slots=generateSchedule(s,4);expect(slots[0].completed).toBeTruthy();expect(slots[0].recommendation).toBeUndefined();
+ const reserved=slots.filter(x=>x.recommendation?.reasons.some(r=>r.includes('One slot is reserved')));expect(reserved).toHaveLength(1);expect(reserved[0].recommendation?.activity.id).toBe('dungeon');
+ expect(generateSchedule({...s,dungeons:{Kanji:'complete'}},4).some(x=>x.recommendation?.reasons.some(r=>r.includes('One slot is reserved')))).toBeFalsy();
+});
+test('deadline estimates do not promise completion and use actual ranks',()=>{
+ const s={...base,date:'2011-10-30',ranks:{Jester:5}};const risks=estimateDeadlineRisks(s);const jester=risks.find(x=>x.arcana==='Jester'&&x.target===6)!;expect(jester.daysLeft).toBe(2);expect(jester.remainingRanks).toBe(1);expect(jester.warning).toContain('not been established');
+ expect(estimateDeadlineRisks({...s,ranks:{Jester:6}}).some(x=>x.arcana==='Jester'&&x.target===6)).toBeFalsy();
+});
+test('planning spans the remaining game without changing saved ranks',()=>{
+ const state={...base,date:'2011-12-01',ranks:{...base.ranks}};const snapshot=JSON.stringify(state);const slots=generateSchedule(state,365);expect(slots.at(-1)?.date).toBe('2012-03-20');expect(JSON.stringify(state)).toBe(snapshot);
 });
 for(let n=0;n<30;n++)test(`conditional planner scenario ${n+1} yields an alternative after an exclusion`,()=>{
  const date=`2011-05-${String(1+n).padStart(2,'0')}`;const state={...base,date,ranks:{...base.ranks,Chariot:n%3===0?10:n%10},weather:n%4===0?'rain' as const:'unknown' as const};
