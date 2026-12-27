@@ -2,7 +2,7 @@ import {answers} from './answers';
 
 /** Confirmed exclusions are separated from facts that still need an in-game check. */
 export type RuleActivity={id:string;slot:'day'|'evening'};
-export type RuleState={date:string;ranks:Record<string,number>;readiness:Record<string,string>;weather:'unknown'|'clear'|'rain';dungeons?:Record<string,'unknown'|'not-started'|'active'|'complete'>};
+export type RuleState={date:string;ranks:Record<string,number>;stats?:Record<string,number>;readiness:Record<string,string>;weather:'unknown'|'clear'|'rain';dungeons?:Record<string,'unknown'|'not-started'|'active'|'complete'>};
 export type RuleResult={unavailable:string[];uncertain:string[]};
 
 // https://megatenwiki.com/wiki/Gameplay:Tohru_Adachi
@@ -16,6 +16,16 @@ const schoolActivities=new Set(['chie','yosuke','yukiko','kanji','rise','naoto',
 export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,date:string):RuleResult{
  const result:RuleResult={unavailable:[],uncertain:[]};
  const day=date.slice(5),today=date===state.date;
+ // These apply to unlocking a link, not to later visits or unrecorded ranks.
+ // On future dates a currently unmet condition can change, so it is not a hard exclusion.
+ const startGate=(label:string,current:number|undefined,minimum:number)=>{
+  if(current===undefined)result.uncertain.push(`${label} rank is not recorded; rank ${minimum} is needed to start this Social Link.`);
+  else if(current<minimum){const reason=`${label} rank ${minimum} is needed to start this Social Link; recorded rank is ${current}.`;if(today)result.unavailable.push(reason);else result.uncertain.push(`${reason} The requirement may be met by this future date.`)}
+ };
+ if(activity.id==='ai'&&state.ranks.Moon===0)startGate('Strength',state.ranks.Strength,4);
+ if(activity.id==='naoki'&&state.ranks['Hanged Man']===0)startGate('Understanding',state.stats?.Understanding,3);
+ if(activity.id==='hisano'&&state.ranks.Death===0)startGate('Devil',state.ranks.Devil,4);
+ if(activity.id==='naoto'&&state.ranks.Fortune===0){startGate('Knowledge',state.stats?.Knowledge,5);startGate('Courage',state.stats?.Courage,5)}
  if(activity.id==='adachi-day'||activity.id==='adachi-night'){
   if(!adachiDates.has(day)||date.slice(0,4)!=='2011')result.unavailable.push('Adachi is not listed on the Golden-specific Social Link availability calendar for this date.');
   if(activity.slot==='day'&&nightOnly.has(day))result.unavailable.push('Adachi is listed as available only in the evening on this date.');

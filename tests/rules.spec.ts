@@ -35,3 +35,13 @@ test('finished December dungeon warns without inventing the actual story date',(
  const r=rule('marie','day','2011-12-22',{...base,date:'2011-12-22',dungeons:{December:'complete'}});
  expect(r.uncertain.join(' ')).toContain('window may already have ended');
 });
+test('known unlock gates block today but never assume that future stats stay unchanged',()=>{
+ const early={...base,ranks:{Fortune:0,Strength:2,Moon:0,'Hanged Man':0,Death:0,Devil:2},stats:{Knowledge:3,Courage:2,Understanding:2}};
+ expect(rule('naoto','day',early.date,early).unavailable.join(' ')).toContain('Knowledge rank 5');
+ expect(rule('ai','day',early.date,early).unavailable.join(' ')).toContain('Strength rank 4');
+ expect(rule('naoki','day',early.date,early).unavailable.join(' ')).toContain('Understanding rank 3');
+ expect(rule('hisano','day',early.date,early).unavailable.join(' ')).toContain('Devil rank 4');
+ expect(rule('naoto','day','2011-05-23',early).unavailable).toEqual([]);
+ expect(rule('naoto','day','2011-05-23',early).uncertain.join(' ')).toContain('future date');
+ expect(rule('naoto','day',early.date,{...early,ranks:{Fortune:1}}).unavailable).toEqual([]);
+});
