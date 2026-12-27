@@ -16,3 +16,14 @@ console.log('This does not verify availability, affinity, stat gates, conditiona
 const typical={Temperance:[1,5,6],Devil:[3,4,5],Tower:[2,4,6],Death:[0], 'Hanged Man':[1,2,3,4],Moon:[3,4,5],Lovers:[0,5,6],Chariot:[1,2,4,6],Emperor:[0,3,4,6]};
 const exceptions=entries.filter(e=>typical[e.arcana]&&e.targetRank>1&&!typical[e.arcana].includes(new Date(`${e.date}T12:00:00Z`).getUTCDay()));
 console.log(`Typical-weekday exceptions to review (${exceptions.length}): ${exceptions.map(e=>`${e.date} ${e.arcana} ${e.targetRank}`).join('; ')||'none'}.`);
+// Check whether the baseline records a matching Persona on point-based rank days.
+const {provisionalPreparation}=await import('../src/provisionalPreparation.ts');
+const noMatchingNeeded=new Set(['Fool','Star','Judgement','Hermit','Empress','Death']);
+const matchingExempt=new Set(['2011-05-01:Aeon:2','2011-08-05:Devil:8','2011-09-21:Devil:10']);
+const needsReview=[];
+for(const event of entries){if(event.date<='2011-04-20'||event.targetRank<=1||matchingExempt.has(`${event.date}:${event.arcana}:${event.targetRank}`)||noMatchingNeeded.has(event.arcana)||(event.arcana==='Jester'&&event.targetRank>6))continue;
+ const prep=(provisionalPreparation[event.date]??[]).find(t=>t.text.startsWith('Baseline calls for matching Persona Arcana:'));
+ const named=prep?.text.replace('Baseline calls for matching Persona Arcana: ','').replace(/\.$/,'').split(',').map(x=>x.trim())??[];
+ if(!named.includes(event.arcana))needsReview.push(`${event.date} ${event.arcana} ${event.targetRank}`)
+}
+console.log(`Point-based rank days without matching-Arcana preparation recorded (${needsReview.length}): ${needsReview.join('; ')||'none'}. This is a review signal, not proof of an error.`);

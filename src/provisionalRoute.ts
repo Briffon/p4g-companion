@@ -441,7 +441,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "provisional": true,
       "arcana": "Temperance",
       "character": "eri",
-      "targetRank": 3
+      "targetRank": 3,
+      "reviewWarning": "The baseline does not list a matching Persona for this day, although the rank has a point-bearing response. Carrying a Temperance Persona can increase affinity; later rank readiness still requires verification."
     },
     {
       "id": "baseline-60",
@@ -2691,7 +2692,8 @@ export const provisionalRoute:Record<string,PlannerTask[]>={
       "provisional": true,
       "arcana": "Emperor",
       "character": "kanji",
-      "targetRank": 7
+      "targetRank": 7,
+      "reviewWarning": "Story-condition conflict: one availability guide says this rank cannot occur until January 20, while the baseline schedules it today. Other reports suggest the scene may change when a character is unavailable. This step and dependent ranks remain unverified."
     }
   ],
   "2012-01-15": [
