@@ -4,7 +4,9 @@ import {browserStore,CloudSync,makeSupabase,supabaseBackend,validSnapshot,type S
 
 type Config={url:string;key:string};
 const configKey='p4g.cloud.config';
-function readConfig():Config|null{try{const c=JSON.parse(localStorage.getItem(configKey)||'null');return c&&typeof c.url==='string'&&typeof c.key==='string'?c:null}catch{return null}}
+// Publishable client key: row-level security and authenticated policies enforce access.
+const defaultConfig:Config={url:'https://yejzvxetbqfbrhrivxfb.supabase.co',key:'sb_publishable_o0v99bV5ibGH7-lR-Gtnxw_wrly8wd9'};
+function readConfig():Config|null{try{const c=JSON.parse(localStorage.getItem(configKey)||'null');return c&&typeof c.url==='string'&&typeof c.key==='string'?c:defaultConfig}catch{return defaultConfig}}
 export function useCloudSync(){
  const [config,setConfig]=useState<Config|null>(readConfig),[session,setSession]=useState<Session|null>(null);
  const [status,setStatus]=useState('Cloud sync is not configured.'),[lastSave,setLastSave]=useState<string|null>(null);

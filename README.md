@@ -1,6 +1,6 @@
 # The Inaba Companion
 
-An unofficial Persona 4 Golden companion. Phase 2 is complete as a functional beta, and Phase 3 release work is in progress. The adaptive planner is conditional and its max Social Link route is not verified; some schedule and deadline data remain incomplete. Classroom and exam entries cover the documented baseline. See [DATA_COVERAGE.md](DATA_COVERAGE.md) before relying on the guide. Character portraits are original typographic placeholders.
+An unofficial Persona 4 Golden companion. Phases 2 and 3 are complete, and Phase 4 work is in progress. The adaptive planner is conditional and its max Social Link route is not verified; some schedule and deadline data remain incomplete. Classroom and exam entries cover the documented baseline. See [DATA_COVERAGE.md](DATA_COVERAGE.md) before relying on the guide. Character portraits are original typographic placeholders.
 
 Public release: [The Inaba Companion](https://briffon.github.io/p4g-companion/).
 
@@ -12,7 +12,7 @@ PWA installation and service workers require HTTPS or localhost; a plain HTTP LA
 
 The first release at `Briffon/p4g-companion` uses Pages' branch publishing: its `main` branch contains the built site, with a `source-code.zip` archive; `SOURCE.txt` records the local source commit used for that build. The local `master` branch has separate history and is not the deployed branch. Future source-based deployment requires authenticated Git access, pushing the source to a separate branch, and selecting GitHub Actions as the Pages source; do not force-push over the published branch.
 
-Run `npx playwright install chromium` once, then `npm test` for responsive browser tests. `npm run build` checks TypeScript and builds production assets. Local progress is stored in the browser; clearing site data removes it. Export a JSON backup from My Progress before clearing site data. No account or backend is used.
+Run `npx playwright install chromium` once, then `npm test` for responsive browser tests. `npm run build` checks TypeScript and builds production assets. Local progress is stored in the browser; clearing site data removes it. Export a JSON backup from My Progress before clearing site data. Cloud synchronization is optional and under verification; see [CLOUD_SYNC.md](CLOUD_SYNC.md).
 
 ## Move progress to a deployed site
 
