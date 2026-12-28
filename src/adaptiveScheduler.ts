@@ -3,6 +3,7 @@ import {deadlineItems} from './answers';
 import {tasksForDate} from './plannerData';
 import {arcanas} from './data';
 import {evaluateStructuredRules} from './activityRules';
+import {affinityQuestAdvice} from './affinityRules';
 export type Slot='day'|'evening';
 export type Eligibility='eligible'|'unavailable'|'uncertain';
 export type AdaptiveState={date:string;slot:Slot;ranks:Record<string,number>;stats?:Record<string,number>;readiness:Record<string,string>;weather:'unknown'|'clear'|'rain';unavailable:string[];personaArcana:string[];inventoryKnown:boolean;completed:string[];skipped:string[];locks:Record<string,string>;dungeons?:Record<string,'unknown'|'not-started'|'active'|'complete'>;quests?:Record<string,'active'|'complete'>;confirmations?:Record<string,'available'|'unavailable'>};
@@ -106,6 +107,7 @@ export function evaluateActivity(activity:Activity,state:AdaptiveState,date:stri
  if(activity.arcana&&state.ranks[activity.arcana]===undefined)reasons.push('The current rank and unlock status are not recorded.');
  if(activity.arcana&&state.readiness[activity.arcana]==='not-ready')reasons.push('You recorded this link as not ready; a visit may build affinity rather than advance a rank.');
  if(activity.arcana&&state.inventoryKnown&&!state.personaArcana.includes(activity.arcana))reasons.push(`A matching ${activity.arcana} Persona is not recorded.`);
+ if(activity.arcana)for(const advice of affinityQuestAdvice(activity.arcana,state))if(!advice.message.startsWith('Recorded as not ready:')&&!advice.message.startsWith(`No ${activity.arcana} Persona is recorded.`))reasons.push(advice.message);
  if(activity.weekdays&&!activity.weekdays.includes(new Date(`${date}T12:00:00Z`).getUTCDay()))reasons.push('Outside the usual weekdays; special-date exceptions are possible.');
  if(activity.noRain&&(date!==state.date||state.weather==='unknown'))reasons.push('Weather for this date is unknown.');
  const deadline=urgency(activity.arcana,date,state);if(deadline&&dayDiff(date,deadline.date)<=45)reasons.push(`Priority reminder for ${deadline.item.title} on ${deadline.date}: ${deadline.item.description}`);

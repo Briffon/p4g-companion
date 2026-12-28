@@ -76,8 +76,9 @@ test('future draft spreads conditional visits without inventing saved ranks',()=
  const state={...base,ranks,readiness:{Chariot:'ready',Magician:'ready'}};const snapshot=JSON.stringify(state);
  const slots=generateSchedule(state,7);expect(slots.filter(x=>x.recommendation?.activity.arcana==='Chariot').length).toBe(1);expect(slots.filter(x=>x.recommendation?.activity.arcana==='Magician').length).toBe(1);expect(JSON.stringify(state)).toBe(snapshot);
 });
-for(let n=0;n<30;n++)test(`conditional planner scenario ${n+1} yields an alternative after an exclusion`,()=>{
+for(let n=0;n<30;n++)test(`conditional planner scenario ${n+1} respects exclusions and forced exam slots`,()=>{
  const date=`2011-05-${String(1+n).padStart(2,'0')}`;const state={...base,date,ranks:{...base.ranks,Chariot:n%3===0?10:n%10},weather:n%4===0?'rain' as const:'unknown' as const};
+ if(['2011-05-09','2011-05-10','2011-05-11'].includes(date)){const slot=generateSchedule(state,1)[0];expect(slot.recommendation).toBeUndefined();expect(slot.alternatives).toEqual([]);return}
  const first=generateSchedule(state,1)[0].recommendation;expect(first).toBeTruthy();
  const revised=generateSchedule({...state,unavailable:[`${date}:${first!.activity.id}`]},1)[0];expect(revised.recommendation).toBeTruthy();expect(revised.recommendation!.activity.id).not.toBe(first!.activity.id);expect(revised.recommendation!.eligibility).toBe('uncertain');
 });

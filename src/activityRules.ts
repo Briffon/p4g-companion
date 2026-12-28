@@ -11,11 +11,33 @@ const adachiDates=new Set(['05-13','05-20','05-23','05-25','05-27','05-30','06-0
 const nightOnly=new Set(['06-15','08-23','09-01','10-06']);
 const datedExams=new Set(answers.filter(a=>a.kind==='exam').map(a=>a.date));
 const schoolActivities=new Set(['chie','yosuke','yukiko','kanji','rise','naoto','naoki','ai','strength','sun']);
+// Mandatory exam days with no selectable free activity in either slot. The
+// final exam day is not universally blocked: May 12 and October 20 have a free
+// afternoon, while other final days have story restrictions.
+// https://megatenwiki.com/wiki/Calendar_in_Persona_4_Golden
+// https://www.ibunroku.com/p4g/calendar
+const examsNoFree=new Set(['2011-05-09','2011-05-10','2011-05-11','2011-07-19','2011-07-20','2011-07-21','2011-07-22','2011-10-14','2011-10-15','2011-10-17','2011-10-18','2011-10-19','2011-11-28','2011-11-29','2011-11-30','2011-12-01','2011-12-02','2012-02-06','2012-02-07','2012-02-08','2012-02-09']);
+const examsNoAfternoon=new Set(['2011-07-23','2011-12-03','2012-02-10']);
+const examsNoEvening=new Set(['2011-10-20']);
+// Golden's household schedules are irregular. These are possible Social Link
+// evenings, not a guarantee: story progression and an active rescue can restrict them.
+// https://megatenwiki.com/wiki/Gameplay:Nanako_Dojima
+// https://megatenwiki.com/wiki/Gameplay:Ryotaro_Dojima
+const familyDates:Record<string,Set<string>>={
+ nanako:new Set(['05-07','05-18','05-20','05-23','05-25','05-27','05-30','06-02','06-05','06-07','06-10','06-11','06-15','06-24','06-25','06-26','06-28','07-01','07-02','07-04','07-05','07-08','07-11','07-12','07-14','07-16','07-17','07-24','07-25','07-27','07-29','07-30','08-01','08-03','08-05','08-06','08-08','08-09','08-11','09-01','09-16','09-19','09-20','09-21','09-23','09-24','09-27','09-30','10-01','10-06','10-08','10-11','10-12','10-21','10-22','10-24','10-26','11-03','01-23','01-25','01-30','02-01']),
+ dojima:new Set(['05-06','05-08','05-12','05-19','05-21','05-22','05-24','05-26','05-28','05-29','05-31','06-03','06-06','06-12','06-13','06-16','06-20','06-27','06-29','06-30','07-03','07-06','07-13','07-15','07-18','08-14','08-22','08-26','08-28','08-29','09-02','09-04','09-05','09-06','09-11','09-13','09-18','09-22','09-25','09-26','09-29','10-02','10-03','10-07','10-09','10-16','10-23','10-25','10-27','11-02','01-24','01-26','01-31','02-02'])
+};
 
 /** The caller must still evaluate all other requirements and must not treat uncertainty as eligibility. */
 export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,date:string):RuleResult{
  const result:RuleResult={unavailable:[],uncertain:[]};
  const day=date.slice(5),today=date===state.date;
+ if(examsNoFree.has(date)||(activity.slot==='day'&&examsNoAfternoon.has(date))||(activity.slot==='evening'&&examsNoEvening.has(date)))result.unavailable.push('This time slot is occupied by the exam schedule; no ordinary free-time activity is listed.');
+ if(activity.id==='nanako'||activity.id==='dojima'){
+  const year=date.slice(0,4),validYear=day<'04-01'?year==='2012':year==='2011';
+  if(!validYear||!familyDates[activity.id].has(day))result.unavailable.push(`This evening is not listed in the Golden-specific ${activity.id==='nanako'?'Nanako':'Dojima'} Social Link schedule.`);
+  if(Object.values(state.dungeons??{}).includes('active'))result.uncertain.push('A rescue is recorded as active. Household Social Link availability depends on story and rescue progress; check in game.');
+ }
  // These apply to unlocking a link, not to later visits or unrecorded ranks.
  // On future dates a currently unmet condition can change, so it is not a hard exclusion.
  const startGate=(label:string,current:number|undefined,minimum:number)=>{

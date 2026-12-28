@@ -75,3 +75,25 @@ test('recorded Fox request status informs guidance without asserting completion'
  const done=rule('fox','day',base.date,{...s,quests:{'The Shichiri Beach Guardian':'complete'}});expect(done.uncertain.join(' ')).toContain('recorded complete');expect(done.uncertain.join(' ')).toContain('remaining steps');
  const unknown=rule('fox','day',base.date,s);expect(unknown.uncertain.join(' ')).not.toContain('recorded complete');
 });
+test('Golden household Social Links use dated evening schedules and preserve rescue uncertainty',()=>{
+ const jan={...base,date:'2012-01-23'};
+ expect(rule('nanako','evening','2012-01-23',jan).unavailable).toEqual([]);
+ expect(rule('dojima','evening','2012-01-23',jan).unavailable.join(' ')).toContain('not listed');
+ expect(rule('dojima','evening','2012-01-24',jan).unavailable).toEqual([]);
+ expect(rule('nanako','evening','2012-01-24',jan).unavailable.join(' ')).toContain('not listed');
+ expect(rule('nanako','evening','2011-12-01',base).unavailable.join(' ')).toContain('not listed');
+ expect(rule('nanako','evening','2012-01-23',{...jan,dungeons:{Kanji:'active'}}).uncertain.join(' ')).toContain('rescue');
+ expect(rule('nanako','evening','2011-05-18',base).unavailable).toEqual([]);
+ expect(rule('dojima','evening','2011-05-26',base).unavailable).toEqual([]);
+});
+test('mandatory exam days reserve only the verified time slots',()=>{
+ for(const date of ['2011-05-09','2011-05-10','2011-05-11','2011-07-19','2011-07-22','2011-10-14','2011-10-19','2011-11-28','2011-12-02','2012-02-09']){
+  expect(rule('read','day',date).unavailable.join(' ')).toContain('exam schedule');
+  expect(rule('study','evening',date).unavailable.join(' ')).toContain('exam schedule');
+ }
+ expect(rule('chie','day','2011-05-12').unavailable.join(' ')).not.toContain('exam schedule');
+ expect(rule('chie','day','2011-10-20').unavailable.join(' ')).not.toContain('exam schedule');
+ expect(rule('study','evening','2011-10-20').unavailable.join(' ')).toContain('exam schedule');
+ expect(rule('read','day','2011-07-23').unavailable.join(' ')).toContain('exam schedule');
+ expect(rule('read','day','2011-10-16').unavailable.join(' ')).not.toContain('exam schedule');
+});
