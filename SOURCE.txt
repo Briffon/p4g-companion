@@ -1,1 +1,2 @@
-This branch contains the built site. source-code.zip contains the source at commit 3f33449cd255837db20d2f1703a0cdb758f3566c.
+Source commit: bc2e946e33155076763ce019bc38d527b450da63
+Static GitHub Pages deployment; source is included in source-code.zip.
