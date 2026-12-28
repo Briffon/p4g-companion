@@ -88,8 +88,11 @@ export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]
   const through=arcana==='Aeon'?'2011-12-21':arcana==='Jester'&&targetRank===6?'2011-11-01':'2012-02-05';
   const basic={arcana,currentRank:rank??null,targetRank,through};
   if(rank===10)return {...basic,typicalDays:0,conditionalTargetDate:null,status:'complete',explanation:'Already recorded at rank 10.'};
-  const candidates=activities.filter(a=>a.arcana===arcana&&a.weekdays?.length);
-  if(!candidates.length||['Fool','Star','Judgement','Hermit','Empress'].includes(arcana)||arcana==='Jester')return {...basic,typicalDays:null,conditionalTargetDate:null,status:'unknown',explanation:'This link uses story, quest, special-date, or incompletely modeled availability; no opportunity count is reliable.'};
+  // The Jester link has sourced specific dates rather than a weekday pattern.
+  // Later Jester progression is story-driven and remains uncounted.
+  const countJester=arcana==='Jester'&&targetRank===6;
+  const candidates=activities.filter(a=>a.arcana===arcana&&(a.weekdays?.length||countJester));
+  if(!candidates.length||['Fool','Star','Judgement','Hermit','Empress'].includes(arcana)||(arcana==='Jester'&&!countJester))return {...basic,typicalDays:null,conditionalTargetDate:null,status:'unknown',explanation:'This link uses story, quest, special-date, or incompletely modeled availability; no opportunity count is reliable.'};
   const options:string[]=[];
   for(let date=state.date;date<=through;date=addDate(date,1)){
    if(candidates.some(a=>{
@@ -107,7 +110,7 @@ export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]
   }
   const needed=rank===undefined?null:Math.max(0,targetRank-rank);
   const conditionalTargetDate=needed&&options.length>=needed?options[needed-1]:null;
-  const explanation='Typical weekdays, recorded December Marie availability and player-confirmed dates only, through the displayed planning date. It assumes unlock and stat gates are met, every visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
+  const explanation='Typical weekdays, sourced Jester dates, recorded December Marie availability and player-confirmed dates only, through the displayed planning date. It assumes unlock and stat gates are met, every visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
   return {...basic,typicalDays:options.length,candidateDates:options,conditionalTargetDate,status:rank===undefined?'unknown':needed!==null&&options.length<needed?'attention':'conditional',explanation};
  });
 }

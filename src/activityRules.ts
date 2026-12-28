@@ -19,6 +19,13 @@ const schoolActivities=new Set(['chie','yosuke','yukiko','kanji','rise','naoto',
 const examsNoFree=new Set(['2011-05-09','2011-05-10','2011-05-11','2011-07-19','2011-07-20','2011-07-21','2011-07-22','2011-10-14','2011-10-15','2011-10-17','2011-10-18','2011-10-19','2011-11-28','2011-11-29','2011-11-30','2011-12-01','2011-12-02','2012-02-06','2012-02-07','2012-02-08','2012-02-09']);
 const examsNoAfternoon=new Set(['2011-07-23','2011-12-03','2012-02-10']);
 const examsNoEvening=new Set(['2011-10-20']);
+// Fixed Golden story segments without an ordinary selectable time slot. Keep
+// the text spoiler-free and leave living-room-only evenings unclassified.
+// https://megatenwiki.com/wiki/Calendar_in_Persona_4_Golden
+// https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/64387
+const storyNoFree=new Set(['2011-08-15','2011-08-16','2011-08-17','2011-08-18','2011-08-20','2011-08-21']);
+const storyNoAfternoon=new Set(['2011-08-19','2011-08-23','2011-12-04','2011-12-05','2011-12-06','2011-12-07']);
+const storyNoEvening=new Set(['2011-08-13']);
 // Golden's household schedules are irregular. These are possible Social Link
 // evenings, not a guarantee: story progression and an active rescue can restrict them.
 // https://megatenwiki.com/wiki/Gameplay:Nanako_Dojima
@@ -33,6 +40,7 @@ export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,da
  const result:RuleResult={unavailable:[],uncertain:[]};
  const day=date.slice(5),today=date===state.date;
  if(examsNoFree.has(date)||(activity.slot==='day'&&examsNoAfternoon.has(date))||(activity.slot==='evening'&&examsNoEvening.has(date)))result.unavailable.push('This time slot is occupied by the exam schedule; no ordinary free-time activity is listed.');
+ if(storyNoFree.has(date)||(activity.slot==='day'&&storyNoAfternoon.has(date))||(activity.slot==='evening'&&storyNoEvening.has(date)))result.unavailable.push('This time slot is occupied by a fixed story event; no ordinary free-time activity is listed.');
  if(activity.id==='nanako'||activity.id==='dojima'){
   const year=date.slice(0,4),validYear=day<'04-01'?year==='2012':year==='2011';
   if(!validYear||!familyDates[activity.id].has(day))result.unavailable.push(`This evening is not listed in the Golden-specific ${activity.id==='nanako'?'Nanako':'Dojima'} Social Link schedule.`);

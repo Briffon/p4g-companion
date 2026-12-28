@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {activities,evaluateActivity,generateSchedule,type AdaptiveState} from '../src/adaptiveScheduler';
 
 // These exercise scheduler behavior, not full-game max-run feasibility.
-const days=['2011-05-16','2011-08-15','2012-01-16'];
+const days=['2011-05-16','2011-08-22','2012-01-16'];
 const find=(id:string)=>activities.find(a=>a.id===id)!;
 const state=(date:string):AdaptiveState=>({date,slot:'day',ranks:{Chariot:2,Magician:3},stats:{Diligence:3,Understanding:5,Courage:3},readiness:{Chariot:'ready'},weather:'clear',unavailable:[],personaArcana:['Chariot'],inventoryKnown:true,completed:[],skipped:[],locks:{}});
 for(const date of days){

@@ -10,6 +10,8 @@ Guide affinity indicators use the shorthand reported by the cited walkthroughs w
 
 Phase 4 scheduler updates: Naoto is excluded during recorded rain; daycare opens April 23 and hospital and tutoring jobs open May 25. Extra December Marie dates are treated as conditional on the recorded dungeon being active. Sources conflict about the daycare Understanding requirement and rainy-day tutoring availability, so those remain warnings rather than hard exclusions. Fox requests do not gain an affinity bonus from a matching Persona. Estimates are not proof of max-run feasibility. Sources: [RPG Site: Naoto](https://www.rpgsite.net/feature/9846-persona-4-golden-naoto-fortune-social-link-choices-unlock-guide), [Part-Time Jobs](https://megatenwiki.com/wiki/Part-Time_Jobs), [Marie](https://megatenwiki.com/wiki/Gameplay:Marie), [Shu](https://www.rpgsite.net/feature/9836-persona-4-golden-shu-nakajima-tower-social-link-choices-unlock-guide).
 
+Fixed-story slot exclusions are modeled for August 13 evening, August 15–18 and 20–21, August 19 and 23 daytime, and December 4–7 daytime. Limited living-room evenings remain conditional, and free investigation errands are not modeled as ordinary time-consuming activities. Jester opportunities through rank 6 use sourced date and slot rules; later ranks remain uncounted and story-dependent. Sources: [Golden calendar](https://megatenwiki.com/wiki/Calendar_in_Persona_4_Golden), [Golden walkthrough](https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/64387).
+
 Sources checked:
 - [Megami Tensei Wiki: Naoki base affinity and stat gates](https://megatenwiki.com/wiki/Gameplay:Naoki_Konishi)
 - [Megami Tensei Wiki: Eri base affinity and availability](https://megatenwiki.com/wiki/Gameplay:Eri_Minami)

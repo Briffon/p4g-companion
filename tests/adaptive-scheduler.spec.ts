@@ -110,6 +110,28 @@ test('matching Persona advice applies to affinity links but not Fox requests',()
  expect(evaluateActivity(activities.find(a=>a.id==='chie')!,state,state.date).reasons.join(' ')).toContain('matching');
  expect(evaluateActivity(activities.find(a=>a.id==='fox')!,state,state.date).reasons.join(' ')).not.toContain('matching');
 });
+test('fixed summer and December story events reserve their actual slots',()=>{
+ for(const date of ['2011-08-15','2011-08-16','2011-08-17','2011-08-18','2011-08-20','2011-08-21']){
+  const slots=generateSchedule({...base,date},1);
+  expect(slots).toHaveLength(2);expect(slots.every(slot=>!slot.recommendation&&slot.alternatives.length===0)).toBeTruthy();
+ }
+ for(const date of ['2011-08-19','2011-08-23','2011-12-04','2011-12-05','2011-12-06','2011-12-07']){
+  const first=generateSchedule({...base,date},1)[0];expect(first.slot).toBe('day');expect(first.recommendation).toBeUndefined();
+ }
+ expect(generateSchedule({...base,date:'2011-08-13'},1).find(slot=>slot.slot==='evening')?.recommendation).toBeUndefined();
+ const sunday=estimateOpportunities({...base,date:'2011-08-14',ranks:{Death:1}}).find(item=>item.arcana==='Death')!;
+ expect(sunday.candidateDates).toContain('2011-08-14');expect(sunday.candidateDates).not.toContain('2011-08-21');
+});
+test('Jester estimates count listed eligible dates through rank 6 without promising advancement',()=>{
+ const state={...base,date:'2011-06-15',slot:'evening' as const,ranks:{Jester:2},readiness:{Jester:'ready'}};
+ const ready=estimateOpportunities(state).find(item=>item.arcana==='Jester')!;
+ const notReady=estimateOpportunities({...state,readiness:{Jester:'not-ready'}}).find(item=>item.arcana==='Jester')!;
+ expect(ready.candidateDates).toContain('2011-06-15');
+ expect(notReady.candidateDates).not.toContain('2011-06-15');
+ expect(ready.typicalDays).toBe(notReady.typicalDays!+1);
+ expect(ready.targetRank).toBe(6);expect(ready.explanation).toContain('not a feasibility proof');
+ expect(estimateOpportunities({...state,ranks:{Jester:6}}).find(item=>item.arcana==='Jester')?.status).toBe('unknown');
+});
 test('an unavailable locked visit does not consume a future proposed rank-up',()=>{
  const ranks=Object.fromEntries(arcanas.map(a=>[a,10]));ranks.Chariot=9;
  const state={...base,weather:'rain' as const,ranks,readiness:{Chariot:'ready'},locks:{'2011-05-16:day':'chie'}};
