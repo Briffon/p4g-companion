@@ -68,6 +68,29 @@ test('opportunity estimates are conditional and honor actual state and occupied 
  expect(occupied.typicalDays).toBe(chie.typicalDays!-1);
  expect(estimateOpportunities({...state,ranks:{}}).find(x=>x.arcana==='Chariot')?.conditionalTargetDate).toBeNull();
 });
+test('opportunity estimates exclude today when a recorded stat gate or rain prevents a meeting',()=>{
+ const hospital={...base,date:'2011-05-18',stats:{Diligence:2},ranks:{Devil:1}};
+ const insufficient=estimateOpportunities(hospital).find(x=>x.arcana==='Devil')!;
+ const sufficient=estimateOpportunities({...hospital,stats:{Diligence:3}}).find(x=>x.arcana==='Devil')!;
+ expect(insufficient.candidateDates).not.toContain(hospital.date);
+ expect(sufficient.candidateDates).toContain(hospital.date);
+ expect(insufficient.typicalDays).toBe(sufficient.typicalDays!-1);
+ const rain={...base,date:'2011-05-18',weather:'rain' as const,ranks:{Aeon:1}};
+ expect(estimateOpportunities(rain).find(x=>x.arcana==='Aeon')!.candidateDates).not.toContain(rain.date);
+});
+test('an unavailable locked visit does not consume a future proposed rank-up',()=>{
+ const ranks=Object.fromEntries(arcanas.map(a=>[a,10]));ranks.Chariot=9;
+ const state={...base,weather:'rain' as const,ranks,readiness:{Chariot:'ready'},locks:{'2011-05-16:day':'chie'}};
+ const slots=generateSchedule(state,2);
+ expect(slots[0].warning).toContain('conflicts');
+ expect(slots.find(x=>x.date==='2011-05-17'&&x.slot==='day')?.recommendation?.activity.id).toBe('chie');
+});
+test('an unavailable locked dungeon outing does not reserve the rescue in later free slots',()=>{
+ const state={...base,date:'2011-11-28',dungeons:{December:'active' as const},locks:{'2011-11-28:day':'dungeon'}};
+ const slots=generateSchedule(state,25);
+ expect(slots[0].warning).toContain('conflicts');
+ expect(slots.some(x=>x.date>'2011-11-28'&&x.recommendation?.reasons.some(r=>r.includes('One slot is reserved')))).toBeTruthy();
+});
 test('generic occupied time slot cannot be replaced or silently bypassed',()=>{
  const s={...base,completed:['2011-05-16:slot:day'],locks:{'2011-05-16:day':'chie'}};const item=generateSchedule(s,1)[0];expect(item.completed).toBeTruthy();expect(item.recommendation).toBeUndefined();expect(item.warning).toContain('daily checklist');
 });

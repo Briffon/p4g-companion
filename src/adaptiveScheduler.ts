@@ -84,7 +84,9 @@ export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]
     if((!a.weekdays?.includes(day)&&!confirmed)||(a.earliest&&date<a.earliest)||(date===state.date&&state.slot==='evening'&&a.slot==='day'))return false;
     if(state.confirmations?.[`${date}:${a.id}`]==='unavailable')return false;
     if(state.unavailable.includes(`${date}:${a.id}`)||state.skipped.includes(`${date}:${a.id}`)||state.completed.includes(`${date}:${a.id}`)||state.completed.includes(`${date}:slot:${a.slot}`))return false;
-    if(evaluateStructuredRules(a,state,date).unavailable.length)return false;
+    // Match the same hard restrictions used by the planner. In particular,
+    // today's known stat, rain, and unlock gates must not inflate the count.
+    if(evaluateActivity(a,state,date).eligibility==='unavailable')return false;
     if(activities.some(other=>other.slot===a.slot&&state.completed.includes(`${date}:${other.id}`)))return false;
     const locked=state.locks[`${date}:${a.slot}`];if(locked&&locked!==a.id)return false;
     return !(date===state.date&&state.weather==='rain'&&a.noRain);
@@ -149,7 +151,9 @@ export function generateSchedule(state:AdaptiveState,days=7):PlannedSlot[]{
    };return score(b)-score(a)||a.activity.id.localeCompare(b.activity.id)});
    const locked=state.locks[key];const selected=locked?evaluated.find(c=>c.activity.id===locked):possible[0];
    const warning=locked&&!selected?'Locked activity is not available in the current candidate catalog.':selected?.eligibility==='unavailable'?'Locked activity conflicts with recorded state.':undefined;
-   if(selected){lastChosen.set(selected.activity.id,offset);if(selected.activity.arcana){const prior=proposedVisits.get(selected.activity.arcana)??0;if(prior)selected.reasons.push(`This draft already proposes ${prior} earlier visit${prior===1?'':'s'} to this link. Their outcomes and later rank-up readiness are unverified.`);proposedVisits.set(selected.activity.arcana,prior+1)}if(selected.activity.id==='dungeon'&&nextActiveRescue(state,date)){if(rescueReserved)selected.reasons.push('An earlier dungeon slot was already proposed; actual completion remains unconfirmed.');else {rescueReserved=true;selected.reasons.push('One slot is reserved for this active rescue in the draft; record completion after playing.')}}}
+   // Keep a conflicting lock visible for correction, but do not treat it as a
+   // proposed visit or a reserved dungeon slot in the remainder of the draft.
+   if(selected&&selected.eligibility!=='unavailable'){lastChosen.set(selected.activity.id,offset);if(selected.activity.arcana){const prior=proposedVisits.get(selected.activity.arcana)??0;if(prior)selected.reasons.push(`This draft already proposes ${prior} earlier visit${prior===1?'':'s'} to this link. Their outcomes and later rank-up readiness are unverified.`);proposedVisits.set(selected.activity.arcana,prior+1)}if(selected.activity.id==='dungeon'&&nextActiveRescue(state,date)){if(rescueReserved)selected.reasons.push('An earlier dungeon slot was already proposed; actual completion remains unconfirmed.');else {rescueReserved=true;selected.reasons.push('One slot is reserved for this active rescue in the draft; record completion after playing.')}}}
    result.push({date,slot,recommendation:selected,alternatives:possible.filter(c=>c.activity.id!==selected?.activity.id).slice(0,3),locked:!!locked,warning});
   }
  }

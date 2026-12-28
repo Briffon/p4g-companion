@@ -15,7 +15,9 @@
 - Public HTTPS release: https://briffon.github.io/p4g-companion/ (repository `main` contains the static build and a source archive). Automated tests passed at 344 px and 700 px, with no overflow or browser errors; HTTPS installability checks, offline reload and local-to-HTTPS backup transfer passed.
 - Optional manual verification pending: install and exercise the PWA on the actual Galaxy Z Fold 7. No Android device was connected; automated browser checks do not verify the physical device installation flow.
 
-## Phase 4 — Advanced Scheduler Accuracy (not started)
+## Phase 4 — Cross-Device Sync and Adaptive Playthrough Optimization (in progress)
 - Comprehensive story, weather, exam, quest and character availability rules; verified affinity calculations.
 - Constraint-based optimization; Kanji and Fox route verification; max Social Link feasibility analysis and validated recovery routes.
-- Do not start Phase 4 without explicit approval.
+- Add authenticated, conflict-safe, offline-capable cross-device saves while preserving local data and JSON backups. Provisioning a cloud service requires explicit user authorization.
+- Improve the playthrough dashboard and conditional scheduler; test synchronization, conflicts, migration, offline recovery and mobile layouts before completion.
+- Keep max-run assessments conditional until complete rules and routes have been verified.
