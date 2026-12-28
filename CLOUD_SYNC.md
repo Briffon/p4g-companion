@@ -1,6 +1,6 @@
 # Optional Supabase cloud sync (experimental)
 
-An authorized Supabase Free project has been created and its per-account save schema configured. Email sign-in uses the public site redirect. End-to-end sign-in and cross-device behavior still require verification; keep JSON backups. Supabase offers a [free tier](https://supabase.com/pricing), with usage limits and inactive-project pausing; verify current pricing before selecting a plan. Avoid paid plans and add-ons unless separately authorized.
+An authorized Supabase Free project has been created and its per-account save schema configured. Email sign-in uses the public site redirect. The schema passed isolated database tests for account isolation, duplicate creation and stale-version rejection. End-to-end email sign-in and cross-device behavior still require verification; keep JSON backups. Supabase offers a [free tier](https://supabase.com/pricing), with usage limits and inactive-project pausing; verify current pricing before selecting a plan. Avoid paid plans and add-ons unless separately authorized.
 
 For an authorized project:
 
