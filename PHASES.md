@@ -12,6 +12,8 @@
 - Polish UI and Fold usability; verify image permissions; improve navigation and progress editing.
 - Verify PWA/offline behavior, loading performance, import/export across origins, GitHub Pages deployment and public HTTPS access.
 - Run the complete regression suite. Phase 3 remains open until its release criteria are met.
+- Public HTTPS release: https://briffon.github.io/p4g-companion/ (repository `main` contains the static build and a source archive). Automated tests passed at 344 px and 700 px, with no overflow or browser errors; HTTPS installability checks, offline reload and local-to-HTTPS backup transfer passed.
+- Remaining release check: install and exercise the PWA on the actual Galaxy Z Fold 7. No Android device was connected during testing; emulated viewports and browser installability checks do not verify the physical device's installation flow.
 
 ## Phase 4 — Advanced Scheduler Accuracy (not started)
 - Comprehensive story, weather, exam, quest and character availability rules; verified affinity calculations.
