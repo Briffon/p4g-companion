@@ -6,6 +6,11 @@ test('planner guide and progress shortcuts retain the selected day',async({page}
  await page.getByRole('button',{name:'Edit game progress'}).click();await expect(page.getByRole('heading',{name:'My Progress.'})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
 
+test('adaptive recommendation opens its character guide and returns to the planner',async({page})=>{
+ await page.addInitScript(()=>{localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:[],notes:{},date:'2011-05-16',ranks:{Chariot:2},game:{slot:'day',weather:'clear'}}));localStorage.setItem('p4g.v1.adaptive',JSON.stringify({slot:'day',weather:'clear',unavailable:[],locks:{'2011-05-16:day':'chie'}}))});
+ await page.setViewportSize({width:700,height:900});await page.goto('/');await page.getByRole('button',{name:'Open run planner'}).click();await page.getByText('Generate a conditional seven-day draft').click();const day=page.locator('article.choice').filter({has:page.getByText('2011-05-16 / day',{exact:true})});await day.getByRole('button',{name:'Character guide'}).click();await expect(page.getByRole('heading',{name:'Chie Satonaka'})).toBeVisible();await page.getByRole('button',{name:'BACK TO PLANNER'}).click();await expect(page.getByRole('heading',{name:'Run planner.'})).toBeVisible();
+});
+
 test('progress and planner checklist transfer between independent origins',async({browser})=>{
  const context=await browser.newContext();const source=await context.newPage();await source.goto('http://localhost:4174/');await source.evaluate(()=>{localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:['yosuke'],notes:{general:'Travel backup'},date:'2011-05-16',ranks:{Magician:4},game:{level:21}}));localStorage.setItem('p4g.v1.planner',JSON.stringify({date:'2011-05-16',tasks:{'2011-05-16:adaptive-yosuke':'done'},notes:{}}))});await source.reload();await source.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'My Progress'}).click();
  const download=source.waitForEvent('download');await source.getByRole('button',{name:'Export JSON'}).click();const file=await download;const stream=await file.createReadStream();let contents='';for await(const chunk of stream!)contents+=chunk.toString();
