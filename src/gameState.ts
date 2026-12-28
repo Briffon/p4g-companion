@@ -7,6 +7,7 @@ export type GameState={
  quests?:Record<string,'active'|'complete'>;
  jobs?:string[]; clubs?:string[]; decisions?:Record<string,string>;
  items?:string[]; level?:number; money?:number;
+ books?:Record<string,{chaptersRead:number;totalChapters?:number}>;
  legacyMigrated?:boolean;
 };
 const record=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -22,6 +23,7 @@ export function validGameState(v:unknown):v is GameState{
  (v.dungeons===undefined||stringMap(v.dungeons,['unknown','not-started','active','complete']))&&
  (v.quests===undefined||stringMap(v.quests,['active','complete']))&&
  (v.decisions===undefined||stringMap(v.decisions))&&
+ (v.books===undefined||(record(v.books)&&Object.entries(v.books).length<=500&&Object.entries(v.books).every(([name,entry])=>name.length>0&&name.length<=200&&record(entry)&&validNumber(entry.chaptersRead,0,999)&&(entry.totalChapters===undefined||(validNumber(entry.totalChapters,1,999)&&Number(entry.chaptersRead)<=Number(entry.totalChapters))))))&&
  ['personaArcana','personas','jobs','clubs','items'].every(k=>v[k]===undefined||strings(v[k]))&&
  (v.inventoryKnown===undefined||typeof v.inventoryKnown==='boolean')&&(v.legacyMigrated===undefined||typeof v.legacyMigrated==='boolean')&&
  (v.level===undefined||validNumber(v.level,1,99))&&(v.money===undefined||validNumber(v.money,0,999999999));

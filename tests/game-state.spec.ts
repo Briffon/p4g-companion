@@ -4,7 +4,7 @@ import {validPlannerBackup} from '../src/progressBackup';
 
 test('game and planner backup validation reject invalid data',()=>{
  expect(validGameState({level:30,money:0,quests:{'Find a cat':'active'}})).toBeTruthy();
- expect(validGameState({level:100})).toBeFalsy();expect(validGameState({quests:{q:'maybe'}})).toBeFalsy();
+ expect(validGameState({books:{Test:{chaptersRead:2,totalChapters:1}}})).toBeFalsy();expect(validGameState({level:100})).toBeFalsy();expect(validGameState({quests:{q:'maybe'}})).toBeFalsy();
  expect(validPlannerBackup({planner:{date:'2011-05-01',tasks:{foo:'done'},notes:{}}})).toBeTruthy();
  expect(validPlannerBackup({planner:{date:'2011-05-01',tasks:{foo:'bad'},notes:{}}})).toBeFalsy();
  const adaptive={slot:'day',weather:'unknown',unavailable:[],locks:{}};
@@ -33,4 +33,26 @@ test('keeps malformed stored progress intact until the player explicitly edits',
 });
 test('invalid quest text is not saved silently',async({page})=>{
  await page.goto('/');await page.getByRole('button',{name:'My Progress',exact:true}).first().click();await page.getByText('Edit game state').click();await page.getByLabel('Game quests').fill('Cat = maybe');await page.getByLabel('Game quests').blur();await expect(page.getByRole('alert')).toContainText('not saved');
+});
+
+
+test('book progress is validated, persisted and included in backups',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'My Progress',exact:true}).first().click();await page.getByText('Edit game state').click();
+ await page.getByLabel('Book progress').fill('The Lovely Man = 2 / 3\nAnother book = 1');await page.getByLabel('Book progress').blur();
+ await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.progress')!).game.books)).toEqual({'The Lovely Man':{chaptersRead:2,totalChapters:3},'Another book':{chaptersRead:1}});
+ const download=page.waitForEvent('download');await page.getByRole('button',{name:'Export JSON'}).click();const file=await download;const stream=await file.createReadStream();let backup='';for await(const chunk of stream!)backup+=chunk.toString();expect(JSON.parse(backup).progress.game.books['The Lovely Man']).toEqual({chaptersRead:2,totalChapters:3});
+ await page.getByLabel('Book progress').fill('Book = 5 / 2');await page.getByLabel('Book progress').blur();await expect(page.getByRole('alert')).toContainText('not saved');
+ await page.reload();await page.getByRole('button',{name:'My Progress',exact:true}).first().click();await page.getByText('Edit game state').click();await expect(page.getByLabel('Book progress')).toContainText('The Lovely Man = 2 / 3');
+});
+test('new playthrough backs up and restores actual progress and planner',async({page})=>{
+ await page.addInitScript(()=>{if(localStorage.getItem('seeded-new-run'))return;localStorage.setItem('seeded-new-run','1');localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:[],notes:{general:'remember'},date:'2011-05-16',ranks:{Chariot:4},game:{level:15}}));localStorage.setItem('p4g.v1.planner',JSON.stringify({date:'2011-05-16',tasks:{'2011-05-16:visit':'done'},notes:{}}));});
+ await page.goto('/');await page.getByRole('button',{name:'My Progress',exact:true}).first().click();await page.getByText('Start a new playthrough',{exact:true}).click();await page.getByRole('button',{name:'Back up and start new playthrough'}).click();await expect(page.getByLabel('In-game date')).toHaveValue('2011-04-11');await expect(page.getByLabel('Chariot rank')).toHaveValue('0');await expect.poll(()=>page.evaluate(()=>localStorage.getItem('p4g.v1.planner'))).toBeNull();
+ await page.getByRole('button',{name:'Restore previous playthrough'}).click();await expect(page.getByLabel('In-game date')).toHaveValue('2011-05-16');await expect(page.getByLabel('Chariot rank')).toHaveValue('4');expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.planner')!).tasks['2011-05-16:visit'])).toBe('done');
+});
+
+test('failed playthrough switch restores current progress and planner after storage error',async({page})=>{
+ await page.addInitScript(()=>{if(localStorage.getItem('seeded-failed-switch'))return;localStorage.setItem('seeded-failed-switch','1');localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:[],notes:{general:'keep'},date:'2011-05-16',ranks:{Chariot:4}}));localStorage.setItem('p4g.v1.planner',JSON.stringify({date:'2011-05-16',tasks:{'2011-05-16:visit':'done'},notes:{}}))});
+ await page.goto('/');await page.getByRole('button',{name:'My Progress',exact:true}).first().click();await page.getByText('Start a new playthrough',{exact:true}).click();
+ await page.evaluate(()=>{const original=Storage.prototype.setItem;let failed=false;Storage.prototype.setItem=function(key,value){if(key==='p4g.v1.progress'&&!failed){failed=true;throw new DOMException('simulated storage failure','QuotaExceededError')}return original.call(this,key,value)}});
+ await page.getByRole('button',{name:'Back up and start new playthrough'}).click();await expect(page.getByRole('status')).toContainText('current progress was restored');await expect(page.getByLabel('Chariot rank')).toHaveValue('4');expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.planner')!).tasks['2011-05-16:visit'])).toBe('done');
 });

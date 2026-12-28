@@ -20,4 +20,5 @@
 - Constraint-based optimization; Kanji and Fox route verification; max Social Link feasibility analysis and validated recovery routes.
 - Add authenticated, conflict-safe, offline-capable cross-device saves while preserving local data and JSON backups. Provisioning a cloud service requires explicit user authorization.
 - Improve the playthrough dashboard and conditional scheduler; test synchronization, conflicts, migration, offline recovery and mobile layouts before completion.
+- Current local prototype: Supabase email sign-in and version-checked saves are implemented but require an authorized, configured project and real cross-device verification. Incoming saves require manual confirmation pending a safe shared-state integration; automatic loading is not complete.
 - Keep max-run assessments conditional until complete rules and routes have been verified.
