@@ -2,14 +2,15 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { validGameState } from './gameState';
 import { arcanas, statNames } from './data';
 import { validPlannerBackup } from './progressBackup';
+import {refreshStoredStates,storedStatesAreDurable} from './storage';
 
 export const syncKeys = ['progress', 'planner', 'adaptive'] as const;
 export type SyncKey = typeof syncKeys[number];
 export type SaveSnapshot = Record<SyncKey, string | null>;
 export type RemoteSave = { version:number; payload:SaveSnapshot; updated_at:string };
 export interface SaveBackend { read():Promise<RemoteSave|null>; write(expectedVersion:number|null, payload:SaveSnapshot):Promise<RemoteSave|null> }
-export interface SaveStore { read():SaveSnapshot; baseline():SaveSnapshot|null; setBaseline(value:SaveSnapshot):void; apply(value:SaveSnapshot):void }
-export type SyncResult = {kind:'synced'; at:string; applied?:boolean}|{kind:'conflict'; local:SaveSnapshot; remote:RemoteSave}|{kind:'retry'};
+export interface SaveStore { read():SaveSnapshot; baseline():SaveSnapshot|null; setBaseline(value:SaveSnapshot):void; apply(value:SaveSnapshot):void; canApply?():boolean }
+export type SyncResult = {kind:'synced'; at:string; applied?:boolean}|{kind:'conflict'; local:SaveSnapshot; remote:RemoteSave}|{kind:'retry'}|{kind:'deferred'};
 const same = (a:SaveSnapshot,b:SaveSnapshot) => syncKeys.every(k => a[k] === b[k]);
 const isRecord = (v:unknown):v is Record<string,unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 export function validSnapshot(value:unknown):value is SaveSnapshot {
@@ -30,30 +31,35 @@ export function isEmptySnapshot(s:SaveSnapshot):boolean {
 export class CloudSync {
  private running=false;
  constructor(private backend:SaveBackend,private store:SaveStore) {}
- async sync():Promise<SyncResult> {
+ async sync(isCurrent:()=>boolean=()=>true):Promise<SyncResult> {
   if(this.running)return {kind:'retry'}; this.running=true;
   try {
    const local=this.store.read(); if(!validSnapshot(local))throw Error('Local progress could not be validated. Export a backup before resolving it.');
    const base=this.store.baseline(); if(base && !validSnapshot(base))throw Error('The local sync checkpoint is invalid.');
    const remote=await this.backend.read(); if(remote&&!validSnapshot(remote.payload))throw Error('Cloud progress could not be validated; local data was not changed.');
-   if(!same(local,this.store.read()))return {kind:'retry'};
+   if(!isCurrent()||!same(local,this.store.read()))return {kind:'retry'};
    if(remote===null){if(base)return {kind:'retry'};const saved=await this.backend.write(null,local);if(!saved)return {kind:'retry'};this.store.setBaseline(local);return {kind:'synced',at:saved.updated_at};}
    if(same(local,remote.payload)){this.store.setBaseline(local);return {kind:'synced',at:remote.updated_at};}
-   // Applying remote data reloads the app; do not silently discard React edits that
-   // may not yet have reached localStorage. Ask explicitly for every incoming version.
-   if(!base || same(local,base))return {kind:'conflict',local,remote};
+   // A pristine device or an unchanged checkpoint can accept incoming data only
+   // when the coordinated store has no pending/invalid text drafts.
+   if((base && same(local,base))||(!base && isEmptySnapshot(local))){
+    if(!this.store.canApply?.())return {kind:'deferred'};
+    if(!same(local,this.store.read()))return {kind:'retry'};
+    this.store.apply(remote.payload);this.store.setBaseline(remote.payload);return {kind:'synced',at:remote.updated_at,applied:true};
+   }
+   if(!base)return {kind:'conflict',local,remote};
    if(!same(remote.payload,base))return {kind:'conflict',local,remote};
    const saved=await this.backend.write(remote.version,local);if(!saved)return {kind:'retry'};
    this.store.setBaseline(local);return {kind:'synced',at:saved.updated_at};
   } finally {this.running=false}
  }
  /** Choice is conditional on both versions still matching; never write a stale conflict. */
- async resolve(choice:'local'|'cloud', conflict:Extract<SyncResult,{kind:'conflict'}>):Promise<SyncResult> {
+ async resolve(choice:'local'|'cloud', conflict:Extract<SyncResult,{kind:'conflict'}>, isCurrent:()=>boolean=()=>true):Promise<SyncResult> {
   if(this.running)return {kind:'retry'};this.running=true;
   try {
    const remote=await this.backend.read();const local=this.store.read();
-   if(!remote||remote.version!==conflict.remote.version||!same(local,conflict.local)||!same(remote.payload,conflict.remote.payload))return {kind:'retry'};
-   if(choice==='cloud'){this.store.apply(remote.payload);this.store.setBaseline(remote.payload);return {kind:'synced',at:remote.updated_at,applied:true};}
+   if(!isCurrent()||!remote||remote.version!==conflict.remote.version||!same(local,conflict.local)||!same(remote.payload,conflict.remote.payload))return {kind:'retry'};
+   if(choice==='cloud'){if(!this.store.canApply?.())return {kind:'deferred'};this.store.apply(remote.payload);this.store.setBaseline(remote.payload);return {kind:'synced',at:remote.updated_at,applied:true};}
    const saved=await this.backend.write(remote.version,local);if(!saved)return {kind:'retry'};this.store.setBaseline(local);return {kind:'synced',at:saved.updated_at};
   }finally{this.running=false}
  }
@@ -61,7 +67,8 @@ export class CloudSync {
 export function browserStore(scope:string):SaveStore {
  const checkpoint=`p4g.cloud.checkpoint.${scope}`;
  return {
-  read:()=>Object.fromEntries(syncKeys.map(k=>[k,localStorage.getItem(`p4g.v1.${k}`)])) as SaveSnapshot,
+  read:()=>{refreshStoredStates();if(!storedStatesAreDurable())throw Error('A device edit could not be saved. Resolve local storage before syncing.');return Object.fromEntries(syncKeys.map(k=>[k,localStorage.getItem(`p4g.v1.${k}`)])) as SaveSnapshot},
+  canApply:()=>{if(!storedStatesAreDurable())return false;if(localStorage.getItem('p4g.v1.game-state-drafts')!==null)return false;if(typeof document==='undefined')return true;if(document.documentElement.dataset.p4gEditorDirty==='true')return false;const active=document.activeElement;return !(active instanceof HTMLElement && (active.isContentEditable||active.matches('textarea,input,select')))},
   baseline:()=>{const v=localStorage.getItem(checkpoint);if(!v)return null;try{return JSON.parse(v)}catch{throw Error('The local sync checkpoint is unreadable.')}},
   setBaseline:v=>localStorage.setItem(checkpoint,JSON.stringify(v)),
   apply:v=>{
@@ -74,8 +81,10 @@ export function browserStore(scope:string):SaveStore {
     // snapshot stays available even if quota/security errors also prevent rollback.
     let rollbackFailed=false;
     for(const k of syncKeys)try{if(old[k]===null)localStorage.removeItem(`p4g.v1.${k}`);else localStorage.setItem(`p4g.v1.${k}`,old[k]!)}catch{rollbackFailed=true}
+    refreshStoredStates();
     throw new Error(rollbackFailed?'Cloud save could not be applied and automatic rollback was incomplete. A recovery snapshot is stored on this device.':'Cloud save could not be applied; the device save was restored.',{cause:error});
    }
+   refreshStoredStates();
   },
  };
 }

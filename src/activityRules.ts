@@ -48,6 +48,16 @@ export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,da
  if(activity.id==='naoki'&&state.ranks['Hanged Man']===0)startGate('Understanding',state.stats?.Understanding,3);
  if(activity.id==='hisano'&&state.ranks.Death===0)startGate('Devil',state.ranks.Devil,4);
  if(activity.id==='naoto'&&state.ranks.Fortune===0){startGate('Knowledge',state.stats?.Knowledge,5);startGate('Courage',state.stats?.Courage,5)}
+ // Sources disagree whether daycare has an Understanding prerequisite.
+ // https://gameriv.com/persona-4-golden-all-part-time-jobs/
+ // https://www.dualshockers.com/persona-4-golden-get-part-time-job/
+ if(activity.id==='eri'&&(state.stats?.Understanding===undefined||state.stats.Understanding<2))result.uncertain.push('Sources disagree whether the daycare job requires Understanding 2. Check the job board before relying on this visit.');
+ // RPG Site and ArcanaFuse list Shu as unavailable in rain; other guides and
+ // a recorded Golden walkthrough show tutoring on a rainy day. Keep it
+ // conditional until the player confirms it rather than blocking either way.
+ // https://www.rpgsite.net/feature/9836-persona-4-golden-shu-nakajima-tower-social-link-choices-unlock-guide
+ // https://www.youtube.com/watch?v=gCgkfGsshqo
+ if(activity.id==='shu'&&(!today||state.weather!=='clear'))result.uncertain.push('Sources disagree whether tutoring is available in rain; verify the job in game.');
  // https://megatenwiki.com/wiki/Gameplay:Nanako_Dojima
  // A stat gate can prevent the next rank, but does not establish that all interaction is impossible.
  if(activity.id==='nanako'&&(state.ranks.Justice===3||state.ranks.Justice===5)){
@@ -85,6 +95,7 @@ export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,da
   if(date>'2011-12-23')result.unavailable.push('Marie’s Social Link window ends no later than December 23 on eligible routes; story progression can end it earlier.');
   if(today&&state.weather==='rain')result.unavailable.push('The cited Golden schedule does not list Marie on rainy days.');
   if(state.dungeons?.December==='complete')result.uncertain.push('The December dungeon is recorded complete; Marie’s earlier Social Link window may already have ended.');
+  if(date>='2011-12-08'&&date<='2011-12-23'&&state.dungeons?.December==='active')result.uncertain.push('Sources list extra December Marie availability once the December dungeon is accessible. Weather and story conditions can still prevent a visit; confirm in game.');
   if((state.ranks.Aeon??0)===4&&date<'2011-07-24')result.uncertain.push('The next Aeon rank is gated until late July; confirm story prerequisites before relying on a rank-up.');
  }
  // https://clutchpoints.com/gaming/naoki-konishi-hanged-man-social-link-guide

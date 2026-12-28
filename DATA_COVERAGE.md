@@ -8,6 +8,8 @@ The answer database covers the maintained baseline of 51 classroom dates, 42 wri
 
 Guide affinity indicators use the shorthand reported by the cited walkthroughs with a matching Persona. They are not the game’s exact hidden relationship points; multipliers and rounding can affect the result. A three-note or +3 indicator alone does not establish that two choices have identical hidden rewards. Further point-by-point comparison remains outstanding.
 
+Phase 4 scheduler updates: Naoto is excluded during recorded rain; daycare opens April 23 and hospital and tutoring jobs open May 25. Extra December Marie dates are treated as conditional on the recorded dungeon being active. Sources conflict about the daycare Understanding requirement and rainy-day tutoring availability, so those remain warnings rather than hard exclusions. Fox requests do not gain an affinity bonus from a matching Persona. Estimates are not proof of max-run feasibility. Sources: [RPG Site: Naoto](https://www.rpgsite.net/feature/9846-persona-4-golden-naoto-fortune-social-link-choices-unlock-guide), [Part-Time Jobs](https://megatenwiki.com/wiki/Part-Time_Jobs), [Marie](https://megatenwiki.com/wiki/Gameplay:Marie), [Shu](https://www.rpgsite.net/feature/9836-persona-4-golden-shu-nakajima-tower-social-link-choices-unlock-guide).
+
 Sources checked:
 - [Megami Tensei Wiki: Naoki base affinity and stat gates](https://megatenwiki.com/wiki/Gameplay:Naoki_Konishi)
 - [Megami Tensei Wiki: Eri base affinity and availability](https://megatenwiki.com/wiki/Gameplay:Eri_Minami)

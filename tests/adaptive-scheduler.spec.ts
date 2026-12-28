@@ -16,9 +16,10 @@ test('rain, unknown weather, readiness, Arcana and elapsed slots are distinguish
  expect(evaluateActivity(chie,{...base,weather:'unknown'},base.date).eligibility).toBe('uncertain');
  expect(evaluateActivity(chie,{...base,readiness:{Chariot:'not-ready'},inventoryKnown:true},base.date).reasons.join(' ')).toContain('not ready');
  const tutor=activities.find(a=>a.id==='shu')!;
- expect(evaluateActivity(tutor,{...base,stats:{Understanding:3}},base.date).eligibility).toBe('unavailable');
- const futureTutor=evaluateActivity(tutor,{...base,stats:{Understanding:3}},'2011-05-17');expect(futureTutor.eligibility).toBe('uncertain');expect(futureTutor.reasons.join(' ')).toContain('could increase');
- expect(evaluateActivity(tutor,{...base,stats:{Understanding:5}},base.date).eligibility).toBe('uncertain');
+ const tutorState={...base,date:'2011-05-26'};
+ expect(evaluateActivity(tutor,{...tutorState,stats:{Understanding:3}},tutorState.date).eligibility).toBe('unavailable');
+ const futureTutor=evaluateActivity(tutor,{...tutorState,stats:{Understanding:3}},'2011-05-28');expect(futureTutor.eligibility).toBe('uncertain');expect(futureTutor.reasons.join(' ')).toContain('could increase');
+ expect(evaluateActivity(tutor,{...tutorState,stats:{Understanding:5}},tutorState.date).eligibility).toBe('uncertain');
  expect(generateSchedule({...base,slot:'evening'})[0].slot).toBe('evening');
 });
 test('active dungeon deadlines reserve one proposed day and completed slots are not replaced',()=>{
@@ -69,14 +70,45 @@ test('opportunity estimates are conditional and honor actual state and occupied 
  expect(estimateOpportunities({...state,ranks:{}}).find(x=>x.arcana==='Chariot')?.conditionalTargetDate).toBeNull();
 });
 test('opportunity estimates exclude today when a recorded stat gate or rain prevents a meeting',()=>{
- const hospital={...base,date:'2011-05-18',stats:{Diligence:2},ranks:{Devil:1}};
+ const hospital={...base,date:'2011-06-01',stats:{Diligence:2},ranks:{Devil:1}};
  const insufficient=estimateOpportunities(hospital).find(x=>x.arcana==='Devil')!;
  const sufficient=estimateOpportunities({...hospital,stats:{Diligence:3}}).find(x=>x.arcana==='Devil')!;
  expect(insufficient.candidateDates).not.toContain(hospital.date);
  expect(sufficient.candidateDates).toContain(hospital.date);
  expect(insufficient.typicalDays).toBe(sufficient.typicalDays!-1);
- const rain={...base,date:'2011-05-18',weather:'rain' as const,ranks:{Aeon:1}};
+ const rain={...base,date:'2011-06-01',weather:'rain' as const,ranks:{Aeon:1}};
  expect(estimateOpportunities(rain).find(x=>x.arcana==='Aeon')!.candidateDates).not.toContain(rain.date);
+});
+test('Golden job opening dates and Naoto rain restriction remove impossible recommendations',()=>{
+ for(const [id,first] of [['eri','2011-04-23'],['sayoko','2011-05-25'],['shu','2011-05-25']] as const){
+  const activity=activities.find(a=>a.id===id)!;
+  expect(evaluateActivity(activity,{...base,date:'2011-04-22',stats:{Diligence:5,Understanding:5}},'2011-04-22').eligibility).toBe('unavailable');
+  expect(activity.earliest).toBe(first);
+ }
+ const naoto=activities.find(a=>a.id==='naoto')!;
+ const state={...base,date:'2011-10-31',ranks:{Fortune:2},weather:'rain' as const};
+ expect(evaluateActivity(naoto,state,state.date).eligibility).toBe('unavailable');
+ expect(estimateOpportunities(state).find(x=>x.arcana==='Fortune')!.candidateDates).not.toContain(state.date);
+});
+test('Marie December opportunities reflect recorded dungeon progress without claiming success',()=>{
+ const state={...base,date:'2011-12-08',ranks:{Aeon:6},dungeons:{December:'active' as const}};
+ const withDungeon=estimateOpportunities(state).find(x=>x.arcana==='Aeon')!;
+ const unknown=estimateOpportunities({...state,dungeons:{December:'unknown'}}).find(x=>x.arcana==='Aeon')!;
+ expect(withDungeon.candidateDates).toContain('2011-12-08');
+ expect(unknown.candidateDates).not.toContain('2011-12-08');
+ expect(withDungeon.explanation).toContain('not a feasibility proof');
+ expect(evaluateActivity(activities.find(a=>a.id==='marie')!,state,state.date).reasons.join(' ')).toContain('extra December');
+});
+test('conflicting sources about Shu rain and daycare stat gate remain explicitly uncertain',()=>{
+ const shu=activities.find(a=>a.id==='shu')!;const eri=activities.find(a=>a.id==='eri')!;
+ const state={...base,date:'2011-06-02',weather:'rain' as const,stats:{Understanding:5}};
+ expect(evaluateActivity(shu,state,state.date).reasons.join(' ')).toContain('Sources disagree');
+ expect(evaluateActivity(eri,{...state,weather:'clear',stats:{Understanding:1}},state.date).reasons.join(' ')).toContain('Sources disagree');
+});
+test('matching Persona advice applies to affinity links but not Fox requests',()=>{
+ const state={...base,date:'2011-06-01',ranks:{Hermit:3,Chariot:2},inventoryKnown:true,personaArcana:[]};
+ expect(evaluateActivity(activities.find(a=>a.id==='chie')!,state,state.date).reasons.join(' ')).toContain('matching');
+ expect(evaluateActivity(activities.find(a=>a.id==='fox')!,state,state.date).reasons.join(' ')).not.toContain('matching');
 });
 test('an unavailable locked visit does not consume a future proposed rank-up',()=>{
  const ranks=Object.fromEntries(arcanas.map(a=>[a,10]));ranks.Chariot=9;

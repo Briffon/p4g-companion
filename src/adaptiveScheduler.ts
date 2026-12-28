@@ -17,11 +17,16 @@ export const activities:Activity[]=[
  {id:'chie',title:'Spend time with Chie',slot:'day',arcana:'Chariot',weekdays:[1,2,4,6],noRain:true,location:'School rooftop or south shopping district',priority:60},
  {id:'yosuke',title:'Spend time with Yosuke',slot:'day',arcana:'Magician',weekdays:[1,4,6,0],noRain:true,location:'School 2F or Junes',priority:60},
  {id:'yukiko',title:'Spend time with Yukiko',slot:'day',arcana:'Priestess',weekdays:[1,2,3,4,0],noRain:true,location:'School 1F or south shopping district',priority:60,earliest:'2011-05-17'},
- {id:'eri',title:'Visit the daycare',slot:'day',arcana:'Temperance',weekdays:[1,5,6],noRain:true,location:'Bus stop in south shopping district',priority:60},
+ // Daycare opens April 23; sources disagree about an Understanding gate.
+ // https://megatenwiki.com/wiki/Part-Time_Jobs
+ // https://www.dualshockers.com/persona-4-golden-get-part-time-job/
+ {id:'eri',title:'Visit the daycare',slot:'day',arcana:'Temperance',weekdays:[1,5,6],noRain:true,location:'Bus stop in south shopping district',priority:60,earliest:'2011-04-23'},
  {id:'ai',title:'Spend time with Ai',slot:'day',arcana:'Moon',weekdays:[3,4,5],noRain:true,location:'School 1F',priority:60,stat:{name:'Courage',minimum:3}},
  {id:'kanji',title:'Spend time with Kanji',slot:'day',arcana:'Emperor',weekdays:[0,3,4,6],noRain:true,location:'Practice Building 1F or north shopping district',priority:60,earliest:'2011-06-09'},
  {id:'rise',title:'Spend time with Rise',slot:'day',arcana:'Lovers',weekdays:[0,5,6],noRain:true,location:'School 1F or south shopping district',priority:60,earliest:'2011-07-23'},
- {id:'naoto',title:'Spend time with Naoto',slot:'day',arcana:'Fortune',weekdays:[0,1,2,3,6],location:'School 1F or Samegawa Flood Plain',priority:60,earliest:'2011-10-21'},
+ // https://www.rpgsite.net/feature/9846-persona-4-golden-naoto-fortune-social-link-choices-unlock-guide
+ // https://clutchpoints.com/gaming/naoto-shirogane-fortune-social-link-guide
+ {id:'naoto',title:'Spend time with Naoto',slot:'day',arcana:'Fortune',weekdays:[0,1,2,3,6],noRain:true,location:'School 1F or Samegawa Flood Plain',priority:60,earliest:'2011-10-21'},
  {id:'naoki',title:'Spend time with Naoki',slot:'day',arcana:'Hanged Man',weekdays:[1,2,3,4],noRain:true,location:'School 1F or north shopping district',priority:60},
  {id:'hisano',title:'Spend time with Hisano',slot:'day',arcana:'Death',weekdays:[0],noRain:true,location:'Samegawa riverbank',priority:60},
  {id:'marie',title:'Spend time with Marie',slot:'day',arcana:'Aeon',weekdays:[0,3,6],location:'Velvet Room entrance',priority:60,earliest:'2011-04-18'},
@@ -31,8 +36,10 @@ export const activities:Activity[]=[
  {id:'adachi-day',title:'Look for Adachi',slot:'day',arcana:'Jester',location:'Junes',priority:60,earliest:'2011-05-13'},
  {id:'read',title:'Read a book',slot:'day',location:'Home, if free time and an unread book are available',priority:10},
  {id:'dungeon',title:'Explore a dungeon',slot:'day',location:'Junes TV entrance, if dungeon access is available',priority:15},
- {id:'sayoko',title:'Work at the hospital',slot:'evening',arcana:'Devil',weekdays:[3,4,5],location:'Bus stop in south shopping district',priority:60,stat:{name:'Diligence',minimum:3}},
- {id:'shu',title:'Work as a tutor',slot:'evening',arcana:'Tower',weekdays:[2,4,6],location:'Bus stop in south shopping district',priority:60,stat:{name:'Understanding',minimum:5}},
+ // https://megatenwiki.com/wiki/Part-Time_Jobs
+ // https://www.rpgsite.net/feature/9836-persona-4-golden-shu-nakajima-tower-social-link-choices-unlock-guide
+ {id:'sayoko',title:'Work at the hospital',slot:'evening',arcana:'Devil',weekdays:[3,4,5],location:'Bus stop in south shopping district',priority:60,stat:{name:'Diligence',minimum:3},earliest:'2011-05-25'},
+ {id:'shu',title:'Work as a tutor',slot:'evening',arcana:'Tower',weekdays:[2,4,6],location:'Bus stop in south shopping district',priority:60,stat:{name:'Understanding',minimum:5},earliest:'2011-05-25'},
  {id:'dojima',title:'Spend time with Dojima',slot:'evening',arcana:'Hierophant',location:'Dojima residence',priority:60},
  {id:'nanako',title:'Spend time with Nanako',slot:'evening',arcana:'Justice',location:'Dojima residence',priority:60},
  {id:'adachi-night',title:'Look for Adachi',slot:'evening',arcana:'Jester',location:'South shopping district',priority:60,earliest:'2011-05-13'},
@@ -42,6 +49,13 @@ const addDate=(date:string,n:number)=>{const d=new Date(`${date}T12:00:00Z`);d.s
 const dayDiff=(a:string,b:string)=>Math.round((Date.parse(`${b}T12:00:00Z`)-Date.parse(`${a}T12:00:00Z`))/86400000);
 const remainingDates=(dates:string[],date:string)=>{let lo=0,hi=dates.length;while(lo<hi){const mid=(lo+hi)>>1;if(dates[mid]<date)lo=mid+1;else hi=mid}return dates.length-lo};
 const yearlyDate=(date:string)=>`${date<'04-01'?'2012':'2011'}-${date}`;
+// Marie can have extra availability during the recorded December dungeon.
+// https://megatenwiki.com/wiki/Gameplay:Marie
+// https://www.playstationtrophies.org/game/persona-4-golden-ps4/guide/
+function matchesUsualPattern(activity:Activity,state:AdaptiveState,date:string){
+ if(activity.id==='marie'&&date>='2011-12-08'&&date<='2011-12-23'&&state.dungeons?.December==='active')return true;
+ return !activity.weekdays||activity.weekdays.includes(new Date(`${date}T12:00:00Z`).getUTCDay());
+}
 const rescueDeadlines=[{id:'Yukiko',date:'2011-04-29'},{id:'Kanji',date:'2011-06-04'},{id:'Rise',date:'2011-07-09'},{id:'Mitsuo',date:'2011-08-12'},{id:'Naoto',date:'2011-10-05'},{id:'November',date:'2011-11-20'},{id:'December',date:'2011-12-24'}];
 function urgency(arcana:string|undefined,date:string,state:AdaptiveState){
  if(!arcana)return undefined;
@@ -78,10 +92,9 @@ export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]
   if(!candidates.length||['Fool','Star','Judgement','Hermit','Empress'].includes(arcana)||arcana==='Jester')return {...basic,typicalDays:null,conditionalTargetDate:null,status:'unknown',explanation:'This link uses story, quest, special-date, or incompletely modeled availability; no opportunity count is reliable.'};
   const options:string[]=[];
   for(let date=state.date;date<=through;date=addDate(date,1)){
-   const day=new Date(`${date}T12:00:00Z`).getUTCDay();
    if(candidates.some(a=>{
     const confirmed=state.confirmations?.[`${date}:${a.id}`]==='available';
-    if((!a.weekdays?.includes(day)&&!confirmed)||(a.earliest&&date<a.earliest)||(date===state.date&&state.slot==='evening'&&a.slot==='day'))return false;
+    if((!matchesUsualPattern(a,state,date)&&!confirmed)||(a.earliest&&date<a.earliest)||(date===state.date&&state.slot==='evening'&&a.slot==='day'))return false;
     if(state.confirmations?.[`${date}:${a.id}`]==='unavailable')return false;
     if(state.unavailable.includes(`${date}:${a.id}`)||state.skipped.includes(`${date}:${a.id}`)||state.completed.includes(`${date}:${a.id}`)||state.completed.includes(`${date}:slot:${a.slot}`))return false;
     // Match the same hard restrictions used by the planner. In particular,
@@ -94,7 +107,7 @@ export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]
   }
   const needed=rank===undefined?null:Math.max(0,targetRank-rank);
   const conditionalTargetDate=needed&&options.length>=needed?options[needed-1]:null;
-  const explanation='Typical weekdays and player-confirmed dates only, through the displayed planning date. It assumes unlock and stat gates are met, every visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
+  const explanation='Typical weekdays, recorded December Marie availability and player-confirmed dates only, through the displayed planning date. It assumes unlock and stat gates are met, every visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
   return {...basic,typicalDays:options.length,candidateDates:options,conditionalTargetDate,status:rank===undefined?'unknown':needed!==null&&options.length<needed?'attention':'conditional',explanation};
  });
 }
@@ -108,9 +121,10 @@ export function evaluateActivity(activity:Activity,state:AdaptiveState,date:stri
  if(activity.stat){const actual=state.stats?.[activity.stat.name];if(actual===undefined)reasons.push(`${activity.stat.name} rank is not recorded; this activity needs rank ${activity.stat.minimum}.`);else if(actual<activity.stat.minimum){if(date===state.date)unavailable=true;reasons.push(`${activity.stat.name} rank ${activity.stat.minimum} is required; the saved rank is ${actual}.${date===state.date?'':' The stat could increase before this future date.'}`)}}
  if(activity.arcana&&state.ranks[activity.arcana]===undefined)reasons.push('The current rank and unlock status are not recorded.');
  if(activity.arcana&&state.readiness[activity.arcana]==='not-ready')reasons.push('You recorded this link as not ready; a visit may build affinity rather than advance a rank.');
- if(activity.arcana&&state.inventoryKnown&&!state.personaArcana.includes(activity.arcana))reasons.push(`A matching ${activity.arcana} Persona is not recorded.`);
- if(activity.arcana)for(const advice of affinityQuestAdvice(activity.arcana,state))if(!advice.message.startsWith('Recorded as not ready:')&&!advice.message.startsWith(`No ${activity.arcana} Persona is recorded.`))reasons.push(advice.message);
- if(activity.weekdays&&!activity.weekdays.includes(new Date(`${date}T12:00:00Z`).getUTCDay()))reasons.push('Outside the usual weekdays; special-date exceptions are possible.');
+ // The matching-Arcana bonus does not apply to quest-driven or automatic
+ // links; use the affinity rules instead of suggesting a Persona for every link.
+ if(activity.arcana)for(const advice of affinityQuestAdvice(activity.arcana,state))if(!advice.message.startsWith('Recorded as not ready:'))reasons.push(advice.message);
+ if(activity.weekdays&&!matchesUsualPattern(activity,state,date))reasons.push('Outside the usual weekdays; special-date exceptions are possible.');
  if(activity.noRain&&(date!==state.date||state.weather==='unknown'))reasons.push('Weather for this date is unknown.');
  const deadline=urgency(activity.arcana,date,state);if(deadline&&dayDiff(date,deadline.date)<=45)reasons.push(`Priority reminder for ${deadline.item.title} on ${deadline.date}: ${deadline.item.description}`);
  if(activity.id==='dungeon'){const rescue=nextActiveRescue(state,date);if(rescue)reasons.push(`Recorded active rescue: ${rescue.id}; deadline ${rescue.date}. Check access and preparation in game.`);else reasons.push('Dungeon access and an active objective have not been confirmed.')}
@@ -147,7 +161,7 @@ export function generateSchedule(state:AdaptiveState,days=7):PlannedSlot[]{
     const slack=remaining===null||futureDates===undefined?null:futureDates-remaining;
     const scarce=slack===null||remaining===0?0:Math.max(0,25-Math.max(0,slack));
     const confirmed=state.confirmations?.[`${date}:${activity.id}`]==='available';
-    return activity.priority-(activity.weekdays&&!activity.weekdays.includes(new Date(`${date}T12:00:00Z`).getUTCDay())&&!confirmed?30:0)-(lastChosen.has(activity.id)?Math.max(0,20-(offset-lastChosen.get(activity.id)!)*5):0)+(activity.arcana&&state.readiness[activity.arcana]==='ready'&&visits===0?10:0)+(deadline?Math.max(0,45-dayDiff(date,deadline.date)):0)+(rescue?Math.max(0,150-dayDiff(date,rescue.date)*10):0)+(target?12:0)+(confirmed?35:0)+scarce-(remaining===0?80:0)
+    return activity.priority-(activity.weekdays&&!matchesUsualPattern(activity,state,date)&&!confirmed?30:0)-(lastChosen.has(activity.id)?Math.max(0,20-(offset-lastChosen.get(activity.id)!)*5):0)+(activity.arcana&&state.readiness[activity.arcana]==='ready'&&visits===0?10:0)+(deadline?Math.max(0,45-dayDiff(date,deadline.date)):0)+(rescue?Math.max(0,150-dayDiff(date,rescue.date)*10):0)+(target?12:0)+(confirmed?35:0)+scarce-(remaining===0?80:0)
    };return score(b)-score(a)||a.activity.id.localeCompare(b.activity.id)});
    const locked=state.locks[key];const selected=locked?evaluated.find(c=>c.activity.id===locked):possible[0];
    const warning=locked&&!selected?'Locked activity is not available in the current candidate catalog.':selected?.eligibility==='unavailable'?'Locked activity conflicts with recorded state.':undefined;
