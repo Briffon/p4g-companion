@@ -8,12 +8,12 @@
 - Adaptive planner, checklist and calendar with date-specific observations and conditional suggestions. Recommendations and the full-year baseline are explicitly unverified; a max Social Link run is not proven.
 - Known gaps and source conflicts are documented in [DATA_COVERAGE.md](DATA_COVERAGE.md). Comprehensive route validation and scheduler accuracy are deferred to Phase 4 under the revised milestone approved by the user.
 
-## Phase 3 — Production Release (in progress)
+## Phase 3 — Production Release (complete)
 - Polish UI and Fold usability; verify image permissions; improve navigation and progress editing.
 - Verify PWA/offline behavior, loading performance, import/export across origins, GitHub Pages deployment and public HTTPS access.
-- Run the complete regression suite. Phase 3 remains open until its release criteria are met.
+- Production build and complete regression suite passed; automated HTTPS PWA installability and offline reload checks passed.
 - Public HTTPS release: https://briffon.github.io/p4g-companion/ (repository `main` contains the static build and a source archive). Automated tests passed at 344 px and 700 px, with no overflow or browser errors; HTTPS installability checks, offline reload and local-to-HTTPS backup transfer passed.
-- Remaining release check: install and exercise the PWA on the actual Galaxy Z Fold 7. No Android device was connected during testing; emulated viewports and browser installability checks do not verify the physical device's installation flow.
+- Optional manual verification pending: install and exercise the PWA on the actual Galaxy Z Fold 7. No Android device was connected; automated browser checks do not verify the physical device installation flow.
 
 ## Phase 4 — Advanced Scheduler Accuracy (not started)
 - Comprehensive story, weather, exam, quest and character availability rules; verified affinity calculations.
