@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useMemo,useState} from 'react';
 import {activities,estimateDeadlineRisks,estimateOpportunities,generateSchedule,getRescueDeadlineWarnings,type AdaptiveState,type Slot} from './adaptiveScheduler';
 import {useStoredState} from './storage';
 import {characters,type Progress} from './data';
@@ -6,6 +6,7 @@ import {tasksForDate} from './plannerData';
 import {reservesSlot,taskSlot} from './checklistSlots';
 import {recordedOpportunities} from './recordedOpportunities';
 import './AdaptivePlanner.css';
+import {allocateVisits} from './visitAllocation';
 
 type Preferences={slot:Slot;weather:'unknown'|'clear'|'rain';unavailable:string[];locks:Record<string,string>;confirmations?:Record<string,'available'|'unavailable'>};
 const initial:Preferences={slot:'day',weather:'unknown',unavailable:[],locks:{}};
@@ -13,7 +14,7 @@ type TaskState='done'|'skipped';
 export function AdaptivePlanner({progress,setProgress,date,openCharacter,readiness,personaArcana,inventoryKnown,checklist,setAdaptiveTask,openDate}:{progress:Progress;setProgress:React.Dispatch<React.SetStateAction<Progress>>;date:string;openCharacter:(id:string,rank?:number)=>void;readiness:Record<string,string>;personaArcana:string[];inventoryKnown:boolean;checklist:Record<string,TaskState>;setAdaptiveTask:(date:string,id:string,value:TaskState|undefined)=>void;openDate:(date:string)=>void}){
  const [prefs,setPrefs]=useStoredState<Preferences>('adaptive',initial);
  const [previous,setPrevious]=useState<Preferences|null>(null);
- const [horizon,setHorizon]=useState(7);const [visibleMonth,setVisibleMonth]=useState('');const [showOpportunities,setShowOpportunities]=useState(false);
+ const [horizon,setHorizon]=useState(7);const [visibleMonth,setVisibleMonth]=useState('');const [showOpportunities,setShowOpportunities]=useState(false);const [showAllocation,setShowAllocation]=useState(false);const [allocationMonth,setAllocationMonth]=useState('');
  const [confirmationDate,setConfirmationDate]=useState('');const [confirmationActivity,setConfirmationActivity]=useState('');const [confirmationValue,setConfirmationValue]=useState<'available'|'unavailable'>('available');
  const savedDate=progress.date&&progress.date>='2011-04-11'&&progress.date<='2012-03-20'?progress.date:undefined;
  const actualDate=savedDate||date;
@@ -46,7 +47,9 @@ export function AdaptivePlanner({progress,setProgress,date,openCharacter,readine
  const skipped=Object.entries(checklist).filter(([key,v])=>key.includes(':adaptive-')&&v==='skipped').map(([key])=>key.replace(':adaptive-',':'));
  const state:AdaptiveState={date:actualDate,slot:selectedSlot,ranks:progress.ranks??{},stats:progress.stats,readiness,weather:selectedWeather,unavailable:prefs.unavailable,personaArcana,inventoryKnown,completed,skipped,locks:prefs.locks,dungeons:progress.game?.dungeons,quests:progress.game?.quests,confirmations:prefs.confirmations??{}};
  const estimates=estimateOpportunities(state);const recordedRanks=estimates.filter(item=>item.currentRank!==null);const completedLinks=estimates.filter(item=>item.currentRank===10).length;const possibleRisks=estimates.filter(item=>item.status==='attention');
- const fullPlan=generateSchedule(state,horizon);const month=visibleMonth>=actualDate.slice(0,7)&&visibleMonth<='2012-03'?visibleMonth:actualDate.slice(0,7);const plan=horizon>31?fullPlan.filter(item=>item.date.startsWith(month)):fullPlan;const risks=estimateDeadlineRisks(state);const recorded=recordedOpportunities(state);
+ const allocation=useMemo(()=>allocateVisits(state),[progress,prefs,checklist,date,readiness,personaArcana,inventoryKnown]);const allocationMonths=[...new Set(allocation.assignments.map(x=>x.date.slice(0,7)))];const chosenAllocationMonth=allocationMonths.includes(allocationMonth)?allocationMonth:allocationMonths[0];
+ const preferredVisits=Object.fromEntries(allocation.assignments.map(item=>[`${item.date}:${item.slot}`,item.activityId]));
+ const fullPlan=generateSchedule(state,horizon,preferredVisits);const month=visibleMonth>=actualDate.slice(0,7)&&visibleMonth<='2012-03'?visibleMonth:actualDate.slice(0,7);const plan=horizon>31?fullPlan.filter(item=>item.date.startsWith(month)):fullPlan;const risks=estimateDeadlineRisks(state);const recorded=recordedOpportunities(state);
  const change=(next:Preferences)=>{setPrevious({...prefs,slot:selectedSlot,weather:selectedWeather});setPrefs(next)};
  return <details className="progress-panel adaptive-planner"><summary>Generate a conditional seven-day draft</summary>
   <p className="notice">Experimental: every option needs in-game verification. Deadline priorities and recorded active rescues inform this draft, but story, quest requirements, exams, rank-up outcomes, and max-run feasibility remain incomplete. It cannot promise recovery. Checklist actions do not change actual Social Link ranks.</p>
@@ -61,6 +64,15 @@ export function AdaptivePlanner({progress,setProgress,date,openCharacter,readine
    <p>{completedLinks} of {estimates.length} Arcana recorded at rank 10. {recordedRanks.length} of {estimates.length} ranks recorded. {recordedRanks.reduce((total,item)=>total+Math.max(0,10-item.currentRank!),0)} ranks remain among recorded links; automatic and special links may not require manual visits.</p>
    {possibleRisks.length>0&&<p>Possible time pressure: {possibleRisks.map(item=>item.arcana).join(', ')}. Review the conditional opportunities and in-game availability below.</p>}
    <p>Remaining opportunities and hypothetical completion dates appear in the opportunities section. Recorded availability can be used to schedule a potential catch-up visit; it is not proof of recovery.</p>
+  </details>
+  <details onToggle={e=>setShowAllocation(e.currentTarget.open)}><summary>Coordinated rank visit draft</summary>
+   <p className="notice">Optimistic allocation only: each listed visit is assumed to advance one rank. It avoids double-booking the modeled Social Link visits and informs the draft below, but does not reserve story, affinity, stat preparation, quest steps, dungeons, or other activities. It cannot establish or rule out a max run. Verify every visit in game.</p>
+   {showAllocation&&<><p>{allocation.assignments.length} modeled visits allocated. {allocation.unmodeled.length} links have unknown ranks or unmodeled opportunities.</p>
+    {allocation.links.filter(link=>link.assigned<link.needed).map(link=><p key={link.arcana}>Possible competition: {link.arcana} has {link.assigned} of {link.needed} required modeled visits allocated by {link.through}. Unmodeled opportunities may exist.</p>)}
+    {allocationMonths.length>0&&<><label className="field-label">VIEW COORDINATED MONTH <select aria-label="Coordinated visit month" value={chosenAllocationMonth} onChange={e=>setAllocationMonth(e.target.value)}>{allocationMonths.map(month=><option key={month}>{month}</option>)}</select></label>
+    {allocation.assignments.filter(item=>item.date.startsWith(chosenAllocationMonth)).map(item=><p key={`${item.date}:${item.slot}:${item.arcana}`}>{item.date} / {item.slot} — {item.arcana} <button className="outline-button" onClick={()=>openDate(item.date)}>Open date</button></p>)}</>}
+    {!allocation.assignments.length&&<p>No visits can be allocated from the recorded ranks and the limited modeled calendar. This does not prove that no route exists.</p>}
+   </>}
   </details>
   <details><summary>Deadline estimates and uncertainty</summary><p className="muted">Dates are reminders, not proof that a max run is possible. Opportunity counts, affinity and full prerequisites are unverified.</p>{risks.length?risks.map(r=><p key={`${r.date}:${r.arcana}`}>{r.arcana}: {r.remainingRanks===null?'rank not recorded':`${r.remainingRanks} ranks remaining`} before {r.date} ({r.daysLeft} days). {r.warning}</p>):<p>No upcoming tracked reminders match your recorded ranks. Deadline coverage is incomplete.</p>}</details>
   <details onToggle={e=>setShowOpportunities(e.currentTarget.open)}><summary>Conditional Social Link opportunities</summary><p className="muted">Typical weekday counts are not verified rank-up opportunities. Player-confirmed dates may also be counted; they establish observed availability only. Hypothetical target dates assume every visit advances a rank and ignore competition between links. An attention flag indicates possible risk, not a proven failure or recovery.</p>{showOpportunities&&estimates.map(item=><article className="choice" key={item.arcana}><strong>{item.arcana} / {item.status==='attention'?'POSSIBLE RISK':item.status.toUpperCase()}</strong><p>Saved rank: {item.currentRank===null?'unknown':item.currentRank}; target: {item.targetRank}. {item.typicalDays===null?'Typical or confirmed dates not estimated.':`${item.typicalDays} typical or confirmed dates through ${item.through}.`}</p>{item.conditionalTargetDate&&<p>Hypothetical target date: {item.conditionalTargetDate}, assuming every visit ranks up.</p>}<p className="muted">{item.explanation}</p></article>)}</details>

@@ -111,16 +111,25 @@ test('matching Persona advice applies to affinity links but not Fox requests',()
  expect(evaluateActivity(activities.find(a=>a.id==='fox')!,state,state.date).reasons.join(' ')).not.toContain('matching');
 });
 test('fixed summer and December story events reserve their actual slots',()=>{
- for(const date of ['2011-08-15','2011-08-16','2011-08-17','2011-08-18','2011-08-20','2011-08-21']){
+ for(const date of ['2011-06-17','2011-06-22','2011-08-15','2011-08-16','2011-08-17','2011-08-18','2011-08-20','2011-08-21','2011-10-30']){
   const slots=generateSchedule({...base,date},1);
   expect(slots).toHaveLength(2);expect(slots.every(slot=>!slot.recommendation&&slot.alternatives.length===0)).toBeTruthy();
  }
- for(const date of ['2011-08-19','2011-08-23','2011-12-04','2011-12-05','2011-12-06','2011-12-07']){
+ for(const date of ['2011-04-13','2011-04-14','2011-04-15','2011-04-16','2011-06-15','2011-06-16','2011-06-18','2011-06-23','2011-08-19','2011-08-23','2011-10-27','2011-10-28','2011-10-29','2011-12-04','2011-12-05','2011-12-06','2011-12-07']){
   const first=generateSchedule({...base,date},1)[0];expect(first.slot).toBe('day');expect(first.recommendation).toBeUndefined();
  }
  expect(generateSchedule({...base,date:'2011-08-13'},1).find(slot=>slot.slot==='evening')?.recommendation).toBeUndefined();
+ expect(generateSchedule({...base,date:'2011-06-19'},1).find(slot=>slot.slot==='evening')?.recommendation).toBeUndefined();
+ expect(generateSchedule({...base,date:'2011-10-31'},1).find(slot=>slot.slot==='evening')?.recommendation).toBeUndefined();
+ expect(generateSchedule({...base,date:'2011-10-31'},1).find(slot=>slot.slot==='day')?.recommendation).toBeTruthy();
  const sunday=estimateOpportunities({...base,date:'2011-08-14',ranks:{Death:1}}).find(item=>item.arcana==='Death')!;
  expect(sunday.candidateDates).toContain('2011-08-14');expect(sunday.candidateDates).not.toContain('2011-08-21');
+});
+test('early-game party links cannot be recommended before their unlock',()=>{
+ const chie=activities.find(a=>a.id==='chie')!;const yosuke=activities.find(a=>a.id==='yosuke')!;
+ expect(evaluateActivity(chie,{...base,date:'2011-04-11'},'2011-04-11').eligibility).toBe('unavailable');
+ expect(evaluateActivity(yosuke,{...base,date:'2011-04-11'},'2011-04-11').eligibility).toBe('unavailable');
+ expect(chie.earliest).toBe('2011-04-18');expect(yosuke.earliest).toBe('2011-04-16');
 });
 test('Jester estimates count listed eligible dates through rank 6 without promising advancement',()=>{
  const state={...base,date:'2011-06-15',slot:'evening' as const,ranks:{Jester:2},readiness:{Jester:'ready'}};

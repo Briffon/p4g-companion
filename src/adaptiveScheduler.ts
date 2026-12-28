@@ -14,8 +14,10 @@ export type PlannedSlot={date:string;slot:Slot;recommendation?:Candidate;alterna
 // Typical weekdays are only hints: story, school events, holidays and special dates can change them.
 // Sources and known exceptions are documented in availability.ts and DATA_COVERAGE.md.
 export const activities:Activity[]=[
- {id:'chie',title:'Spend time with Chie',slot:'day',arcana:'Chariot',weekdays:[1,2,4,6],noRain:true,location:'School rooftop or south shopping district',priority:60},
- {id:'yosuke',title:'Spend time with Yosuke',slot:'day',arcana:'Magician',weekdays:[1,4,6,0],noRain:true,location:'School 2F or Junes',priority:60},
+ // https://www.rpgsite.net/feature/9841-persona-4-golden-chie-chariot-social-link-choices-unlock-guide
+ // https://www.siliconera.com/here-are-the-persona-4-golden-social-link-locations/
+ {id:'chie',title:'Spend time with Chie',slot:'day',arcana:'Chariot',weekdays:[1,2,4,6],noRain:true,location:'School rooftop or south shopping district',priority:60,earliest:'2011-04-18'},
+ {id:'yosuke',title:'Spend time with Yosuke',slot:'day',arcana:'Magician',weekdays:[1,4,6,0],noRain:true,location:'School 2F or Junes',priority:60,earliest:'2011-04-16'},
  {id:'yukiko',title:'Spend time with Yukiko',slot:'day',arcana:'Priestess',weekdays:[1,2,3,4,0],noRain:true,location:'School 1F or south shopping district',priority:60,earliest:'2011-05-17'},
  // Daycare opens April 23; sources disagree about an Understanding gate.
  // https://megatenwiki.com/wiki/Part-Time_Jobs
@@ -136,7 +138,7 @@ export function evaluateActivity(activity:Activity,state:AdaptiveState,date:stri
  return {activity,eligibility:unavailable?'unavailable':'uncertain',reasons};
 }
 /** Deterministic multi-day priority draft, not a proof of rank feasibility. */
-export function generateSchedule(state:AdaptiveState,days=7):PlannedSlot[]{
+export function generateSchedule(state:AdaptiveState,days=7,preferredVisits:Readonly<Record<string,string>>={}):PlannedSlot[]{
  const result:PlannedSlot[]=[];const lastChosen=new Map<string,number>();const proposedVisits=new Map<string,number>();let rescueReserved=false;
  const estimates=new Map(estimateOpportunities(state).map(item=>[item.arcana,item]));
  for(let offset=0;offset<Math.min(Math.max(days,1),365);offset++){
@@ -164,7 +166,7 @@ export function generateSchedule(state:AdaptiveState,days=7):PlannedSlot[]{
     const slack=remaining===null||futureDates===undefined?null:futureDates-remaining;
     const scarce=slack===null||remaining===0?0:Math.max(0,25-Math.max(0,slack));
     const confirmed=state.confirmations?.[`${date}:${activity.id}`]==='available';
-    return activity.priority-(activity.weekdays&&!matchesUsualPattern(activity,state,date)&&!confirmed?30:0)-(lastChosen.has(activity.id)?Math.max(0,20-(offset-lastChosen.get(activity.id)!)*5):0)+(activity.arcana&&state.readiness[activity.arcana]==='ready'&&visits===0?10:0)+(deadline?Math.max(0,45-dayDiff(date,deadline.date)):0)+(rescue?Math.max(0,150-dayDiff(date,rescue.date)*10):0)+(target?12:0)+(confirmed?35:0)+scarce-(remaining===0?80:0)
+    return activity.priority+(preferredVisits[`${date}:${slot}`]===activity.id?35:0)-(activity.weekdays&&!matchesUsualPattern(activity,state,date)&&!confirmed?30:0)-(lastChosen.has(activity.id)?Math.max(0,20-(offset-lastChosen.get(activity.id)!)*5):0)+(activity.arcana&&state.readiness[activity.arcana]==='ready'&&visits===0?10:0)+(deadline?Math.max(0,45-dayDiff(date,deadline.date)):0)+(rescue?Math.max(0,150-dayDiff(date,rescue.date)*10):0)+(target?12:0)+(confirmed?35:0)+scarce-(remaining===0?80:0)
    };return score(b)-score(a)||a.activity.id.localeCompare(b.activity.id)});
    const locked=state.locks[key];const selected=locked?evaluated.find(c=>c.activity.id===locked):possible[0];
    const warning=locked&&!selected?'Locked activity is not available in the current candidate catalog.':selected?.eligibility==='unavailable'?'Locked activity conflicts with recorded state.':undefined;

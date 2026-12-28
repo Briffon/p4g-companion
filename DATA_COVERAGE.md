@@ -12,6 +12,8 @@ Phase 4 scheduler updates: Naoto is excluded during recorded rain; daycare opens
 
 Fixed-story slot exclusions are modeled for August 13 evening, August 15–18 and 20–21, August 19 and 23 daytime, and December 4–7 daytime. Limited living-room evenings remain conditional, and free investigation errands are not modeled as ordinary time-consuming activities. Jester opportunities through rank 6 use sourced date and slot rules; later ranks remain uncounted and story-dependent. Sources: [Golden calendar](https://megatenwiki.com/wiki/Calendar_in_Persona_4_Golden), [Golden walkthrough](https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/64387).
 
+The conditional planner now also excludes normal time-consuming activities during selected fixed story slots in April, June and the October festival. A separate max-flow allocation spreads modeled rank visits across non-overlapping slots and informs draft recommendations, but does not model all story, dungeon, affinity, quest or stat requirements; it neither proves nor disproves a max run. Sources: [Golden calendar](https://megatenwiki.com/wiki/Calendar_in_Persona_4_Golden), [festival walkthrough](https://www.hxchector.com/persona-4-golden-walkthrough/case-reopened/), [Chie](https://www.rpgsite.net/feature/9841-persona-4-golden-chie-chariot-social-link-choices-unlock-guide).
+
 Sources checked:
 - [Megami Tensei Wiki: Naoki base affinity and stat gates](https://megatenwiki.com/wiki/Gameplay:Naoki_Konishi)
 - [Megami Tensei Wiki: Eri base affinity and availability](https://megatenwiki.com/wiki/Gameplay:Eri_Minami)

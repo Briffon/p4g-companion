@@ -5,6 +5,8 @@ import {validGameState,type GameState} from './gameState';
 type Listener=()=>void;
 type Entry<T>={key:string;value:T;fallback:T;listeners:Set<Listener>;raw:string|null;dirty:boolean;validate?:(v:unknown)=>v is T};
 const entries=new Map<string,Entry<unknown>>();
+const healthListeners=new Set<Listener>();
+const notifyHealth=()=>{for(const fn of healthListeners)fn()};
 const isRecord=(x:unknown):x is Record<string,unknown>=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const validProgress=(p:unknown):p is Progress=>isRecord(p)&&Array.isArray(p.favorites)&&p.favorites.every((x:unknown)=>typeof x==='string')&&isRecord(p.notes)&&Object.values(p.notes).every(x=>typeof x==='string')&&(p.game===undefined||validGameState(p.game))&&(p.ranks===undefined||isRecord(p.ranks))&&(p.stats===undefined||isRecord(p.stats))&&(p.date===undefined||typeof p.date==='string');
 function getEntry<T>(key:string,fallback:T,validate?:(v:unknown)=>v is T):Entry<T>{
@@ -22,13 +24,16 @@ function readCurrent(e:Entry<unknown>){
 export function refreshStoredStates(){for(const e of entries.values())readCurrent(e)}
 /** Never synchronize an in-memory change that could not be persisted. */
 export function storedStatesAreDurable(){return [...entries.values()].every(e=>!e.dirty)}
+export function useStorageHealth(){return useSyncExternalStore(fn=>{healthListeners.add(fn);return()=>{healthListeners.delete(fn)}},storedStatesAreDurable,()=>true)}
+/** Retry only if the persisted value has not changed since the failed write. */
+export function retryPendingWrites(){for(const entry of entries.values()){if(!entry.dirty)continue;try{const key=`p4g.v1.${entry.key}`;if(localStorage.getItem(key)!==entry.raw)continue;const raw=JSON.stringify(entry.value);localStorage.setItem(key,raw);entry.raw=raw;entry.dirty=false;emit(entry)}catch{/* Keep the in-memory edit and report the failure. */}}notifyHealth();return storedStatesAreDurable()}
 function setEntry<T>(entry:Entry<T>,update:React.SetStateAction<T>){
  // Read the latest committed value before applying functional updates from another tab.
  readCurrent(entry as Entry<unknown>);
  const next=typeof update==='function'?(update as (value:T)=>T)(entry.value):update;
  if(Object.is(next,entry.value))return;
- let raw:string;try{raw=JSON.stringify(next);localStorage.setItem(`p4g.v1.${entry.key}`,raw);entry.raw=raw;entry.dirty=false}catch{entry.dirty=true}
- entry.value=next;emit(entry as Entry<unknown>);
+ let raw:string;try{const key=`p4g.v1.${entry.key}`;if(entry.dirty&&localStorage.getItem(key)!==entry.raw)throw Error('Stored value changed after a failed write');raw=JSON.stringify(next);localStorage.setItem(key,raw);entry.raw=raw;entry.dirty=false}catch{entry.dirty=true}
+ entry.value=next;emit(entry as Entry<unknown>);notifyHealth();
 }
 let storageListenerInstalled=false;
 function watchStorage(){if(storageListenerInstalled||typeof window==='undefined')return;storageListenerInstalled=true;window.addEventListener('storage',event=>{if(!event.key||event.key.startsWith('p4g.v1.'))refreshStoredStates()})}

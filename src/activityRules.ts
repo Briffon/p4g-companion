@@ -23,9 +23,10 @@ const examsNoEvening=new Set(['2011-10-20']);
 // the text spoiler-free and leave living-room-only evenings unclassified.
 // https://megatenwiki.com/wiki/Calendar_in_Persona_4_Golden
 // https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/64387
-const storyNoFree=new Set(['2011-08-15','2011-08-16','2011-08-17','2011-08-18','2011-08-20','2011-08-21']);
-const storyNoAfternoon=new Set(['2011-08-19','2011-08-23','2011-12-04','2011-12-05','2011-12-06','2011-12-07']);
-const storyNoEvening=new Set(['2011-08-13']);
+// https://www.hxchector.com/persona-4-golden-walkthrough/case-reopened/
+const storyNoFree=new Set(['2011-06-17','2011-06-22','2011-08-15','2011-08-16','2011-08-17','2011-08-18','2011-08-20','2011-08-21','2011-10-30']);
+const storyNoAfternoon=new Set(['2011-04-13','2011-04-14','2011-04-15','2011-04-16','2011-06-15','2011-06-16','2011-06-18','2011-06-23','2011-08-19','2011-08-23','2011-10-27','2011-10-28','2011-10-29','2011-12-04','2011-12-05','2011-12-06','2011-12-07']);
+const storyNoEvening=new Set(['2011-06-19','2011-08-13','2011-10-31']);
 // Golden's household schedules are irregular. These are possible Social Link
 // evenings, not a guarantee: story progression and an active rescue can restrict them.
 // https://megatenwiki.com/wiki/Gameplay:Nanako_Dojima
