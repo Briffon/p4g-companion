@@ -1,0 +1,13 @@
+import {test,expect} from '@playwright/test';
+
+test('planner guide and progress shortcuts retain the selected day',async({page})=>{
+ await page.setViewportSize({width:344,height:882});await page.goto('/');await page.getByRole('button',{name:'Open run planner'}).click();await page.getByRole('button',{name:'2011-04-22',exact:true}).click();
+ await page.locator('.planner-task').filter({hasText:'Magician rank 3'}).getByRole('button',{name:'Character guide'}).click();await expect(page.getByRole('heading',{name:'Yosuke Hanamura'})).toBeVisible();await page.getByRole('button',{name:'BACK TO PLANNER'}).click();await expect(page.locator('.planner-controls strong')).toHaveText('2011-04-22');
+ await page.getByRole('button',{name:'Edit game progress'}).click();await expect(page.getByRole('heading',{name:'My Progress.'})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});
+
+test('progress and planner checklist transfer between independent origins',async({browser})=>{
+ const context=await browser.newContext();const source=await context.newPage();await source.goto('http://localhost:4174/');await source.evaluate(()=>{localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:['yosuke'],notes:{general:'Travel backup'},date:'2011-05-16',ranks:{Magician:4},game:{level:21}}));localStorage.setItem('p4g.v1.planner',JSON.stringify({date:'2011-05-16',tasks:{'2011-05-16:adaptive-yosuke':'done'},notes:{}}))});await source.reload();await source.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'My Progress'}).click();
+ const download=source.waitForEvent('download');await source.getByRole('button',{name:'Export JSON'}).click();const file=await download;const stream=await file.createReadStream();let contents='';for await(const chunk of stream!)contents+=chunk.toString();
+ const destination=await context.newPage();await destination.goto('http://127.0.0.1:4174/');await destination.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'My Progress'}).click();await destination.locator('input[type=file]').setInputFiles({name:'progress.json',mimeType:'application/json',buffer:Buffer.from(contents)});await expect(destination.getByRole('status')).toHaveText('Progress imported.');await expect(destination.getByLabel('Magician rank')).toHaveValue('4');await expect(destination.getByLabel('YOUR NOTES')).toHaveValue('Travel backup');await expect.poll(()=>destination.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.planner')||'{}').tasks?.['2011-05-16:adaptive-yosuke'])).toBe('done');await context.close();
+});
