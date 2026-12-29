@@ -65,10 +65,33 @@ function urgency(arcana:string|undefined,date:string,state:AdaptiveState){
 }
 /** Returns only user-recorded active rescues, never infers story progress from a calendar. */
 export function nextActiveRescue(state:AdaptiveState,date=state.date){return rescueDeadlines.filter(d=>state.dungeons?.[d.id]==='active'&&dayDiff(date,d.date)>=0).sort((a,b)=>a.date.localeCompare(b.date))[0]}
+/** A conditional single-day reservation for the earliest recorded active rescue.
+ * Never overwrites a completed slot, skipped dungeon activity or another lock.
+ * It assumes one visit is enough and must be checked in game. */
+export function reserveActiveRescue(state:AdaptiveState):{date:string;id:string;deadline:string}|undefined {
+ const rescue=nextActiveRescue(state);if(!rescue)return undefined;
+ const dungeon=activities.find(activity=>activity.id==='dungeon')!;
+ const dates:string[]=[];
+ for(let date=state.date;date<=rescue.date;date=addDate(date,1)){
+  if(date===state.date&&state.slot==='evening')continue;
+  if(state.completed.includes(`${date}:slot:day`)||activities.some(activity=>activity.slot==='day'&&state.completed.includes(`${date}:${activity.id}`)))continue;
+  if(state.skipped.includes(`${date}:dungeon`))continue;
+  const lock=state.locks[`${date}:day`];if(lock&&lock!=='dungeon')continue;
+  if(evaluateActivity(dungeon,state,date).eligibility==='unavailable')continue;
+  dates.push(date);
+ }
+ // An explicitly locked dungeon visit takes precedence over the automatic slot.
+ // Completing the December dungeon early can advance the story and curtail
+ // remaining activities. Prefer a late slot while treating its consequences
+ // as conditional; do not push a December completion on the first open day.
+ const date=dates.find(day=>state.locks[`${day}:day`]==='dungeon')??(rescue.id==='December'?dates.find(day=>day>='2011-12-22')??dates[0]:dates[0]);
+ return date?{date,id:rescue.id,deadline:rescue.date}:undefined;
+}
 /** A past deadline is surfaced as a state discrepancy, not a claim of recovery or failure. */
 export function getRescueDeadlineWarnings(state:AdaptiveState){return rescueDeadlines.filter(d=>state.dungeons?.[d.id]==='active').map(d=>{
  const daysLeft=dayDiff(state.date,d.date);
- return {...d,daysLeft,message:daysLeft<0?`The recorded ${d.id} rescue deadline (${d.date}) has passed. Check the saved date and rescue status in game; recovery is not established.`:daysLeft===0?`The recorded ${d.id} rescue deadline is today (${d.date}). Confirm the deadline and complete the objective in game.`:`Recorded active ${d.id} rescue: ${daysLeft} day${daysLeft===1?'':'s'} until ${d.date}. Confirm the deadline and complete the objective in game.`}
+ const noSlot=daysLeft>=0&&nextActiveRescue(state)?.id===d.id&&!reserveActiveRescue(state)?' No unoccupied modeled day is available before this deadline; review your completed slots, exclusions and locks in game.':'';
+ return {...d,daysLeft,message:(daysLeft<0?`The recorded ${d.id} rescue deadline (${d.date}) has passed. Check the saved date and rescue status in game; recovery is not established.`:daysLeft===0?`The recorded ${d.id} rescue deadline is today (${d.date}). Confirm the deadline and complete the objective in game.`:`Recorded active ${d.id} rescue: ${daysLeft} day${daysLeft===1?'':'s'} until ${d.date}. Confirm the deadline and complete the objective in game.`)+noSlot}
  }).sort((a,b)=>a.date.localeCompare(b.date))}
 export type DeadlineEstimate={arcana:string;target:number;date:string;remainingRanks:number|null;daysLeft:number;warning:string;conditional:boolean};
 /** Deadline distance is arithmetic only. It does not count feasible meetings or establish a max run. */
@@ -85,6 +108,7 @@ export type OpportunityEstimate={arcana:string;currentRank:number|null;targetRan
  * Conditional dates assume every counted visit advances one rank.
  */
 export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]{
+ const rescue=reserveActiveRescue(state);
  return arcanas.map(arcana=>{
   const rank=state.ranks[arcana];const targetRank=arcana==='Jester'&&(rank===undefined||rank<6)?6:10;
   const through=arcana==='Aeon'?'2011-12-21':arcana==='Jester'&&targetRank===6?'2011-11-01':'2012-02-05';
@@ -98,6 +122,7 @@ export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]
   const options:string[]=[];
   for(let date=state.date;date<=through;date=addDate(date,1)){
    if(candidates.some(a=>{
+    if(rescue?.date===date&&a.slot==='day')return false;
     const confirmed=state.confirmations?.[`${date}:${a.id}`]==='available';
     if((!matchesUsualPattern(a,state,date)&&!confirmed)||(a.earliest&&date<a.earliest)||(date===state.date&&state.slot==='evening'&&a.slot==='day'))return false;
     if(state.confirmations?.[`${date}:${a.id}`]==='unavailable')return false;
@@ -116,7 +141,7 @@ export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]
   const remainingRanks=rank===undefined?null:Math.max(0,targetRank-rank);
   const needed=remainingRanks===null?null:remainingRanks+(remainingRanks>0&&state.readiness[arcana]==='not-ready'?1:0);
   const conditionalTargetDate=needed&&options.length>=needed?options[needed-1]:null;
-  const explanation='Typical weekdays, sourced Jester dates, recorded December Marie availability and player-confirmed dates only, through the displayed planning date. A link recorded as not ready includes at least one extra affinity visit; more may be needed. It otherwise assumes unlock and stat gates are met, each rank visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
+  const explanation='Typical weekdays, sourced Jester dates, recorded December Marie availability and player-confirmed dates only, through the displayed planning date. For a link marked not ready, this estimate assumes one extra same-link affinity visit; another activity may work, or more may be needed. One available day is tentatively reserved for an active rescue, assuming it takes one visit. It otherwise assumes unlock and stat gates are met, each rank visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
   return {...basic,typicalDays:options.length,candidateDates:options,conditionalTargetDate,status:rank===undefined?'unknown':needed!==null&&options.length<needed?'attention':'conditional',explanation};
  });
 }
@@ -144,6 +169,7 @@ export function evaluateActivity(activity:Activity,state:AdaptiveState,date:stri
 /** Deterministic multi-day priority draft, not a proof of rank feasibility. */
 export function generateSchedule(state:AdaptiveState,days=7,preferredVisits:Readonly<Record<string,string>>={}):PlannedSlot[]{
  const result:PlannedSlot[]=[];const lastChosen=new Map<string,number>();const proposedVisits=new Map<string,number>();let rescueReserved=false;
+ const rescueSlot=reserveActiveRescue(state);
  const estimates=new Map(estimateOpportunities(state).map(item=>[item.arcana,item]));
  for(let offset=0;offset<Math.min(Math.max(days,1),365);offset++){
   const date=addDate(state.date,offset);
@@ -155,7 +181,9 @@ export function generateSchedule(state:AdaptiveState,days=7,preferredVisits:Read
    const occupied=activities.find(a=>a.slot===slot&&state.completed.includes(`${date}:${a.id}`));
    if(occupied){result.push({date,slot,completed:true,alternatives:[],warning:`Recorded complete: ${occupied.title}. No replacement has been generated.`});continue}
    const evaluated=activities.filter(a=>a.slot===slot&&!state.completed.includes(`${date}:${a.id}`)&&!state.skipped.includes(`${date}:${a.id}`)).map(a=>evaluateActivity(a,state,date));
-   const possible=evaluated.filter(c=>c.eligibility!=='unavailable');
+   // Do not suggest an earlier dungeon outing than the reservation. In
+   // particular, early December completion can advance the calendar.
+   const possible=evaluated.filter(c=>c.eligibility!=='unavailable'&&!(c.activity.id==='dungeon'&&rescueSlot&&date<rescueSlot.date));
    const baseline=tasksForDate(date);
    possible.sort((a,b)=>{const score=(x:Candidate)=>{
     const activity=x.activity;const deadline=urgency(activity.arcana,date,state);const rescue=activity.id==='dungeon'&&!rescueReserved?nextActiveRescue(state,date):undefined;
@@ -172,7 +200,7 @@ export function generateSchedule(state:AdaptiveState,days=7,preferredVisits:Read
     const confirmed=state.confirmations?.[`${date}:${activity.id}`]==='available';
     return activity.priority+(preferredVisits[`${date}:${slot}`]===activity.id?35:0)-(activity.weekdays&&!matchesUsualPattern(activity,state,date)&&!confirmed?30:0)-(lastChosen.has(activity.id)?Math.max(0,20-(offset-lastChosen.get(activity.id)!)*5):0)+(activity.arcana&&state.readiness[activity.arcana]==='ready'&&visits===0?10:0)+(deadline?Math.max(0,45-dayDiff(date,deadline.date)):0)+(rescue?Math.max(0,150-dayDiff(date,rescue.date)*10):0)+(target?12:0)+(confirmed?35:0)+scarce-(remaining===0?80:0)
    };return score(b)-score(a)||a.activity.id.localeCompare(b.activity.id)});
-   const locked=state.locks[key];const selected=locked?evaluated.find(c=>c.activity.id===locked):possible[0];
+   const locked=state.locks[key];const selected=locked?evaluated.find(c=>c.activity.id===locked):rescueSlot?.date===date&&slot==='day'?possible.find(c=>c.activity.id==='dungeon'):possible[0];
    const warning=locked&&!selected?'Locked activity is not available in the current candidate catalog.':selected?.eligibility==='unavailable'?'Locked activity conflicts with recorded state.':undefined;
    // Keep a conflicting lock visible for correction, but do not treat it as a
    // proposed visit or a reserved dungeon slot in the remainder of the draft.

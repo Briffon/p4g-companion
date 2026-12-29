@@ -4,8 +4,33 @@ export type AffinityQuestAdvice={message:string;source:string};
 const pointsSource='https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/social-links-rank-up-events-base-values-and-responses';
 const foxSource='https://www.rpgsite.net/feature/9832-persona-4-golden-fox-quests-hermit-social-link-guide';
 const questSource='https://www.rpgsite.net/feature/9890-persona-4-golden-quests-guide-complete-quest-walkthroughs-and-rewards';
-const fortunesSource='https://megatenwiki.com/wiki/Social_Link';
+const fortunesSource='https://megatenwiki.com/wiki/Tatsuhime_Shrine';
+const marieSource='https://megatenwiki.com/wiki/Gameplay:Marie';
 const nonAffinity=new Set(['Fool','Star','Judgement','Hermit','Empress','Death']);
+
+/**
+ * Golden-specific reference values use hidden affinity points, not the number
+ * of musical notes. This deliberately small table is not a complete model.
+ * A known point threshold cannot prove that story and event gates are met.
+ */
+export type AffinityThreshold={arcana:string;targetRank:number;points:number;sources:readonly string[]};
+export const affinityThresholds:readonly AffinityThreshold[]=[
+ {arcana:'Lovers',targetRank:8,points:30,sources:[
+  'https://megatenwiki.com/wiki/Gameplay:Rise_Kujikawa',
+  'https://www.reddit.com/r/persona4golden/comments/1kyrr7t/persona_4_golden_100_guide/',
+ ]},
+];
+/**
+ * The caller must explicitly supply a measured current total to calculate a
+ * deficit. Missing totals remain unknown; note symbols are never converted.
+ */
+export function affinityThresholdReference(arcana:string,currentRank:number,currentPoints?:number){
+ if(!Number.isInteger(currentRank)||currentRank<0||currentRank>=10)return null;
+ const threshold=affinityThresholds.find(item=>item.arcana===arcana&&item.targetRank===currentRank+1);
+ if(!threshold)return null;
+ const known=typeof currentPoints==='number'&&Number.isInteger(currentPoints)&&currentPoints>=0;
+ return {...threshold,currentPoints:known?currentPoints:null,pointsRemaining:known?Math.max(0,threshold.points-currentPoints):null};
+}
 type QuestStatus='active'|'complete'|'conflict'|'unknown';
 function questStatus(quests:AffinityQuestState['quests'],number:number,title:string):QuestStatus{
  const found=Object.entries(quests??{}).filter(([name])=>{
@@ -19,11 +44,18 @@ function questStatus(quests:AffinityQuestState['quests'],number:number,title:str
 export function affinityQuestAdvice(arcana:string,state:AffinityQuestState):AffinityQuestAdvice[]{
  const advice:AffinityQuestAdvice[]=[];const rank=state.ranks[arcana];
  const usesAffinity=!nonAffinity.has(arcana)&&!(arcana==='Jester'&&rank!==undefined&&rank>=6);
+ const reference=rank===undefined?null:affinityThresholdReference(arcana,rank);
+ if(reference)advice.push({message:`Reference: ${arcana} rank ${reference.targetRank} is listed as requiring ${reference.points} hidden affinity points. Your current total is not recorded; dialogue notes are not exact points, and meeting the threshold alone does not confirm availability or other prerequisites.`,source:reference.sources[0]});
  if(usesAffinity&&rank!==undefined&&rank>0&&rank<10&&state.readiness[arcana]==='not-ready'){
   advice.push({message:'Recorded as not ready: an eligible non-rank visit can add affinity. Check availability in game and recheck the rank-up prompt afterward; the hidden total and required number of visits are unknown.',source:pointsSource});
-  if((state.ranks.Hermit??0)>=1)advice.push({message:'Fortune slips at Tatsuhime Shrine are another affinity option after unlocking them. Check that the shrine interaction is available and consider its time cost; the result does not guarantee readiness.',source:fortunesSource});
+  if((state.ranks.Hermit??0)>=1)advice.push({message:'Fortune slips at Tatsuhime Shrine are another affinity option after unlocking them. Confirm that you have spoken with the man at the shrine to unlock the fortune box. A draw costs ¥200 and uses a time slot; nighttime shrine access requires Courage 2. The random result does not guarantee readiness.',source:fortunesSource});
  }
  if(usesAffinity&&rank!==undefined&&rank>0&&rank<10&&state.inventoryKnown&&!state.personaArcana.includes(arcana))advice.push({message:`No ${arcana} Persona is recorded. A matching Arcana can increase affinity gains where applicable; bringing one does not itself guarantee a rank-up.`,source:pointsSource});
+ // Two special outings are required even if the point threshold has been met.
+ // The game-state model does not yet record whether either outing happened.
+ // https://arcanafuse.com/p4-golden/social-links/marie/
+ if(arcana==='Aeon'&&rank===5)advice.push({message:'Marie has a required special outing between ranks 5 and 6. Its completion is not recorded here; if you have not seen it, allow an additional afternoon and confirm it in game.',source:marieSource});
+ if(arcana==='Aeon'&&rank===9)advice.push({message:'Marie has a required special outing between ranks 9 and 10. Its completion is not recorded here; if you have not seen it, allow an additional afternoon and confirm it in game.',source:marieSource});
  if(arcana==='Hermit'&&rank===7){
   const q18=questStatus(state.quests,18,'Book Exchange');const q20=questStatus(state.quests,20,'Please Feed the Cat');const q13=questStatus(state.quests,13,"I Wish I Didn't Fear Cats");
   if([q18,q20,q13].includes('conflict'))advice.push({message:'Quest records conflict: the same quest is listed as both active and complete. Correct the recorded statuses before relying on this checklist.',source:questSource});

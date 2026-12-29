@@ -65,6 +65,12 @@ export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,da
  // https://gameriv.com/persona-4-golden-all-part-time-jobs/
  // https://www.dualshockers.com/persona-4-golden-get-part-time-job/
  if(activity.id==='eri'&&(state.stats?.Understanding===undefined||state.stats.Understanding<2))result.uncertain.push('Sources disagree whether the daycare job requires Understanding 2. Check the job board before relying on this visit.');
+ // Starting these job-based links takes a prior shift, whose completion is not
+ // currently recorded independently of the Social Link rank.
+ // https://www.megatenwiki.com/wiki/Gameplay:Eri_Minami
+ // https://www.siliconera.com/here-are-the-persona-4-golden-social-link-locations/
+ if(activity.id==='eri'&&state.ranks.Temperance===0)result.uncertain.push('Temperance begins on the second daycare shift; the prior shift is not recorded.');
+ if(activity.id==='sayoko'&&state.ranks.Devil===0)result.uncertain.push('Devil begins on the second hospital shift; the prior shift is not recorded.');
  // RPG Site and ArcanaFuse list Shu as unavailable in rain; other guides and
  // a recorded Golden walkthrough show tutoring on a rainy day. Keep it
  // conditional until the player confirms it rather than blocking either way.
@@ -121,7 +127,12 @@ export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,da
  // https://steamcommunity.com/sharedfiles/filedetails/?id=2156615735
  if(activity.id==='kanji'&&date==='2012-01-24')result.uncertain.push('Sources disagree whether this is a normal Social Link visit or a scooter outing. Confirm availability in game.');
  if(activity.id==='kanji'&&date==='2012-01-14'&&state.ranks.Emperor===6)result.uncertain.push('Sources disagree about the rank 7 story condition on this date. Verify the event in game.');
- if(today&&activity.id==='naoto'&&state.dungeons?.Naoto==='active')result.unavailable.push('Naoto’s rescue is recorded as active; complete it before relying on a meeting.');
+ const ownRescue:Record<string,string>={yukiko:'Yukiko',kanji:'Kanji',rise:'Rise',naoto:'Naoto'};
+ const rescue=ownRescue[activity.id];
+ if(rescue&&state.dungeons?.[rescue]==='active'){
+  const reason=`${rescue}’s rescue is recorded as active; their Social Link cannot be relied on until the rescue is completed and the story permits meetings.`;
+  if(today)result.unavailable.push(reason);else result.uncertain.push(`${reason} Recheck after the rescue.`);
+ }
  if(activity.slot==='day'&&schoolActivities.has(activity.id)&&datedExams.has(day))result.uncertain.push('An exam is listed today; school, club and character availability may differ.');
  const confirmation=state.confirmations?.[`${date}:${activity.id}`];
  if(confirmation==='unavailable')result.unavailable.push('You recorded this activity as unavailable on this date.');

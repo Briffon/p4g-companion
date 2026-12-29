@@ -1,8 +1,8 @@
 /** Optimistic rank-visit allocation; the input calendar is incomplete, so this is not a feasibility proof. */
-import {activities,estimateOpportunities,evaluateActivity,type AdaptiveState,type Activity,type Slot} from './adaptiveScheduler';
+import {activities,estimateOpportunities,evaluateActivity,reserveActiveRescue,type AdaptiveState,type Activity,type Slot} from './adaptiveScheduler';
 
 export type VisitAssignment={arcana:string;date:string;slot:Slot;activityId:string};
-export type VisitAllocation={assignments:VisitAssignment[];links:{arcana:string;needed:number;assigned:number;through:string}[];unmodeled:string[]};
+export type VisitAllocation={assignments:VisitAssignment[];links:{arcana:string;needed:number;assigned:number;through:string}[];unmodeled:string[];rescueReservation?:{date:string;id:string;deadline:string}};
 type Edge={to:number;rev:number;cap:number;original:number};
 const usual=(activity:Activity,state:AdaptiveState,date:string)=>{
  if(state.confirmations?.[`${date}:${activity.id}`]==='available')return true;
@@ -21,12 +21,14 @@ function allowed(activity:Activity,state:AdaptiveState,date:string){
  * Readiness, hidden affinity, unlocks, future weather, special events and story may change every edge. */
 export function allocateVisits(state:AdaptiveState):VisitAllocation{
  const estimates=estimateOpportunities(state);
+ const rescueReservation=reserveActiveRescue(state);
  const modeled=estimates.filter(x=>x.currentRank!==null&&x.currentRank<x.targetRank&&x.candidateDates).sort((a,b)=>a.through.localeCompare(b.through)||a.arcana.localeCompare(b.arcana));
  const needed=(item:typeof modeled[number])=>item.targetRank-item.currentRank!+(state.readiness[item.arcana]==='not-ready'?1:0);
  const unmodeled=estimates.filter(x=>x.currentRank===null||(x.currentRank<x.targetRank&&!x.candidateDates)).map(x=>x.arcana);
  // Nodes for a link/date prevent allocating two visits to the same link on the same day.
  const options:{arcana:string;date:string;slot:Slot;activityId:string}[]=[];
  for(const item of modeled)for(const date of item.candidateDates!)for(const slot of ['day','evening'] as const){
+  if(slot==='day'&&rescueReservation?.date===date)continue;
   const activity=activities.find(a=>a.arcana===item.arcana&&a.slot===slot&&allowed(a,state,date));
   if(activity)options.push({arcana:item.arcana,date,slot,activityId:activity.id});
  }
@@ -58,5 +60,5 @@ export function allocateVisits(state:AdaptiveState):VisitAllocation{
   const next=Array(graph.length).fill(0);const flow=(v:number,amount:number):number=>{if(v===sink)return amount;for(;next[v]<graph[v].length;next[v]++){const edge=graph[v][next[v]];if(edge.cap<=0||level[edge.to]!==level[v]+1)continue;const sent=flow(edge.to,Math.min(amount,edge.cap));if(sent){edge.cap-=sent;graph[edge.to][edge.rev].cap+=sent;return sent}}return 0};while(flow(source,Number.MAX_SAFE_INTEGER)>0){}
  }
  const assignments=[...fixed,...optionEdges.filter(x=>x.edge.original===1&&x.edge.cap===0).map(x=>x.option)].sort((a,b)=>a.date.localeCompare(b.date)||a.slot.localeCompare(b.slot)||a.arcana.localeCompare(b.arcana));
- return {assignments,links:modeled.map(item=>({arcana:item.arcana,needed:needed(item),assigned:assignments.filter(x=>x.arcana===item.arcana).length,through:item.through})),unmodeled};
+ return {assignments,links:modeled.map(item=>({arcana:item.arcana,needed:needed(item),assigned:assignments.filter(x=>x.arcana===item.arcana).length,through:item.through})),unmodeled,rescueReservation};
 }
