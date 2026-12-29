@@ -87,6 +87,11 @@ export function reserveActiveRescue(state:AdaptiveState):{date:string;id:string;
  const date=dates.find(day=>state.locks[`${day}:day`]==='dungeon')??(rescue.id==='December'?dates.find(day=>day>='2011-12-22')??dates[0]:dates[0]);
  return date?{date,id:rescue.id,deadline:rescue.date}:undefined;
 }
+/** Conditional on the draft's one-visit December completion assumption.
+ * If the dungeon is only explored, these days may remain playable. */
+function decemberCompletionSkip(rescue:{date:string;id:string}|undefined,date:string,slot:Slot){
+ return rescue?.id==='December'&&rescue.date<='2011-12-22'&&((date===rescue.date&&slot==='evening')||(date>rescue.date&&date<'2011-12-23'));
+}
 /** A past deadline is surfaced as a state discrepancy, not a claim of recovery or failure. */
 export function getRescueDeadlineWarnings(state:AdaptiveState){return rescueDeadlines.filter(d=>state.dungeons?.[d.id]==='active').map(d=>{
  const daysLeft=dayDiff(state.date,d.date);
@@ -117,12 +122,15 @@ export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]
   // The Jester link has sourced specific dates rather than a weekday pattern.
   // Later Jester progression is story-driven and remains uncounted.
   const countJester=arcana==='Jester'&&targetRank===6;
-  const candidates=activities.filter(a=>a.arcana===arcana&&(a.weekdays?.length||countJester));
+  // Household meetings use sourced date lists rather than weekly patterns.
+  // Their story, rescue and rank gates are still conditional: these are
+  // possible evenings, never verified rank-up opportunities.
+  const candidates=activities.filter(a=>a.arcana===arcana&&(a.weekdays?.length||countJester||a.id==='nanako'||a.id==='dojima'));
   if(!candidates.length||['Fool','Star','Judgement','Hermit','Empress'].includes(arcana)||(arcana==='Jester'&&!countJester))return {...basic,typicalDays:null,conditionalTargetDate:null,status:'unknown',explanation:'This link uses story, quest, special-date, or incompletely modeled availability; no opportunity count is reliable.'};
   const options:string[]=[];
   for(let date=state.date;date<=through;date=addDate(date,1)){
    if(candidates.some(a=>{
-    if(rescue?.date===date&&a.slot==='day')return false;
+    if((rescue?.date===date&&a.slot==='day')||decemberCompletionSkip(rescue,date,a.slot))return false;
     const confirmed=state.confirmations?.[`${date}:${a.id}`]==='available';
     if((!matchesUsualPattern(a,state,date)&&!confirmed)||(a.earliest&&date<a.earliest)||(date===state.date&&state.slot==='evening'&&a.slot==='day'))return false;
     if(state.confirmations?.[`${date}:${a.id}`]==='unavailable')return false;
@@ -141,13 +149,21 @@ export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]
   const remainingRanks=rank===undefined?null:Math.max(0,targetRank-rank);
   const needed=remainingRanks===null?null:remainingRanks+(remainingRanks>0&&state.readiness[arcana]==='not-ready'?1:0);
   const conditionalTargetDate=needed&&options.length>=needed?options[needed-1]:null;
-  const explanation='Typical weekdays, sourced Jester dates, recorded December Marie availability and player-confirmed dates only, through the displayed planning date. For a link marked not ready, this estimate assumes one extra same-link affinity visit; another activity may work, or more may be needed. One available day is tentatively reserved for an active rescue, assuming it takes one visit. It otherwise assumes unlock and stat gates are met, each rank visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
+  const explanation='Typical weekdays, sourced Jester and household dates, recorded December Marie availability and player-confirmed dates only, through the displayed planning date. For a link marked not ready, this estimate assumes one extra same-link affinity visit; another activity may work, or more may be needed. One available day is tentatively reserved for an active rescue, assuming it takes one visit; an early December completion also skips subsequent days through December 22. It otherwise assumes unlock and stat gates are met, each rank visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
   return {...basic,typicalDays:options.length,candidateDates:options,conditionalTargetDate,status:rank===undefined?'unknown':needed!==null&&options.length<needed?'attention':'conditional',explanation};
  });
 }
 export function evaluateActivity(activity:Activity,state:AdaptiveState,date:string):Candidate{
  const reasons:string[]=[];let unavailable=false;
  const structured=evaluateStructuredRules(activity,state,date);if(structured.unavailable.length)unavailable=true;reasons.push(...structured.unavailable,...structured.uncertain);
+ // The calendar continues into March for late-story activities, but ordinary
+ // Social Link hangouts end on February 5 on the eligible Golden routes.
+ // Later special scenes and dungeons are not ordinary rank-up visits.
+ // https://www.playstationtrophies.org/game/persona-4-golden-ps4/guide/
+ // https://www.neoseeker.com/p4golden/February
+ if(activity.arcana&&date>'2012-02-05'){
+  unavailable=true;reasons.push('The ordinary Social Link window ends by February 5 on the eligible Golden routes; later story scenes do not provide a normal rank-up visit.');
+ }
  if(activity.earliest&&date<activity.earliest){unavailable=true;reasons.push(`This activity cannot start before ${activity.earliest}; additional unlock conditions may apply.`)}
  if(state.unavailable.includes(`${date}:${activity.id}`)){unavailable=true;reasons.push('You recorded this activity as unavailable on this date.')}
  if(activity.arcana&&state.ranks[activity.arcana]===10){unavailable=true;reasons.push('This Social Link is already at rank 10.')}
@@ -180,6 +196,13 @@ export function generateSchedule(state:AdaptiveState,days=7,preferredVisits:Read
    if(state.completed.includes(`${date}:slot:${slot}`)){result.push({date,slot,completed:true,alternatives:[],warning:'A time-consuming daily checklist activity is recorded complete in this slot. No replacement has been generated.'});continue}
    const occupied=activities.find(a=>a.slot===slot&&state.completed.includes(`${date}:${a.id}`));
    if(occupied){result.push({date,slot,completed:true,alternatives:[],warning:`Recorded complete: ${occupied.title}. No replacement has been generated.`});continue}
+   // Completing the December dungeon advances the story to December 23.
+   // Treat skipped time as conditional: an exploratory visit may not finish it.
+   // https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/dungeons
+   // https://www.rpgsite.net/feature/9824-persona-4-golden-endings-guide-true-ending-requirements-how-to-get-the-canon-end
+   if(decemberCompletionSkip(rescueSlot,date,slot)){
+    result.push({date,slot,alternatives:[],locked:!!state.locks[key],warning:'If the reserved December dungeon visit completes the objective, the story skips this slot. The visit may be exploratory; confirm the actual outcome before relying on the remaining calendar.'});continue;
+   }
    const evaluated=activities.filter(a=>a.slot===slot&&!state.completed.includes(`${date}:${a.id}`)&&!state.skipped.includes(`${date}:${a.id}`)).map(a=>evaluateActivity(a,state,date));
    // Do not suggest an earlier dungeon outing than the reservation. In
    // particular, early December completion can advance the calendar.

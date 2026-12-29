@@ -470,7 +470,7 @@ export const provisionalEvents:Record<string,PlannerTask[]>={
     {
       "id": "baseline-event-46",
       "period": "Daytime",
-      "text": "Fox request: accept at the shrine and ask the man at the flood plain about his fear. If needed, complete the bookstore reader’s Quest 18 (Peach Seed), then Quest 20 (feed the cat fish and report back). Once the cat appears outside home, bring the man to it.",
+      "text": "Fox request: accept at the shrine and ask the man at the flood plain about his fear. If needed, complete the bookstore reader’s Quest 18 (Peach Seed), then Quest 20 (feed the cat fish and report back). Once the cat appears outside home, interact with it and check the quest prompt. Some guides require returning to the man on a later day before the fish handover.",
       "provisional": true,
       "character": "fox",
       "arcana": "Hermit"

@@ -19,6 +19,10 @@ export const affinityThresholds:readonly AffinityThreshold[]=[
   'https://megatenwiki.com/wiki/Gameplay:Rise_Kujikawa',
   'https://www.reddit.com/r/persona4golden/comments/1kyrr7t/persona_4_golden_100_guide/',
  ]},
+ // The guide's "Rank N" threshold describes points earned at N for N+1;
+ // the wiki table lists the destination rank. Keep only agreeing entries.
+ ...([[7,20],[8,25],[9,30],[10,30]] as const).map(([targetRank,points])=>({arcana:'Emperor',targetRank,points,sources:['https://megatenwiki.com/wiki/Gameplay:Kanji_Tatsumi',pointsSource]})),
+ ...([[8,25],[9,30]] as const).map(([targetRank,points])=>({arcana:'Chariot',targetRank,points,sources:['https://megatenwiki.com/wiki/Gameplay:Chie_Satonaka',pointsSource]})),
 ];
 /**
  * The caller must explicitly supply a measured current total to calculate a
@@ -30,6 +34,27 @@ export function affinityThresholdReference(arcana:string,currentRank:number,curr
  if(!threshold)return null;
  const known=typeof currentPoints==='number'&&Number.isInteger(currentPoints)&&currentPoints>=0;
  return {...threshold,currentPoints:known?currentPoints:null,pointsRemaining:known?Math.max(0,threshold.points-currentPoints):null};
+}
+
+/**
+ * Calculate only from explicitly verified hidden-point values. On a rank-up,
+ * the old balance resets before responses contribute to the next rank.
+ * Unknown bonuses, responses or current balance yield null instead of guessing.
+ * No other multipliers are modeled: sources differ on how bonuses stack.
+ * https://megatenwiki.com/wiki/Social_Link
+ * https://gamefaqs.gamespot.com/xbox-series-x/370653-persona-4-golden/faqs/81937/social-links-rank-up-events-base-values-and-responses
+ */
+export function affinityAfterEvent(input:{currentPoints?:number;rankUp:boolean;baseGains:readonly (number|undefined)[];matchingPersona?:boolean;otherBonuses:'none'|'unknown'}):number|null{
+ if(input.otherBonuses!=='none'||input.matchingPersona===undefined||!input.baseGains.every(n=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0))return null;
+ // The sources establish rounding after a multiplier, but do not establish
+ // whether multiple response gains are rounded individually or as a group.
+ if(input.matchingPersona&&input.baseGains.length>1)return null;
+ const current=input.rankUp?0:input.currentPoints;
+ if(current===undefined||!Number.isSafeInteger(current)||current<0)return null;
+ // One known gain with a matching Arcana multiplier is rounded down. No
+ // affinity gain is inferred from musical note icons.
+ const points=(input.baseGains as number[]).reduce((total,n)=>total+(input.matchingPersona?Math.floor(n*151/100):n),current);
+ return Number.isSafeInteger(points)?points:null;
 }
 type QuestStatus='active'|'complete'|'conflict'|'unknown';
 function questStatus(quests:AffinityQuestState['quests'],number:number,title:string):QuestStatus{
