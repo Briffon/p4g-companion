@@ -22,6 +22,7 @@ function allowed(activity:Activity,state:AdaptiveState,date:string){
 export function allocateVisits(state:AdaptiveState):VisitAllocation{
  const estimates=estimateOpportunities(state);
  const modeled=estimates.filter(x=>x.currentRank!==null&&x.currentRank<x.targetRank&&x.candidateDates).sort((a,b)=>a.through.localeCompare(b.through)||a.arcana.localeCompare(b.arcana));
+ const needed=(item:typeof modeled[number])=>item.targetRank-item.currentRank!+(state.readiness[item.arcana]==='not-ready'?1:0);
  const unmodeled=estimates.filter(x=>x.currentRank===null||(x.currentRank<x.targetRank&&!x.candidateDates)).map(x=>x.arcana);
  // Nodes for a link/date prevent allocating two visits to the same link on the same day.
  const options:{arcana:string;date:string;slot:Slot;activityId:string}[]=[];
@@ -29,22 +30,33 @@ export function allocateVisits(state:AdaptiveState):VisitAllocation{
   const activity=activities.find(a=>a.arcana===item.arcana&&a.slot===slot&&allowed(a,state,date));
   if(activity)options.push({arcana:item.arcana,date,slot,activityId:activity.id});
  }
- const byLinkDate=[...new Set(options.map(x=>`${x.arcana}|${x.date}`))];
- const bySlot=[...new Set(options.map(x=>`${x.date}|${x.slot}`))];
+ // Reserve valid user locks before allocating the remaining visits. Otherwise
+ // an earlier automatic assignment can consume a link's last needed visit,
+ // while the generated schedule still honors a later lock for the same link.
+ const fixed:VisitAssignment[]=[];
+ for(const option of options){
+  const item=modeled.find(x=>x.arcana===option.arcana)!;
+  if(state.locks[`${option.date}:${option.slot}`]===option.activityId&&
+    fixed.filter(x=>x.arcana===option.arcana).length<needed(item)&&
+    !fixed.some(x=>(x.date===option.date&&x.slot===option.slot)||(x.date===option.date&&x.arcana===option.arcana)))fixed.push(option);
+ }
+ const remainingOptions=options.filter(x=>!fixed.some(f=>(f.date===x.date&&f.slot===x.slot)||(f.date===x.date&&f.arcana===x.arcana)));
+ const byLinkDate=[...new Set(remainingOptions.map(x=>`${x.arcana}|${x.date}`))];
+ const bySlot=[...new Set(remainingOptions.map(x=>`${x.date}|${x.slot}`))];
  const source=0,linkOffset=1,linkDateOffset=linkOffset+modeled.length,slotOffset=linkDateOffset+byLinkDate.length,sink=slotOffset+bySlot.length;
  const graph:Edge[][]=Array.from({length:sink+1},()=>[]);
  const add=(from:number,to:number,cap:number)=>{const a:Edge={to,rev:graph[to].length,cap,original:cap};const b:Edge={to:from,rev:graph[from].length,cap:0,original:0};graph[from].push(a);graph[to].push(b);return a};
  const linkNodes=new Map(modeled.map((x,i)=>[x.arcana,linkOffset+i]));
  const dateNodes=new Map(byLinkDate.map((x,i)=>[x,linkDateOffset+i]));
  const slotNodes=new Map(bySlot.map((x,i)=>[x,slotOffset+i]));
- for(const item of modeled)add(source,linkNodes.get(item.arcana)!,Math.max(0,item.targetRank-item.currentRank!));
+ for(const item of modeled)add(source,linkNodes.get(item.arcana)!,Math.max(0,needed(item)-fixed.filter(x=>x.arcana===item.arcana).length));
  for(const key of byLinkDate){const [arcana]=key.split('|');add(linkNodes.get(arcana)!,dateNodes.get(key)!,1)}
  for(const key of bySlot)add(slotNodes.get(key)!,sink,1);
- const optionEdges=options.map(option=>({option,edge:add(dateNodes.get(`${option.arcana}|${option.date}`)!,slotNodes.get(`${option.date}|${option.slot}`)!,1)}));
+ const optionEdges=remainingOptions.map(option=>({option,edge:add(dateNodes.get(`${option.arcana}|${option.date}`)!,slotNodes.get(`${option.date}|${option.slot}`)!,1)}));
  // Dinic's algorithm maximizes the number of modeled visits without duplicating slots.
  for(;;){const level=Array(graph.length).fill(-1);level[source]=0;const queue=[source];for(let i=0;i<queue.length;i++)for(const e of graph[queue[i]])if(e.cap>0&&level[e.to]<0){level[e.to]=level[queue[i]]+1;queue.push(e.to)}if(level[sink]<0)break;
   const next=Array(graph.length).fill(0);const flow=(v:number,amount:number):number=>{if(v===sink)return amount;for(;next[v]<graph[v].length;next[v]++){const edge=graph[v][next[v]];if(edge.cap<=0||level[edge.to]!==level[v]+1)continue;const sent=flow(edge.to,Math.min(amount,edge.cap));if(sent){edge.cap-=sent;graph[edge.to][edge.rev].cap+=sent;return sent}}return 0};while(flow(source,Number.MAX_SAFE_INTEGER)>0){}
  }
- const assignments=optionEdges.filter(x=>x.edge.original===1&&x.edge.cap===0).map(x=>x.option).sort((a,b)=>a.date.localeCompare(b.date)||a.slot.localeCompare(b.slot)||a.arcana.localeCompare(b.arcana));
- return {assignments,links:modeled.map(item=>({arcana:item.arcana,needed:item.targetRank-item.currentRank!,assigned:assignments.filter(x=>x.arcana===item.arcana).length,through:item.through})),unmodeled};
+ const assignments=[...fixed,...optionEdges.filter(x=>x.edge.original===1&&x.edge.cap===0).map(x=>x.option)].sort((a,b)=>a.date.localeCompare(b.date)||a.slot.localeCompare(b.slot)||a.arcana.localeCompare(b.arcana));
+ return {assignments,links:modeled.map(item=>({arcana:item.arcana,needed:needed(item),assigned:assignments.filter(x=>x.arcana===item.arcana).length,through:item.through})),unmodeled};
 }

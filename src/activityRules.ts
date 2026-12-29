@@ -53,7 +53,11 @@ export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,da
   if(current===undefined)result.uncertain.push(`${label} rank is not recorded; rank ${minimum} is needed to start this Social Link.`);
   else if(current<minimum){const reason=`${label} rank ${minimum} is needed to start this Social Link; recorded rank is ${current}.`;if(today)result.unavailable.push(reason);else result.uncertain.push(`${reason} The requirement may be met by this future date.`)}
  };
- if(activity.id==='ai'&&state.ranks.Moon===0)startGate('Strength',state.ranks.Strength,4);
+ // Ai first appears through Strength rank 4, but actually starting Moon also
+ // requires Courage 3 to accept her invitation to skip class.
+ // https://www.rpgsite.net/feature/9834-persona-4-golden-ai-ebihara-moon-social-link-choices-unlock-guide
+ // https://www.siliconera.com/here-are-the-persona-4-golden-social-link-locations/
+ if(activity.id==='ai'&&state.ranks.Moon===0){startGate('Strength',state.ranks.Strength,4);startGate('Courage',state.stats?.Courage,3)}
  if(activity.id==='naoki'&&state.ranks['Hanged Man']===0)startGate('Understanding',state.stats?.Understanding,3);
  if(activity.id==='hisano'&&state.ranks.Death===0)startGate('Devil',state.ranks.Devil,4);
  if(activity.id==='naoto'&&state.ranks.Fortune===0){startGate('Knowledge',state.stats?.Knowledge,5);startGate('Courage',state.stats?.Courage,5)}
@@ -109,6 +113,7 @@ export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,da
  }
  // https://clutchpoints.com/gaming/naoki-konishi-hanged-man-social-link-guide
  if(activity.id==='naoki'&&date<'2011-06-08')result.unavailable.push('Naoki’s Social Link initiation is not available before the early-June school introductions.');
+ if(activity.id==='naoki'&&state.ranks['Hanged Man']===0&&date>='2011-06-08')result.uncertain.push('Starting Hanged Man also requires several introductory conversations with Naoki on separate days; their completion is not recorded.');
  // https://gamefaqs.gamespot.com/vita/641695-persona-4-golden/faqs/76145/social-links
  if(['yosuke','chie','yukiko','kanji','rise','naoto'].includes(activity.id)&&Object.values(state.dungeons??{}).includes('active'))result.uncertain.push('A rescue is recorded as active. Investigation Team availability may be restricted until it is completed; check in game.');
  // Baseline and detailed schedules disagree on these Golden-specific Kanji events.

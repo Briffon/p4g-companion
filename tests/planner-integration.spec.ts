@@ -101,3 +101,11 @@ test('full-playthrough draft can browse a later month without changing the saved
  await expect(page.getByText('2012-02-01 / day',{exact:true})).toBeVisible();await expect(page.getByText('Starting date:',{exact:false})).toContainText('2011-05-16');
  await page.getByText('Deadline estimates and uncertainty').click();await expect(page.getByText(/Dates are reminders, not proof/)).toBeVisible();
 });
+
+test('alternative suggestions show locations and can be selected without changing recorded ranks',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:[],notes:{},date:'2011-05-16',ranks:{Chariot:2,Magician:2},game:{weather:'clear'}})));
+ await page.setViewportSize({width:344,height:882});await page.goto('/');await page.getByRole('button',{name:'Open run planner'}).click();await page.getByText('Generate a conditional seven-day draft').click();
+ const card=page.locator('article.choice').filter({has:page.getByText('2011-05-16 / day',{exact:true})});await card.getByText(/Other conditional options/).click();
+ const alternative=card.locator('details .choice').first();await expect(alternative.locator('p').first()).not.toBeEmpty();const title=await alternative.locator('strong').innerText();await alternative.getByRole('button',{name:'Choose this option'}).click();
+ await expect(card).toContainText(title);await expect(card.getByLabel('Preferred activity 2011-05-16:day')).not.toHaveValue('');await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('p4g.v1.progress')||'{}').ranks.Chariot)).toBe(2);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+});

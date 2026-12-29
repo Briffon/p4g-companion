@@ -110,9 +110,13 @@ export function estimateOpportunities(state:AdaptiveState):OpportunityEstimate[]
     return !(date===state.date&&state.weather==='rain'&&a.noRain);
    }))options.push(date);
   }
-  const needed=rank===undefined?null:Math.max(0,targetRank-rank);
+  // A recorded non-ready link cannot advance on the very next visit. Allow
+  // at least one additional meeting for affinity, without assuming that one
+  // meeting will actually make it ready.
+  const remainingRanks=rank===undefined?null:Math.max(0,targetRank-rank);
+  const needed=remainingRanks===null?null:remainingRanks+(remainingRanks>0&&state.readiness[arcana]==='not-ready'?1:0);
   const conditionalTargetDate=needed&&options.length>=needed?options[needed-1]:null;
-  const explanation='Typical weekdays, sourced Jester dates, recorded December Marie availability and player-confirmed dates only, through the displayed planning date. It assumes unlock and stat gates are met, every visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
+  const explanation='Typical weekdays, sourced Jester dates, recorded December Marie availability and player-confirmed dates only, through the displayed planning date. A link recorded as not ready includes at least one extra affinity visit; more may be needed. It otherwise assumes unlock and stat gates are met, each rank visit advances a rank, and no other link competes for the same slot. Weather, affinity, story events, exams, special dates and other restrictions may change or remove visits; this is not a feasibility proof.';
   return {...basic,typicalDays:options.length,candidateDates:options,conditionalTargetDate,status:rank===undefined?'unknown':needed!==null&&options.length<needed?'attention':'conditional',explanation};
  });
 }

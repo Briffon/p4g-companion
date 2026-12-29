@@ -48,6 +48,17 @@ test('known unlock gates block today but never assume that future stats stay unc
  expect(rule('naoto','day','2011-05-23',early).uncertain.join(' ')).toContain('future date');
  expect(rule('naoto','day',early.date,{...early,ranks:{Fortune:1}}).unavailable).toEqual([]);
 });
+test('Ai requires Courage to begin and Naoki requires introductory conversations',()=>{
+ const start={...base,ranks:{Moon:0,Strength:4,'Hanged Man':0},stats:{Courage:2,Understanding:3}};
+ expect(rule('ai','day',start.date,start).unavailable.join(' ')).toContain('Courage rank 3');
+ const future=rule('ai','day','2011-05-23',start);
+ expect(future.unavailable.join(' ')).not.toContain('Courage');
+ expect(future.uncertain.join(' ')).toContain('Courage rank 3');
+ expect(rule('ai','day',start.date,{...start,stats:{...start.stats,Courage:3}}).unavailable).toEqual([]);
+ expect(rule('ai','day',start.date,{...start,ranks:{...start.ranks,Moon:1}}).unavailable.join(' ')).not.toContain('Courage');
+ expect(rule('naoki','day','2011-06-08',start).uncertain.join(' ')).toContain('introductory conversations');
+ expect(rule('naoki','day','2011-06-08',{...start,ranks:{'Hanged Man':1}}).uncertain.join(' ')).not.toContain('introductory conversations');
+});
 test('recorded availability is date-specific and never overrides sourced conflicts',()=>{
  const yes={...base,confirmations:{'2011-05-20:adachi-day':'available' as const}};
  const ok=rule('adachi-day','day','2011-05-20',yes);expect(ok.playerConfirmed).toBe(true);expect(ok.uncertain.join(' ')).toContain('Rank-up readiness');
