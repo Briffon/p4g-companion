@@ -206,7 +206,8 @@ export function generateSchedule(state:AdaptiveState,days=7,preferredVisits:Read
    const evaluated=activities.filter(a=>a.slot===slot&&!state.completed.includes(`${date}:${a.id}`)&&!state.skipped.includes(`${date}:${a.id}`)).map(a=>evaluateActivity(a,state,date));
    // Do not suggest an earlier dungeon outing than the reservation. In
    // particular, early December completion can advance the calendar.
-   const possible=evaluated.filter(c=>c.eligibility!=='unavailable'&&!(c.activity.id==='dungeon'&&rescueSlot&&date<rescueSlot.date));
+   const chosenToday=new Set(result.filter(item=>item.date===date&&!item.completed&&item.recommendation?.eligibility!=='unavailable').map(item=>item.recommendation?.activity.arcana).filter((arcana):arcana is string=>!!arcana));
+   const possible=evaluated.filter(c=>c.eligibility!=='unavailable'&&!(c.activity.arcana&&chosenToday.has(c.activity.arcana))&&!(c.activity.id==='dungeon'&&rescueSlot&&date<rescueSlot.date));
    const baseline=tasksForDate(date);
    possible.sort((a,b)=>{const score=(x:Candidate)=>{
     const activity=x.activity;const deadline=urgency(activity.arcana,date,state);const rescue=activity.id==='dungeon'&&!rescueReserved?nextActiveRescue(state,date):undefined;
@@ -223,11 +224,20 @@ export function generateSchedule(state:AdaptiveState,days=7,preferredVisits:Read
     const confirmed=state.confirmations?.[`${date}:${activity.id}`]==='available';
     return activity.priority+(preferredVisits[`${date}:${slot}`]===activity.id?35:0)-(activity.weekdays&&!matchesUsualPattern(activity,state,date)&&!confirmed?30:0)-(lastChosen.has(activity.id)?Math.max(0,20-(offset-lastChosen.get(activity.id)!)*5):0)+(activity.arcana&&state.readiness[activity.arcana]==='ready'&&visits===0?10:0)+(deadline?Math.max(0,45-dayDiff(date,deadline.date)):0)+(rescue?Math.max(0,150-dayDiff(date,rescue.date)*10):0)+(target?12:0)+(confirmed?35:0)+scarce-(remaining===0?80:0)
    };return score(b)-score(a)||a.activity.id.localeCompare(b.activity.id)});
-   const locked=state.locks[key];const selected=locked?evaluated.find(c=>c.activity.id===locked):rescueSlot?.date===date&&slot==='day'?possible.find(c=>c.activity.id==='dungeon'):possible[0];
-   const warning=locked&&!selected?'Locked activity is not available in the current candidate catalog.':selected?.eligibility==='unavailable'?'Locked activity conflicts with recorded state.':undefined;
+   const locked=state.locks[key];const preferred=preferredVisits[key];
+   const selected=locked?evaluated.find(c=>c.activity.id===locked):rescueSlot?.date===date&&slot==='day'?possible.find(c=>c.activity.id==='dungeon'):(possible.find(c=>c.activity.id===preferred)??possible[0]);
+   const sameDayConflict=!!(locked&&selected?.activity.arcana&&chosenToday.has(selected.activity.arcana));
+   const warning=locked&&!selected?'Locked activity is not available in the current candidate catalog.':selected?.eligibility==='unavailable'?'Locked activity conflicts with recorded state.':sameDayConflict?'Another visit to this Social Link is already proposed today. Check the locked activities in game.':undefined;
    // Keep a conflicting lock visible for correction, but do not treat it as a
    // proposed visit or a reserved dungeon slot in the remainder of the draft.
-   if(selected&&selected.eligibility!=='unavailable'){lastChosen.set(selected.activity.id,offset);if(selected.activity.arcana){const prior=proposedVisits.get(selected.activity.arcana)??0;if(prior)selected.reasons.push(`This draft already proposes ${prior} earlier visit${prior===1?'':'s'} to this link. Their outcomes and later rank-up readiness are unverified.`);proposedVisits.set(selected.activity.arcana,prior+1)}if(selected.activity.id==='dungeon'&&nextActiveRescue(state,date)){if(rescueReserved)selected.reasons.push('An earlier dungeon slot was already proposed; actual completion remains unconfirmed.');else {rescueReserved=true;selected.reasons.push('One slot is reserved for this active rescue in the draft; record completion after playing.')}}}
+   if(selected&&selected.eligibility!=='unavailable'&&!sameDayConflict){lastChosen.set(selected.activity.id,offset);if(selected.activity.arcana){const prior=proposedVisits.get(selected.activity.arcana)??0;if(prior)selected.reasons.push(`This draft already proposes ${prior} earlier visit${prior===1?'':'s'} to this link. Their outcomes and later rank-up readiness are unverified.`);proposedVisits.set(selected.activity.arcana,prior+1);if(preferred===selected.activity.id&&!locked)selected.reasons.push('A coordinated visit was allocated here to avoid competing modeled Social Link slots. Confirm this opportunity and rank-up readiness in game.')}if(selected.activity.id==='dungeon'&&nextActiveRescue(state,date)){if(rescueReserved)selected.reasons.push('An earlier dungeon slot was already proposed; actual completion remains unconfirmed.');else {rescueReserved=true;selected.reasons.push('One slot is reserved for this active rescue in the draft; record completion after playing.')}}}
+   if(selected?.activity.arcana&&!warning){
+    const estimate=estimates.get(selected.activity.arcana),rank=state.ranks[selected.activity.arcana];
+    if(estimate&&rank!==undefined&&estimate.typicalDays!==null){
+     const remaining=Math.max(0,estimate.targetRank-rank);
+     selected.reasons.push(`Planning context: ${remaining} rank${remaining===1?'':'s'} remain to the modeled ${selected.activity.arcana} target, with ${estimate.typicalDays} possible dates in the current estimate. Dates and rank-up results need in-game confirmation.`);
+    }
+   }
    result.push({date,slot,recommendation:selected,alternatives:possible.filter(c=>c.activity.id!==selected?.activity.id).slice(0,3),locked:!!locked,warning});
   }
  }

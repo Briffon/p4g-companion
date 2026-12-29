@@ -22,8 +22,12 @@ function allowed(activity:Activity,state:AdaptiveState,date:string){
 export function allocateVisits(state:AdaptiveState):VisitAllocation{
  const estimates=estimateOpportunities(state);
  const rescueReservation=reserveActiveRescue(state);
- const modeled=estimates.filter(x=>x.currentRank!==null&&x.currentRank<x.targetRank&&x.candidateDates).sort((a,b)=>a.through.localeCompare(b.through)||a.arcana.localeCompare(b.arcana));
+ const modeled=estimates.filter(x=>x.currentRank!==null&&x.currentRank<x.targetRank&&x.candidateDates);
  const needed=(item:typeof modeled[number])=>item.targetRank-item.currentRank!+(state.readiness[item.arcana]==='not-ready'?1:0);
+ // Earlier modeled deadlines take precedence. Among competing links with the
+ // same deadline, give the link with fewer spare candidate days first access
+ // to shared slots. These candidate days are conditional, not proven meetings.
+ modeled.sort((a,b)=>a.through.localeCompare(b.through)||((a.candidateDates!.length-needed(a))-(b.candidateDates!.length-needed(b)))||a.arcana.localeCompare(b.arcana));
  const unmodeled=estimates.filter(x=>x.currentRank===null||(x.currentRank<x.targetRank&&!x.candidateDates)).map(x=>x.arcana);
  // Nodes for a link/date prevent allocating two visits to the same link on the same day.
  const options:{arcana:string;date:string;slot:Slot;activityId:string}[]=[];

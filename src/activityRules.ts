@@ -1,4 +1,5 @@
 import {answers} from './answers';
+import {conditionalBranchAdvice} from './conditionalBranches';
 
 /** Confirmed exclusions are separated from facts that still need an in-game check. */
 export type RuleActivity={id:string;slot:'day'|'evening'};
@@ -134,6 +135,7 @@ export function evaluateStructuredRules(activity:RuleActivity,state:RuleState,da
   if(today)result.unavailable.push(reason);else result.uncertain.push(`${reason} Recheck after the rescue.`);
  }
  if(activity.slot==='day'&&schoolActivities.has(activity.id)&&datedExams.has(day))result.uncertain.push('An exam is listed today; school, club and character availability may differ.');
+ result.uncertain.push(...conditionalBranchAdvice(activity,state,date));
  const confirmation=state.confirmations?.[`${date}:${activity.id}`];
  if(confirmation==='unavailable')result.unavailable.push('You recorded this activity as unavailable on this date.');
  if(confirmation==='available'){
