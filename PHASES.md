@@ -32,6 +32,7 @@
 - Practical planning: coordinated optimistic, illustrative expected, and conservative what-if scenarios and conditional Kanji/Fox branches use recorded facts. Whole-calendar synthetic software simulations pass under artificial outcomes; full-game max feasibility and real-device cloud transfer remain unverified.
 - Usability continuation: year-free in-game date entry and display, Arcana-ordered progress editing, explicit local/cloud save feedback, a default conditional daily itinerary, and optional guide spoiler protection. Existing game dates are normalized to the game calendar without changing other progress. Scheduler and route accuracy remain conditional and Phase 4 remains in progress.
 
-## Phase 5 — Complete UI/UX Overhaul (in progress)
+## Phase 5 — Complete UI/UX Overhaul (complete)
 - Redesigned dashboard, character portraits and profiles, visual Social Link progress, stat radar, personalized planner and conditional assessment, quick editing, and responsive Fold layouts.
 - Phase 4's scheduler and synchronization limitations remain open. A max run is not proven, and live cross-device transfer still needs verification.
+- Source commit 6e48698 was deployed to GitHub Pages from static release commit 49fcddf. The production build, data and planner audits, and 291 regression tests passed. Browser layouts were reviewed at 344, 700 and 1440 px; an isolated live HTTPS check verified the dashboard, saved state, portraits and offline reload at 344 px. Physical Fold 7 installation and the Phase 4 live-account sync remain unverified.
