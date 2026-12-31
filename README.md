@@ -1,6 +1,6 @@
 # The Inaba Companion
 
-An unofficial Persona 4 Golden companion. Phases 2 and 3 are complete, and Phase 4 work is in progress. The adaptive planner is conditional and its max Social Link route is not verified; some schedule and deadline data remain incomplete. Classroom and exam entries cover the documented baseline. See [DATA_COVERAGE.md](DATA_COVERAGE.md) before relying on the guide. Character portraits are original typographic placeholders.
+An unofficial Persona 4 Golden companion. Phases 2 and 3 are complete, Phase 4 is paused and unfinished, and Phase 5 redesigns the experience around the player's journey. The adaptive planner is conditional and its max Social Link route is not verified; some schedule and deadline data remain incomplete. Classroom and exam entries cover the documented baseline. See [DATA_COVERAGE.md](DATA_COVERAGE.md) before relying on the guide. Character portraits were supplied by the player with permission to publish.
 
 Public release: [The Inaba Companion](https://briffon.github.io/p4g-companion/).
 

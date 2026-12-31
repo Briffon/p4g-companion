@@ -1,0 +1,11 @@
+import {useMemo} from 'react';
+import {projectRanks} from './rankProjections';
+import {useDashboardInsights} from './dashboardInsights';
+import type {Progress} from './data';
+export function PlannerOverview({progress}:{progress:Progress}){
+ const insight=useDashboardInsights(progress);const projection=useMemo(()=>insight?projectRanks(insight.state):null,[insight]);
+ if(!insight||!projection)return <section className="planner-overview"><span className="dash-label">YOUR RUN</span><h2>Insufficient information</h2><p>Set your game date in My Progress to see a personalized assessment.</p></section>;
+ const ranked=projection.links.filter(x=>x.currentRank!==null);const risks=projection.links.filter(x=>x.status==='attention');const ranks=ranked.reduce((n,x)=>n+(x.remainingRanks??0),0);const known=insight.opportunities.filter(x=>x.typicalDays!==null);const opportunities=known.reduce((n,x)=>n+(x.typicalDays??0),0);
+ return <section className="planner-overview" aria-label="Personalized run assessment"><div className="planner-overview-top"><div><span className="dash-label">PERSONALIZED ASSESSMENT</span><h2>{risks.length?'At risk':'Insufficient information'}</h2></div><span className="estimate-pill">CONDITIONAL</span></div><div className="overview-metrics"><div><b>{ranks}</b><span>recorded ranks left</span></div><div><b>{opportunities}</b><span>possible visits*</span></div><div><b>{risks.length}</b><span>links at risk</span></div></div><p>{risks.length?`Prioritize ${risks.slice(0,4).map(x=>x.arcana).join(', ')}; check their availability in game.`:'Record ranks and readiness to identify priorities.'}</p><details><summary>Optimistic, expected and conservative scenarios</summary><p className="muted">Each scenario uses illustrative visit assumptions. Hidden affinity, story, weather, and competing activities can change the result; none guarantees a max run.</p>{(['optimistic','expected','conservative'] as const).map(tier=><p key={tier}><b>{tier[0].toUpperCase()+tier.slice(1)}:</b> {projection.links.filter(x=>x.scenarios[tier]?.completionDate).length} modeled targets have a conditional date. Review each link in My Progress.</p>)}<small>*Counts combine modeled dates for individual links, so the same date can occur for multiple links. They are not free time slots or guaranteed rank-ups.</small></details></section>
+}
+

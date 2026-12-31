@@ -1,0 +1,29 @@
+import {ArrowRight,Cloud,Compass,ShieldCheck,Sparkles} from 'lucide-react';
+import {arcanas,statNames,type Progress} from './data';
+import {formatGameDate} from './gameDate';
+import {useDashboardInsights} from './dashboardInsights';
+import type {useCloudSync} from './CloudSettings';
+
+type CloudState=ReturnType<typeof useCloudSync>;
+export function StatRadar({progress}:{progress:Progress}){
+ const cx=110,cy=102,r=68;const angle=(i:number)=>Math.PI*2*i/5-Math.PI/2;
+ const point=(i:number,v:number)=>`${cx+Math.cos(angle(i))*r*v},${cy+Math.sin(angle(i))*r*v}`;
+ return <div className="radar-wrap"><svg className="radar" viewBox="0 0 220 210" role="img" aria-label="Social stat radar chart, based on recorded levels">
+ {[.2,.4,.6,.8,1].map(scale=><polygon key={scale} points={statNames.map((_,i)=>point(i,scale)).join(' ')} className="radar-ring"/>)}
+ {statNames.map((name,i)=><line key={name} x1={cx} y1={cy} x2={cx+Math.cos(angle(i))*r} y2={cy+Math.sin(angle(i))*r} className="radar-axis"/>)}
+ <polygon points={statNames.map((name,i)=>point(i,(progress.stats?.[name]??0)/5)).join(' ')} className="radar-value"/>
+ {statNames.map((name,i)=><circle key={name} cx={cx+Math.cos(angle(i))*r*(progress.stats?.[name]??0)/5} cy={cy+Math.sin(angle(i))*r*(progress.stats?.[name]??0)/5} r="3" className="radar-dot"/>)}
+ </svg><div className="radar-legend">{statNames.map(name=><div key={name}><span>{name}</span><b>{progress.stats?.[name]??'—'}<small>/5</small></b></div>)}</div></div>
+}
+export function Dashboard({progress,cloud,openPlanner,openLinks,openProgress}:{progress:Progress;cloud:CloudState;openPlanner:()=>void;openLinks:()=>void;openProgress:()=>void}){
+ const insight=useDashboardInsights(progress); const maxed=arcanas.filter(a=>progress.ranks?.[a]===10).length;const recorded=arcanas.filter(a=>progress.ranks?.[a]!==undefined);const earned=recorded.reduce((sum,a)=>sum+(progress.ranks?.[a]??0),0); const percent=Math.round(earned/(arcanas.length*10)*100);const risk=insight?.opportunities.filter(x=>x.status==='attention')??[];
+ const activeDungeon=Object.entries(progress.game?.dungeons??{}).filter(([,status])=>status==='active').map(([name])=>name).join(', ');
+ const weather=progress.game?.weather==='rain'?'Rain':progress.game?.weather==='clear'?'Not raining':'Not recorded';
+ return <section className="dashboard" aria-label="Player dashboard"><div className="dashboard-head"><div><span className="section-kicker">YOUR JOURNEY / INABA</span><h1>Welcome back<span className="yellow">.</span></h1><p>Your playthrough, at a glance.</p></div><div className="dashboard-cloud"><Cloud size={17}/><span>{cloud.status}{cloud.lastSave&&<small>Last sync {new Date(cloud.lastSave).toLocaleString()}</small>}</span></div></div>
+ <div className="dashboard-grid"><article className="dash-card dash-today"><div className="dash-top"><span className="dash-chip"><Sparkles size={14}/> TODAY IN INABA</span><Compass size={22}/></div><div><p className="dash-label">YOUR CURRENT DATE</p><h2>{progress.date?formatGameDate(progress.date,true):'Set your game date'}</h2><p>{weather} <span className="dash-separator">·</span> {progress.game?.slot==='evening'?'Evening':'Daytime'}</p></div><div className="dash-actions"><button className="dash-primary" aria-label="Open run planner" onClick={openPlanner}>Continue playthrough <ArrowRight size={18}/></button><button className="dash-ghost" onClick={openProgress}>Edit progress</button></div></article>
+ <article className="dash-card dash-bonds"><span className="dash-label">SOCIAL LINKS</span><div className="bonds-layout"><div><h2>{maxed}<small> / {arcanas.length}</small></h2><p>maxed links</p><p className="muted">{recorded.length} ranks recorded</p></div><div className="progress-ring" style={{'--percent':`${percent}%`} as React.CSSProperties}><div><b>{percent}%</b><span>known ranks</span></div></div></div><button className="dash-text" onClick={openLinks}>Explore social links <ArrowRight size={16}/></button></article>
+ <article className="dash-card dash-stats"><div className="dash-card-head"><div><span className="dash-label">YOUR GROWTH</span><h2>Social stats</h2></div><button className="dash-text" onClick={openProgress}>Edit <ArrowRight size={15}/></button></div><StatRadar progress={progress}/></article>
+ <article className="dash-card dash-plan"><div className="dash-card-head"><div><span className="dash-label">NEXT UP</span><h2>Today’s plan</h2></div><button className="dash-text" onClick={openPlanner}>Open planner <ArrowRight size={15}/></button></div>{!insight?<p className="muted">Set your in-game date to see conditional recommendations.</p>:<>{insight.school.map(t=><div className="dash-activity" key={t.id}><span>CLASS</span><p>{t.text}</p></div>)}{insight.plan.map(item=><div className="dash-activity" key={item.slot}><span>{item.slot==='day'?'AFTER SCHOOL':'EVENING'}</span><div><b>{item.completed?'Time slot completed':item.recommendation?.activity.title??'No recommendation available'}</b>{item.recommendation&&!item.completed&&<p>{item.recommendation.activity.location}</p>}</div></div>)}<small>Suggestions are conditional. Confirm availability in game.</small></>}</article>
+ <article className="dash-card dash-watch"><div className="dash-card-head"><div><span className="dash-label">KEEP AN EYE ON</span><h2>Journey watch</h2></div><ShieldCheck size={20}/></div><div className="watch-row"><span>Dungeon</span><b>{activeDungeon||'None recorded active'}</b></div><div className="watch-row"><span>Needs attention</span><b>{risk.length?risk.slice(0,3).map(x=>x.arcana).join(', '):'Insufficient information'}</b></div><div className="watch-row"><span>Next reminder</span><b>{insight?.deadlines[0]?`${insight.deadlines[0].arcana} · ${formatGameDate(insight.deadlines[0].date)}`:'None tracked'}</b></div><p className="muted">A max run is not guaranteed. Deadline coverage is incomplete.</p></article>
+ </div></section>
+}

@@ -16,6 +16,7 @@
 - Optional manual verification pending: install and exercise the PWA on the actual Galaxy Z Fold 7. No Android device was connected; automated browser checks do not verify the physical device installation flow.
 
 ## Phase 4 — Cross-Device Sync and Adaptive Playthrough Optimization (in progress)
+- Paused by the user while Phase 5 is completed; the outstanding work below remains unfinished.
 - Comprehensive story, weather, exam, quest and character availability rules; verified affinity calculations.
 - Constraint-based optimization; Kanji and Fox route verification; max Social Link feasibility analysis and validated recovery routes.
 - Add authenticated, conflict-safe, offline-capable cross-device saves while preserving local data and JSON backups. Provisioning a cloud service requires explicit user authorization.
@@ -30,3 +31,7 @@
 - Further conditional planning uses dated household opportunities and models the possible December story skip. Selected affinity thresholds and arithmetic have sourced support, but hidden totals, other bonuses, the full route and recovery feasibility remain unverified.
 - Practical planning: coordinated optimistic, illustrative expected, and conservative what-if scenarios and conditional Kanji/Fox branches use recorded facts. Whole-calendar synthetic software simulations pass under artificial outcomes; full-game max feasibility and real-device cloud transfer remain unverified.
 - Usability continuation: year-free in-game date entry and display, Arcana-ordered progress editing, explicit local/cloud save feedback, a default conditional daily itinerary, and optional guide spoiler protection. Existing game dates are normalized to the game calendar without changing other progress. Scheduler and route accuracy remain conditional and Phase 4 remains in progress.
+
+## Phase 5 — Complete UI/UX Overhaul (in progress)
+- Redesigned dashboard, character portraits and profiles, visual Social Link progress, stat radar, personalized planner and conditional assessment, quick editing, and responsive Fold layouts.
+- Phase 4's scheduler and synchronization limitations remain open. A max run is not proven, and live cross-device transfer still needs verification.
