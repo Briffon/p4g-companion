@@ -1,14 +1,14 @@
 import {test,expect} from '@playwright/test';
 
 test('planner guide and progress shortcuts retain the selected day',async({page})=>{
- await page.setViewportSize({width:344,height:882});await page.goto('/');await page.getByRole('button',{name:'Open run planner'}).click();await page.getByRole('button',{name:'2011-04-22',exact:true}).click();
- await page.locator('.planner-task').filter({hasText:'Magician rank 3'}).getByRole('button',{name:'Character guide'}).click();await expect(page.getByRole('heading',{name:'Yosuke Hanamura'})).toBeVisible();await page.getByRole('button',{name:'BACK TO PLANNER'}).click();await expect(page.locator('.planner-controls strong')).toHaveText('2011-04-22');
+ await page.setViewportSize({width:344,height:882});await page.goto('/');await page.getByRole('button',{name:'Open run planner'}).click();await page.getByRole('button',{name:'April 22',exact:true}).click();await page.getByText('Baseline walkthrough and checklist').click();
+ await page.locator('.planner-task').filter({hasText:'Magician rank 3'}).getByRole('button',{name:'Character guide'}).click();await expect(page.getByRole('heading',{name:'Yosuke Hanamura'})).toBeVisible();await page.getByRole('button',{name:'BACK TO PLANNER'}).click();await expect(page.locator('.planner-controls strong')).toHaveText('Friday, April 22');
  await page.getByRole('button',{name:'Edit game progress'}).click();await expect(page.getByRole('heading',{name:'My Progress.'})).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
 
 test('adaptive recommendation opens its character guide and returns to the planner',async({page})=>{
  await page.addInitScript(()=>{localStorage.setItem('p4g.v1.progress',JSON.stringify({favorites:[],notes:{},date:'2011-05-16',ranks:{Chariot:2},game:{slot:'day',weather:'clear'}}));localStorage.setItem('p4g.v1.adaptive',JSON.stringify({slot:'day',weather:'clear',unavailable:[],locks:{'2011-05-16:day':'chie'}}))});
- await page.setViewportSize({width:700,height:900});await page.goto('/');await page.getByRole('button',{name:'Open run planner'}).click();await page.getByText('Generate a conditional seven-day draft').click();const day=page.locator('article.choice').filter({has:page.getByText('2011-05-16 / day',{exact:true})});await day.getByRole('button',{name:'Character guide'}).click();await expect(page.getByRole('heading',{name:'Chie Satonaka'})).toBeVisible();await page.getByRole('button',{name:'BACK TO PLANNER'}).click();await expect(page.getByRole('heading',{name:'Run planner.'})).toBeVisible();
+ await page.setViewportSize({width:700,height:900});await page.goto('/');await page.getByRole('button',{name:'Open run planner'}).click();await page.getByText('Generate a conditional seven-day draft').click();const day=page.locator('article.choice').filter({has:page.getByText('May 16 / day',{exact:true})});await day.getByRole('button',{name:'Character guide'}).click();await expect(page.getByRole('heading',{name:'Chie Satonaka'})).toBeVisible();await page.getByRole('button',{name:'BACK TO PLANNER'}).click();await expect(page.getByRole('heading',{name:'Run planner.'})).toBeVisible();
 });
 
 test('progress and planner checklist transfer between independent origins',async({browser})=>{

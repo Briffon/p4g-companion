@@ -1,5 +1,6 @@
 import {useCallback,useEffect,useState,useSyncExternalStore} from 'react';
 import type {Progress} from './data';
+import {normalizeGameDate} from './gameDate';
 import {validGameState,type GameState} from './gameState';
 
 type Listener=()=>void;
@@ -33,7 +34,7 @@ function setEntry<T>(entry:Entry<T>,update:React.SetStateAction<T>){
  const next=typeof update==='function'?(update as (value:T)=>T)(entry.value):update;
  if(Object.is(next,entry.value))return;
  let raw:string;try{const key=`p4g.v1.${entry.key}`;if(entry.dirty&&localStorage.getItem(key)!==entry.raw)throw Error('Stored value changed after a failed write');raw=JSON.stringify(next);localStorage.setItem(key,raw);entry.raw=raw;entry.dirty=false}catch{entry.dirty=true}
- entry.value=next;emit(entry as Entry<unknown>);notifyHealth();
+ entry.value=next;emit(entry as Entry<unknown>);notifyHealth();window.dispatchEvent(new Event('p4g-local-change'));
 }
 let storageListenerInstalled=false;
 function watchStorage(){if(storageListenerInstalled||typeof window==='undefined')return;storageListenerInstalled=true;window.addEventListener('storage',event=>{if(!event.key||event.key.startsWith('p4g.v1.'))refreshStoredStates()})}
@@ -55,6 +56,7 @@ export function useProgressState(){
   const scheduler=read('p4g.v1.scheduler'),adaptive=read('p4g.v1.adaptive');
   const parts:Partial<GameState>[]=[{readiness:scheduler.readiness},{personaArcana:scheduler.personaArcana},{inventoryKnown:scheduler.inventoryKnown},{slot:adaptive.slot},{weather:adaptive.weather}];
   const migrated=Object.assign({},...parts.filter(validGameState)) as GameState;
+  const normalized=normalizeGameDate(entry.value.date);if(normalized&&normalized!==entry.value.date)setProgress(p=>({...p,date:normalized}));
   if(Object.values(migrated).some(v=>v!==undefined)||entry.value.game)setProgress(p=>p.game?.legacyMigrated?p:{...p,game:{...migrated,...p.game,legacyMigrated:true}});
  },[entry,setProgress]);
  return [progress,setProgress] as const;

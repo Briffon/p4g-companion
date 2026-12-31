@@ -226,10 +226,12 @@ const raw: [string,string,string,string,string,string,string][] = [
     "Aeon",
     "#7f9cb3",
     "MR",
-    "From April 18, listen to Marie’s request in the Velvet Room",
+    "From April 18, listen to Marieâ€™s request in the Velvet Room",
     "Manual social link; finish before a late-December story cutoff."
   ]
 ];
 export const characters:Character[] = raw.map(([id,name,arcana,color,initials,unlock,progression])=>({id,name,arcana,color,initials,unlock,progression,source:urls[arcana] || socialSource}));
-export const arcanas=[...new Set(characters.map(c=>c.arcana))].sort();
+// Major Arcana sequence followed by Golden's added links.
+export const arcanas=['Fool','Magician','Priestess','Empress','Emperor','Hierophant','Lovers','Chariot','Justice','Hermit','Fortune','Strength','Hanged Man','Death','Temperance','Devil','Tower','Star','Moon','Sun','Judgement','Aeon','Jester'];
+export const arcanaLabel=(arcana:string)=>`${arcana} — ${characters.filter(c=>c.arcana===arcana).map(c=>c.name).join(' / ')}`;
 export const statNames=['Knowledge','Courage','Diligence','Understanding','Expression'] as const;

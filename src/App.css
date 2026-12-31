@@ -3,3 +3,30 @@
 .route-panel{border-left:4px solid var(--yellow);background:var(--surface2);padding:14px;margin-top:14px;font-size:13px}.route-panel strong{color:var(--yellow);font-size:11px;letter-spacing:1px}.route-panel p{margin-bottom:0}
 .planner-controls,.planner-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}.planner-controls{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;justify-content:space-between}.planner-timeline{display:grid;gap:10px}.planner-task{background:var(--surface);border-left:3px solid var(--yellow);padding:16px}.planner-task p{line-height:1.5}.planner-actions button[aria-pressed=true]{background:var(--yellow);color:#171810}.planner-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.planner-calendar button{min-height:48px;background:var(--surface2);color:var(--text);display:grid;place-items:center}.planner-calendar button.selected{background:var(--yellow);color:#171810}.planner-calendar small{font-size:11px}@media(max-width:700px){.planner-controls{top:0}.planner-controls button{padding:10px;font-size:11px}}
 .game-state-editor{min-width:0;overflow-wrap:anywhere}.game-state-editor summary{cursor:pointer;min-height:44px}.game-state-editor textarea{max-width:100%;min-height:88px}.game-state-editor .stats-grid>*{min-width:0}.game-state-editor input[type=checkbox]{width:22px;height:22px;accent-color:var(--yellow)}@media(max-width:400px){.game-state-editor{padding:20px 14px}.game-state-editor .stats-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.game-state-editor .field-label{flex-wrap:wrap}}
+/* Readable, compact touch-first controls */
+:root { --muted:#c5c5b9; }
+:root[data-theme=light] { --muted:#51534a; }
+body { font-size:16px; line-height:1.5; }
+.muted,.detail-grid p,.rank-panel p,.notice,.stats-grid label,.filters label,.lead,.section-heading p {font-size:15px;line-height:1.55}
+.detail-grid b,.field-label,.filter-label,.section-kicker,.eyebrow,.notes-label {font-size:13px;letter-spacing:.06em}
+.detail-grid small {font-size:14px;color:var(--muted)}
+.notice {color:var(--text);margin:16px 0}
+.outline-button,.primary-button {font-size:14px;min-height:48px}
+.progress-panel {padding:22px;margin-top:20px}
+.game-date {display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:0;padding:0;margin:18px 0}
+.game-date legend {font-size:15px;font-weight:700;margin-bottom:6px}
+.game-date select {min-height:48px}
+.save-progress {background:var(--yellow);color:#151610;font-size:16px}
+.save-status {border-left:4px solid var(--yellow);padding:4px 14px;margin:16px 0}
+.save-status p {margin:8px 0}
+.daily-itinerary {display:grid;gap:10px;margin:18px 0}
+.daily-itinerary > p {margin:0}
+.itinerary-card {background:var(--surface);border-left:4px solid var(--yellow);padding:16px;overflow-wrap:anywhere}
+.itinerary-card h3,.itinerary-card p {margin:4px 0 10px}
+.itinerary-card input[type=checkbox] {width:22px;height:22px;vertical-align:middle;accent-color:var(--yellow);margin-right:8px}
+.itinerary-card button {margin:8px}
+.planner-controls strong {font-size:15px}
+@media(max-width:400px){.progress-panel {padding:16px}.planner-controls {gap:4px}.planner-controls button{font-size:13px}.game-date select{max-width:100%}}
+:root .section-kicker,:root .eyebrow {color:#e2d66b}
+:root[data-theme=light] .section-kicker,:root[data-theme=light] .eyebrow {color:#675900}
+:root[data-theme=light] .answer-list strong,:root[data-theme=light] .choice strong,:root[data-theme=light] .route-panel strong {color:#5f5000}
